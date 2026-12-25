@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#CC092F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ponto de Atendimento - PDV, OS & Gestão</title>
+  <title>Ponto de Atendimento - PDV, OS, Compras & Gestão</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,27 +89,27 @@
     .auth-title { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
     .auth-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 22px; }
 
-    .auth-tabs {
+    .auth-tabs, .sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--bg);
       padding: 5px;
       border-radius: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       gap: 4px;
     }
-    .auth-tab {
+    .auth-tab, .sub-tab {
       border: none;
       background: transparent;
       padding: 10px 8px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.2s;
     }
-    .auth-tab.active {
+    .auth-tab.active, .sub-tab.active {
       background: var(--surface);
       color: var(--brand);
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
@@ -139,7 +139,7 @@
       border-radius: 11px;
       border: none;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.2s, background 0.2s;
     }
@@ -185,7 +185,7 @@
 
     .sidebar {
       position: fixed; top: 0; left: 0; bottom: 0;
-      width: 255px;
+      width: 258px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
@@ -195,21 +195,21 @@
     .sidebar-header {
       background: var(--brand-gradient);
       color: #fff;
-      padding: 20px 18px;
+      padding: 18px 18px;
     }
-    .sidebar-brand { font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
-    .sidebar-store { font-size: 0.78rem; opacity: 0.92; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-brand { font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
+    .sidebar-store { font-size: 0.78rem; opacity: 0.92; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .nav-list { padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .nav-list { padding: 8px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
     .nav-item {
       display: flex; align-items: center; gap: 10px;
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-align: left;
       width: 100%;
@@ -218,9 +218,9 @@
     .nav-item.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
     .nav-item.saas-only { border: 1px dashed var(--brand); color: var(--brand); margin-top: 6px; }
 
-    .sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
 
-    .main-area { margin-left: 255px; padding: 20px 24px 95px; max-width: 1380px; }
+    .main-area { margin-left: 258px; padding: 20px 24px 95px; max-width: 1380px; }
 
     .topbar-mobile {
       display: none;
@@ -361,7 +361,7 @@
     <div class="auth-card">
       <div class="auth-logo"><i data-lucide="store" size="32"></i></div>
       <div class="auth-title">Ponto de Atendimento</div>
-      <div class="auth-sub">PDV, Ordem de Serviço, Trocas & Gestão</div>
+      <div class="auth-sub">PDV, Ordem de Serviço, Estoque & Gestão</div>
 
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Entrar na Loja</button>
@@ -370,8 +370,8 @@
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)">
         <div class="form-group" id="group-store-name" style="display:none;">
-          <label>Nome da Loja / Assistência</label>
-          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Mercado Silva ou Tech Cell" />
+          <label>Nome da Loja / Empresa</label>
+          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Mercado Silva ou Auto Peças" />
         </div>
         <div class="form-group">
           <label>E-mail de Acesso</label>
@@ -441,16 +441,18 @@
       </div>
 
       <nav class="nav-list">
-        <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i> Início & Gráficos</button>
-        <button class="nav-item" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i> Vendas (PDV)</button>
-        <button class="nav-item" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="18"></i> Trocas & Devoluções</button>
-        <button class="nav-item" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i> Ordem de Serviço (OS)</button>
-        <button class="nav-item" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="18"></i> Orçamentos</button>
-        <button class="nav-item" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="18"></i> Produtos & Serviços</button>
-        <button class="nav-item" data-page="clientes" onclick="goPage('clientes')"><i data-lucide="users" size="18"></i> Clientes</button>
-        <button class="nav-item" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="18"></i> Financeiro & Caixa</button>
-        <button class="nav-item" data-page="adm" onclick="goPage('adm')"><i data-lucide="settings" size="18"></i> ADM (Dados da Loja)</button>
-        <button class="nav-item saas-only" id="nav-saas" data-page="saas" onclick="goPage('saas')" style="display:none;"><i data-lucide="shield-check" size="18"></i> Gestão SaaS (Master)</button>
+        <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="17"></i> Início & Gráficos</button>
+        <button class="nav-item" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="17"></i> Vendas (PDV)</button>
+        <button class="nav-item" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="17"></i> Trocas & Devoluções</button>
+        <button class="nav-item" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="17"></i> Ordem de Serviço (OS)</button>
+        <button class="nav-item" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="17"></i> Orçamentos</button>
+        <button class="nav-item" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="17"></i> Produtos & Serviços</button>
+        <button class="nav-item" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="17"></i> Compras & Notas Entrada</button>
+        <button class="nav-item" data-page="fornecedores" onclick="goPage('fornecedores')"><i data-lucide="building-2" size="17"></i> Fornecedores</button>
+        <button class="nav-item" data-page="clientes" onclick="goPage('clientes')"><i data-lucide="users" size="17"></i> Clientes</button>
+        <button class="nav-item" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="17"></i> Financeiro & Caixa</button>
+        <button class="nav-item" data-page="adm" onclick="goPage('adm')"><i data-lucide="settings" size="17"></i> ADM (Dados da Loja)</button>
+        <button class="nav-item saas-only" id="nav-saas" data-page="saas" onclick="goPage('saas')" style="display:none;"><i data-lucide="shield-check" size="17"></i> Gestão SaaS (Master)</button>
       </nav>
 
       <div class="sidebar-footer">
@@ -468,7 +470,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Resumo da Loja</h1>
-            <div class="page-sub">Acompanhe faturamento, lucro, ordens de serviço e estoque</div>
+            <div class="page-sub">Acompanhe faturamento, lucro, ordens de serviço e reposição de estoque</div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <select id="dash-period" class="input" style="width:auto; padding:8px 12px; font-size:0.84rem;" onchange="renderDashboard()">
@@ -506,7 +508,10 @@
             <div class="bar-chart" id="chart-7dias"></div>
           </div>
           <div class="card">
-            <div class="card-title"><i data-lucide="alert-triangle" size="18"></i> Alerta de Estoque Baixo (≤ 5 un.)</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div class="card-title" style="margin:0;"><i data-lucide="alert-triangle" size="18"></i> Alerta de Estoque Baixo (≤ 5 un.)</div>
+              <button class="btn btn-outline btn-sm" onclick="goPage('compras'); pullLowStockToShoppingList();">Repor Agora</button>
+            </div>
             <div id="dash-low-stock" style="font-size:0.85rem; color:var(--text-muted);">Nenhum produto com estoque crítico.</div>
           </div>
         </div>
@@ -605,7 +610,6 @@
         </div>
 
         <div class="grid-equal">
-          <!-- Lado 1: Produto que o cliente está devolvendo -->
           <div class="card" style="border-top: 4px solid var(--warning);">
             <div class="card-title"><i data-lucide="corner-down-left" size="18"></i> 1. Itens Devolvidos pelo Cliente (+ Estoque)</div>
             <div class="grid-form">
@@ -633,7 +637,6 @@
             </div>
           </div>
 
-          <!-- Lado 2: Produto novo que o cliente está levando -->
           <div class="card" style="border-top: 4px solid var(--success);">
             <div class="card-title"><i data-lucide="corner-up-right" size="18"></i> 2. Novos Itens Levados pelo Cliente (- Estoque)</div>
             <div class="grid-form">
@@ -662,7 +665,6 @@
           </div>
         </div>
 
-        <!-- Fechamento Financeiro da Troca -->
         <div class="card">
           <div class="card-title"><i data-lucide="scale" size="18"></i> 3. Acerto Financeiro & Atualização de Caixa</div>
           <div class="grid-form">
@@ -978,7 +980,232 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 7: CLIENTES (COM BUSCA DE CEP) ===== -->
+      <!-- ===== PÁGINA 7: COMPRAS DE MERCADORIAS & NOTAS DE ENTRADA ===== -->
+      <section class="page-section" id="page-compras">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Compras & Notas de Entrada</h1>
+            <div class="page-sub">Monte listas de reposição para fornecedores ou dê entrada de notas no estoque</div>
+          </div>
+        </div>
+
+        <div class="sub-tabs" style="max-width:480px;">
+          <button class="sub-tab active" id="subtab-nota" onclick="switchComprasTab('nota')">1. Lançar Nota de Entrada (+ Estoque)</button>
+          <button class="sub-tab" id="subtab-lista" onclick="switchComprasTab('lista')">2. Lista de Compras (Pedido)</button>
+        </div>
+
+        <!-- MODO 1: NOTA DE ENTRADA -->
+        <div id="box-compras-nota">
+          <div class="grid-2">
+            <div class="card" style="border-top: 4px solid var(--success);">
+              <div class="card-title"><i data-lucide="package-check" size="18"></i> Itens Recebidos na Nota</div>
+              <div class="grid-form">
+                <div class="form-group" style="grid-column: span 2;">
+                  <label>Produto Recebido</label>
+                  <select id="nota-prod-select" class="input" onchange="fillNotaCost()"></select>
+                </div>
+                <div class="form-group">
+                  <label>Qtd. Entrada</label>
+                  <input type="number" id="nota-qtd" class="input" value="1" min="1" />
+                </div>
+                <div class="form-group">
+                  <label>Custo Unit. Pago (R$)</label>
+                  <input type="text" id="nota-custo" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
+                </div>
+              </div>
+              <button class="btn btn-outline" style="width:100%;" onclick="addNotaItem()">
+                <i data-lucide="plus" size="16"></i> Adicionar Produto à Nota
+              </button>
+
+              <div class="table-wrap" style="margin-top:14px;">
+                <table>
+                  <thead><tr><th>Produto</th><th>Qtd</th><th>Custo Un.</th><th>Subtotal</th><th></th></tr></thead>
+                  <tbody id="nota-cart-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><i data-lucide="file-check-2" size="18"></i> Dados da Nota de Entrada</div>
+              <div class="form-group">
+                <label>Fornecedor</label>
+                <select id="nota-forn-select" class="input"></select>
+              </div>
+              <div class="grid-form">
+                <div class="form-group">
+                  <label>Nº Nota Fiscal / Pedido</label>
+                  <input type="text" id="nota-numero" class="input" placeholder="Ex: NF-00142" />
+                </div>
+                <div class="form-group">
+                  <label>Data de Entrada</label>
+                  <input type="date" id="nota-data" class="input" />
+                </div>
+              </div>
+
+              <div style="background:var(--surface-2); padding:12px; border-radius:11px; border:1px solid var(--border); margin:10px 0;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                  <input type="checkbox" id="nota-gerar-fin" checked style="width:16px; height:16px;" />
+                  Lançar valor no Contas a Pagar (Financeiro)
+                </label>
+                <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+                  <label>Vencimento do Boleto / Pagamento</label>
+                  <input type="date" id="nota-venc" class="input" />
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800; color:var(--brand); margin:12px 0;">
+                <span>TOTAL DA NOTA:</span><span id="nota-total">R$ 0,00</span>
+              </div>
+
+              <button class="btn btn-success" style="width:100%;" onclick="finalizeNotaEntrada()">
+                <i data-lucide="check-circle" size="18"></i> Confirmar Entrada & Atualizar Estoque
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i data-lucide="history" size="18"></i> Histórico de Notas de Entrada</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Data</th><th>Nº Nota</th><th>Fornecedor</th><th>Qtd Itens</th><th>Total</th><th>Detalhes</th></tr></thead>
+                <tbody id="notas-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODO 2: LISTA DE COMPRAS DE MERCADORIAS -->
+        <div id="box-compras-lista" style="display:none;">
+          <div class="grid-2">
+            <div class="card" style="border-top: 4px solid var(--brand);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <div class="card-title" style="margin:0;"><i data-lucide="clipboard-list" size="18"></i> Montar Lista de Compras</div>
+                <button class="btn btn-warning btn-sm" onclick="pullLowStockToShoppingList()">
+                  <i data-lucide="zap" size="14"></i> Puxar Estoque Baixo
+                </button>
+              </div>
+
+              <div class="grid-form">
+                <div class="form-group" style="grid-column: span 2;">
+                  <label>Mercadoria para Comprar</label>
+                  <select id="lista-prod-select" class="input" onchange="fillListaCost()"></select>
+                </div>
+                <div class="form-group">
+                  <label>Qtd. Pedida</label>
+                  <input type="number" id="lista-qtd" class="input" value="10" min="1" />
+                </div>
+                <div class="form-group">
+                  <label>Custo Estimado (R$)</label>
+                  <input type="text" id="lista-custo" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
+                </div>
+              </div>
+              <button class="btn btn-outline" style="width:100%;" onclick="addListaCompraItem()">
+                <i data-lucide="plus" size="16"></i> Incluir na Lista de Compras
+              </button>
+
+              <div class="table-wrap" style="margin-top:14px;">
+                <table>
+                  <thead><tr><th>Mercadoria</th><th>Qtd</th><th>Est. Atual</th><th>Custo Est.</th><th></th></tr></thead>
+                  <tbody id="lista-compra-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><i data-lucide="send" size="18"></i> Enviar Pedido ao Fornecedor</div>
+              <div class="form-group">
+                <label>Fornecedor Destino</label>
+                <select id="lista-forn-select" class="input"></select>
+              </div>
+              <div class="form-group">
+                <label>Observações do Pedido</label>
+                <input type="text" id="lista-obs" class="input" placeholder="Ex: Entregar no período da manhã" />
+              </div>
+
+              <div style="background:var(--surface-2); padding:13px; border-radius:12px; margin:12px 0; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:700;">PREVISÃO DO PEDIDO:</span>
+                <strong style="font-size:1.2rem; color:var(--brand);" id="lista-total">R$ 0,00</strong>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="btn btn-primary" onclick="saveShoppingList()">
+                  <i data-lucide="save" size="17"></i> Salvar Lista & Gerar Pedido JPG
+                </button>
+                <button class="btn btn-success" onclick="sendShoppingListWhatsAppText()">
+                  <i data-lucide="message-circle" size="17"></i> Enviar Lista em Texto no WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i data-lucide="folder-check" size="18"></i> Listas de Compras Salvas</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Data</th><th>Fornecedor</th><th>Itens</th><th>Total Est.</th><th>Ações</th></tr></thead>
+                <tbody id="listas-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 8: CADASTRO DE FORNECEDORES ===== -->
+      <section class="page-section" id="page-fornecedores">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Cadastro de Fornecedores</h1>
+            <div class="page-sub">Gerencie distribuidores, representantes, contatos e condições</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <form onsubmit="saveSupplier(event)">
+            <input type="hidden" id="forn-id" />
+            <div class="grid-form">
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Nome / Razão Social do Fornecedor</label>
+                <input type="text" id="forn-nome" class="input" placeholder="Ex: Distribuidora Brasil Ltda" required />
+              </div>
+              <div class="form-group">
+                <label>CNPJ / CPF</label>
+                <input type="text" id="forn-cnpj" class="input" placeholder="00.000.000/0001-00" />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp / Telefone</label>
+                <input type="text" id="forn-whats" class="input" placeholder="11999999999" required />
+              </div>
+              <div class="form-group">
+                <label>Vendedor / Contato</label>
+                <input type="text" id="forn-contato" class="input" placeholder="Ex: Carlos (Representante)" />
+              </div>
+              <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="forn-email" class="input" placeholder="vendas@fornecedor.com.br" />
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Produtos Fornecidos / Condições de Pagamento</label>
+                <input type="text" id="forn-obs" class="input" placeholder="Ex: Bebidas e Mercearia - Boleto 28 dias" />
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:8px;">
+              <button type="submit" class="btn btn-primary" style="width:auto;"><i data-lucide="save" size="16"></i> Salvar Fornecedor</button>
+              <button type="button" class="btn btn-outline" onclick="resetSupplierForm()">Limpar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fornecedor</th><th>CNPJ</th><th>Contato / WhatsApp</th><th>Observações</th><th>Ações</th></tr></thead>
+              <tbody id="fornecedores-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 9: CLIENTES (COM BUSCA DE CEP) ===== -->
       <section class="page-section" id="page-clientes">
         <div class="page-header">
           <div>
@@ -1045,12 +1272,12 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 8: FINANCEIRO & CONFERÊNCIA DE CAIXA ===== -->
+      <!-- ===== PÁGINA 10: FINANCEIRO & CONFERÊNCIA DE CAIXA ===== -->
       <section class="page-section" id="page-financeiro">
         <div class="page-header">
           <div>
             <h1 class="page-title">Financeiro & Conferência de Caixa</h1>
-            <div class="page-sub">Contas a pagar, recebimentos, devoluções de troca e conferência por pagamento</div>
+            <div class="page-sub">Contas a pagar (fornecedores/despesas), recebimentos e conferência por pagamento</div>
           </div>
         </div>
 
@@ -1092,7 +1319,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><i data-lucide="receipt" size="18"></i> Contas a Pagar, Despesas & Estornos de Troca</div>
+          <div class="card-title"><i data-lucide="receipt" size="18"></i> Contas a Pagar, Notas de Fornecedores & Estornos</div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Data/Venc.</th><th>Descrição</th><th>Valor</th><th>Status</th><th>Ação</th></tr></thead>
@@ -1102,7 +1329,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 9: ADM (DADOS DA LOJA PARA O CUPOM) ===== -->
+      <!-- ===== PÁGINA 11: ADM (DADOS DA LOJA PARA O CUPOM) ===== -->
       <section class="page-section" id="page-adm">
         <div class="page-header">
           <div>
@@ -1140,7 +1367,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 10: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
+      <!-- ===== PÁGINA 12: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
       <section class="page-section" id="page-saas">
         <div class="page-header">
           <div>
@@ -1174,8 +1401,8 @@
     <nav class="bottom-nav">
       <button class="bnav-btn active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i>Início</button>
       <button class="bnav-btn" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i>Vendas</button>
-      <button class="bnav-btn" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="18"></i>Trocas</button>
       <button class="bnav-btn" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i>OS</button>
+      <button class="bnav-btn" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="18"></i>Compras</button>
       <button class="bnav-btn" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="18"></i>Caixa</button>
     </nav>
   </div>
@@ -1259,11 +1486,14 @@
     let storeData = {
       config: { nome: 'MINHA LOJA', endereco: 'Endereço não cadastrado', telefone: '(00) 00000-0000', doc: '', rodape: 'Obrigado pela preferencia! Volte sempre.' },
       produtos: {},
+      fornecedores: {},
       clientes: {},
       vendas: {},
       trocas: {},
       ordens_servico: {},
       orcamentos: {},
+      notas_entrada: {},
+      listas_compras: {},
       despesas: {}
     };
 
@@ -1272,6 +1502,8 @@
     let cartOS = [];
     let trocaDevList = [];
     let trocaNovList = [];
+    let notaItemsList = [];
+    let listaCompraItems = [];
     let lastReceiptWhats = '';
     let lastReceiptTitle = 'comprovante';
 
@@ -1454,11 +1686,14 @@
         const val = snap.val() || {};
         storeData.config = val.config || { nome: defaultStoreName || 'MINHA LOJA', endereco: '', telefone: '', doc: '', rodape: 'Obrigado pela preferencia! Volte sempre.' };
         storeData.produtos = val.produtos || {};
+        storeData.fornecedores = val.fornecedores || {};
         storeData.clientes = val.clientes || {};
         storeData.vendas = val.vendas || {};
         storeData.trocas = val.trocas || {};
         storeData.ordens_servico = val.ordens_servico || {};
         storeData.orcamentos = val.orcamentos || {};
+        storeData.notas_entrada = val.notas_entrada || {};
+        storeData.listas_compras = val.listas_compras || {};
         storeData.despesas = val.despesas || {};
 
         document.getElementById('side-store-name').textContent = storeData.config.nome;
@@ -1466,12 +1701,15 @@
 
         fillAdmForm();
         renderProducts();
+        renderSuppliers();
         renderClients();
         renderSelects();
         renderSalesHistory();
         renderTrocasHistory();
         renderOSHistory();
         renderQuotesHistory();
+        renderNotasHistory();
+        renderListasHistory();
         renderFinanceiro();
         renderDashboard();
       });
@@ -1636,6 +1874,331 @@
       });
     }
 
+    // ==================== FORNECEDORES ====================
+    async function saveSupplier(e) {
+      e.preventDefault();
+      const id = document.getElementById('forn-id').value || db.ref().push().key;
+      await db.ref(`lojas/${currentUser.uid}/fornecedores/${id}`).set({
+        nome: document.getElementById('forn-nome').value.trim(),
+        cnpj: document.getElementById('forn-cnpj').value.trim(),
+        whats: document.getElementById('forn-whats').value.trim(),
+        contato: document.getElementById('forn-contato').value.trim(),
+        email: document.getElementById('forn-email').value.trim(),
+        obs: document.getElementById('forn-obs').value.trim()
+      });
+      resetSupplierForm();
+      showToast('Fornecedor salvo!');
+    }
+
+    function editSupplier(id) {
+      const f = storeData.fornecedores[id];
+      if (!f) return;
+      document.getElementById('forn-id').value = id;
+      document.getElementById('forn-nome').value = f.nome || '';
+      document.getElementById('forn-cnpj').value = f.cnpj || '';
+      document.getElementById('forn-whats').value = f.whats || '';
+      document.getElementById('forn-contato').value = f.contato || '';
+      document.getElementById('forn-email').value = f.email || '';
+      document.getElementById('forn-obs').value = f.obs || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteSupplier(id) {
+      if (!confirm('Excluir este fornecedor?')) return;
+      await db.ref(`lojas/${currentUser.uid}/fornecedores/${id}`).remove();
+    }
+
+    function resetSupplierForm() {
+      ['forn-id','forn-nome','forn-cnpj','forn-whats','forn-contato','forn-email','forn-obs'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function renderSuppliers() {
+      const tbody = document.getElementById('fornecedores-body');
+      tbody.innerHTML = '';
+      Object.entries(storeData.fornecedores).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR')).forEach(([id, f]) => {
+        const phone = (f.whats || '').replace(/\D/g, '');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${f.nome}</strong></td>
+          <td>${f.cnpj || '-'}</td>
+          <td>${f.contato ? f.contato + '<br>' : ''}<small>${f.whats || '-'}</small></td>
+          <td><small>${f.obs || '-'}</small></td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            ${phone ? `<a href="https://wa.me/${phone.startsWith('55') ? phone : '55'+phone}" target="_blank" class="btn btn-success btn-sm">WhatsApp</a>` : ''}
+            <button class="btn btn-outline btn-sm" onclick="editSupplier('${id}')">Editar</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSupplier('${id}')">X</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== COMPRAS & NOTAS DE ENTRADA ====================
+    function switchComprasTab(tab) {
+      document.getElementById('subtab-nota').classList.toggle('active', tab === 'nota');
+      document.getElementById('subtab-lista').classList.toggle('active', tab === 'lista');
+      document.getElementById('box-compras-nota').style.display = tab === 'nota' ? 'block' : 'none';
+      document.getElementById('box-compras-lista').style.display = tab === 'lista' ? 'block' : 'none';
+    }
+
+    function fillNotaCost() {
+      const id = document.getElementById('nota-prod-select').value;
+      const p = storeData.produtos[id];
+      document.getElementById('nota-custo').value = p ? Number(p.custo || 0).toFixed(2).replace('.', ',') : '0,00';
+    }
+
+    function addNotaItem() {
+      const prodId = document.getElementById('nota-prod-select').value;
+      if (!prodId) return alert('Selecione um produto.');
+      const prod = storeData.produtos[prodId];
+      const qtd = Math.max(1, Number(document.getElementById('nota-qtd').value || 1));
+      const custo = parseBRL(document.getElementById('nota-custo').value);
+
+      notaItemsList.push({ prodId, nome: prod.nome, qtd, custo, subtotal: qtd * custo });
+      document.getElementById('nota-qtd').value = 1;
+      renderNotaCart();
+    }
+
+    function removeNotaItem(idx) {
+      notaItemsList.splice(idx, 1);
+      renderNotaCart();
+    }
+
+    function renderNotaCart() {
+      const tbody = document.getElementById('nota-cart-body');
+      tbody.innerHTML = '';
+      notaItemsList.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${it.nome}</td><td><strong>+${it.qtd}</strong></td><td>${fmtBRL(it.custo)}</td><td><strong>${fmtBRL(it.subtotal)}</strong></td><td><button class="btn btn-danger btn-sm" onclick="removeNotaItem(${idx})">X</button></td>`;
+        tbody.appendChild(tr);
+      });
+      const tot = notaItemsList.reduce((s, i) => s + i.subtotal, 0);
+      document.getElementById('nota-total').textContent = fmtBRL(tot);
+    }
+
+    async function finalizeNotaEntrada() {
+      if (!notaItemsList.length) return alert('Adicione pelo menos um produto recebido na nota.');
+      const fornId = document.getElementById('nota-forn-select').value;
+      const forn = storeData.fornecedores[fornId] || null;
+      const numero = document.getElementById('nota-numero').value.trim() || ('S/N-' + Math.floor(100 + Math.random() * 900));
+      const dataEnt = document.getElementById('nota-data').value || todayISO();
+      const total = notaItemsList.reduce((s, i) => s + i.subtotal, 0);
+
+      // 1. Atualiza estoque e custo unitário dos produtos
+      for (const it of notaItemsList) {
+        const p = storeData.produtos[it.prodId];
+        if (p) {
+          const updates = { estAtual: Number(p.estAtual || 0) + it.qtd };
+          if (it.custo > 0) updates.custo = it.custo;
+          await db.ref(`lojas/${currentUser.uid}/produtos/${it.prodId}`).update(updates);
+        }
+      }
+
+      // 2. Salva histórico da Nota de Entrada
+      const notaObj = {
+        data: dataEnt,
+        numero,
+        fornecedorId: fornId,
+        fornecedorNome: forn ? forn.nome : 'Fornecedor Avulso',
+        total,
+        itens: [...notaItemsList]
+      };
+      await db.ref(`lojas/${currentUser.uid}/notas_entrada/${db.ref().push().key}`).set(notaObj);
+
+      // 3. Lança no Contas a Pagar se marcado
+      if (document.getElementById('nota-gerar-fin').checked && total > 0) {
+        await db.ref(`lojas/${currentUser.uid}/despesas/${db.ref().push().key}`).set({
+          desc: `Nota Entrada #${numero} - ${notaObj.fornecedorNome}`,
+          valor: total,
+          venc: document.getElementById('nota-venc').value || todayISO(),
+          status: 'pendente'
+        });
+      }
+
+      notaItemsList = [];
+      document.getElementById('nota-numero').value = '';
+      renderNotaCart();
+      showToast('Nota lançada! Estoque e Financeiro atualizados.');
+    }
+
+    function renderNotasHistory() {
+      const tbody = document.getElementById('notas-history-body');
+      tbody.innerHTML = '';
+      Object.entries(storeData.notas_entrada).sort((a,b) => (b[1].data || '').localeCompare(a[1].data || '')).forEach(([id, n]) => {
+        const qtdTot = (n.itens || []).reduce((s, i) => s + Number(i.qtd || 0), 0);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${fmtDateBR(n.data)}</td>
+          <td><strong>${n.numero}</strong></td>
+          <td>${n.fornecedorNome}</td>
+          <td>${qtdTot} un.</td>
+          <td><strong>${fmtBRL(n.total)}</strong></td>
+          <td><button class="btn btn-outline btn-sm" onclick='openNotaReceipt(${JSON.stringify(n)})'>Comprovante</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openNotaReceipt(n) {
+      const cfg = storeData.config;
+      lastReceiptWhats = '';
+      lastReceiptTitle = `nota_entrada_${n.numero}`;
+      const itensHtml = (n.itens || []).map(i => `<div class="rcp-row rcp-plain"><span>+${i.qtd}x ${i.nome}</span><span>${fmtBRL(i.subtotal)}</span></div>`).join('');
+      document.getElementById('receipt-render-box').innerHTML = `
+        <div class="rcp-header-bold">${(cfg.nome || 'MINHA LOJA').toUpperCase()}</div>
+        <div class="rcp-header-bold">${cfg.endereco || ''}</div>
+        <div class="rcp-header-bold">TEL: ${cfg.telefone || ''}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">*** NOTA DE ENTRADA #${n.numero} ***</div>
+        <div class="rcp-plain">DATA: ${fmtDateBR(n.data)}</div>
+        <div class="rcp-plain">FORNECEDOR: ${n.fornecedorNome}</div>
+        <div class="rcp-line"></div>
+        ${itensHtml}
+        <div class="rcp-line"></div>
+        <div class="rcp-row rcp-plain" style="font-size:15px;"><span>TOTAL NOTA:</span><span>${fmtBRL(n.total)}</span></div>
+      `;
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    // Lista de Compras de Mercadorias
+    function fillListaCost() {
+      const id = document.getElementById('lista-prod-select').value;
+      const p = storeData.produtos[id];
+      document.getElementById('lista-custo').value = p ? Number(p.custo || 0).toFixed(2).replace('.', ',') : '0,00';
+    }
+
+    function pullLowStockToShoppingList() {
+      switchComprasTab('lista');
+      const lows = Object.entries(storeData.produtos).filter(([, p]) => p.tipo !== 'servico' && Number(p.estAtual || 0) <= 5);
+      if (!lows.length) return showToast('Nenhum produto com estoque baixo no momento.');
+      lows.forEach(([prodId, p]) => {
+        if (!listaCompraItems.some(i => i.prodId === prodId)) {
+          const sugQtd = Math.max(5, Number(p.estIni || 10) - Number(p.estAtual || 0));
+          listaCompraItems.push({ prodId, nome: p.nome, qtd: sugQtd, estAtual: p.estAtual || 0, custo: p.custo || 0, subtotal: sugQtd * (p.custo || 0) });
+        }
+      });
+      renderListaCompra();
+      showToast(`${lows.length} item(ns) com estoque baixo adicionados!`);
+    }
+
+    function addListaCompraItem() {
+      const prodId = document.getElementById('lista-prod-select').value;
+      if (!prodId) return alert('Selecione uma mercadoria.');
+      const p = storeData.produtos[prodId];
+      const qtd = Math.max(1, Number(document.getElementById('lista-qtd').value || 1));
+      const custo = parseBRL(document.getElementById('lista-custo').value);
+
+      listaCompraItems.push({ prodId, nome: p.nome, qtd, estAtual: p.estAtual || 0, custo, subtotal: qtd * custo });
+      renderListaCompra();
+    }
+
+    function removeListaCompraItem(idx) {
+      listaCompraItems.splice(idx, 1);
+      renderListaCompra();
+    }
+
+    function renderListaCompra() {
+      const tbody = document.getElementById('lista-compra-body');
+      tbody.innerHTML = '';
+      listaCompraItems.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${it.nome}</td><td><strong>${it.qtd}</strong></td><td>${it.estAtual}</td><td>${fmtBRL(it.subtotal)}</td><td><button class="btn btn-danger btn-sm" onclick="removeListaCompraItem(${idx})">X</button></td>`;
+        tbody.appendChild(tr);
+      });
+      const tot = listaCompraItems.reduce((s, i) => s + i.subtotal, 0);
+      document.getElementById('lista-total').textContent = fmtBRL(tot);
+    }
+
+    async function saveShoppingList() {
+      if (!listaCompraItems.length) return alert('Adicione itens à lista de compras.');
+      const fornId = document.getElementById('lista-forn-select').value;
+      const forn = storeData.fornecedores[fornId] || null;
+      const obs = document.getElementById('lista-obs').value.trim();
+      const total = listaCompraItems.reduce((s, i) => s + i.subtotal, 0);
+
+      const listObj = {
+        data: new Date().toISOString(),
+        fornecedorId: fornId,
+        fornecedorNome: forn ? forn.nome : 'Fornecedor Geral',
+        fornecedorWhats: forn ? forn.whats : '',
+        obs, total,
+        itens: [...listaCompraItems]
+      };
+
+      await db.ref(`lojas/${currentUser.uid}/listas_compras/${db.ref().push().key}`).set(listObj);
+      showToast('Lista de compras salva!');
+      openListaCompraReceipt(listObj);
+    }
+
+    function sendShoppingListWhatsAppText() {
+      if (!listaCompraItems.length) return alert('Adicione itens à lista primeiro.');
+      const fornId = document.getElementById('lista-forn-select').value;
+      const forn = storeData.fornecedores[fornId] || null;
+      const phone = forn && forn.whats ? forn.whats.replace(/\D/g, '') : '';
+      const obs = document.getElementById('lista-obs').value.trim();
+
+      let txt = `*PEDIDO DE COMPRA - ${(storeData.config.nome || 'LOJA').toUpperCase()}*\n`;
+      if (forn) txt += `Fornecedor: ${forn.nome}\n`;
+      txt += `Data: ${new Date().toLocaleDateString('pt-BR')}\n\n*ITENS SOLICITADOS:*\n`;
+      listaCompraItems.forEach(i => { txt += `• ${i.qtd}x ${i.nome}\n`; });
+      if (obs) txt += `\nObs: ${obs}`;
+
+      const fullPhone = phone ? (phone.startsWith('55') ? phone : '55' + phone) : '';
+      window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function openListaCompraReceipt(l) {
+      const cfg = storeData.config;
+      lastReceiptWhats = (l.fornecedorWhats || '').replace(/\D/g, '');
+      lastReceiptTitle = 'pedido_compra';
+      const itensHtml = (l.itens || []).map(i => `<div class="rcp-row rcp-plain"><span>${i.qtd}x ${i.nome}</span><span>${fmtBRL(i.subtotal)}</span></div>`).join('');
+      document.getElementById('receipt-render-box').innerHTML = `
+        <div class="rcp-header-bold">${(cfg.nome || 'MINHA LOJA').toUpperCase()}</div>
+        <div class="rcp-header-bold">${cfg.endereco || ''}</div>
+        <div class="rcp-header-bold">TEL: ${cfg.telefone || ''}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">*** PEDIDO DE COMPRA ***</div>
+        <div class="rcp-plain">DATA: ${fmtDateBR(l.data)}</div>
+        <div class="rcp-plain">FORNECEDOR: ${l.fornecedorNome}</div>
+        <div class="rcp-line"></div>
+        ${itensHtml}
+        <div class="rcp-line"></div>
+        <div class="rcp-row rcp-plain" style="font-size:15px;"><span>TOTAL ESTIMADO:</span><span>${fmtBRL(l.total)}</span></div>
+        ${l.obs ? `<div class="rcp-plain">OBS: ${l.obs}</div>` : ''}
+      `;
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function convertListaToNotaEntrada(id) {
+      const l = storeData.listas_compras[id];
+      if (!l) return;
+      notaItemsList = (l.itens || []).map(i => ({ prodId: i.prodId, nome: i.nome, qtd: i.qtd, custo: i.custo || 0, subtotal: (i.qtd || 1) * (i.custo || 0) }));
+      document.getElementById('nota-forn-select').value = l.fornecedorId || '';
+      renderNotaCart();
+      switchComprasTab('nota');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Itens carregados na Nota de Entrada! Confira e clique em Confirmar.');
+    }
+
+    function renderListasHistory() {
+      const tbody = document.getElementById('listas-history-body');
+      tbody.innerHTML = '';
+      Object.entries(storeData.listas_compras).sort((a,b) => b[1].data.localeCompare(a[1].data)).forEach(([id, l]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${fmtDateBR(l.data)}</td>
+          <td>${l.fornecedorNome}</td>
+          <td>${(l.itens || []).length} item(ns)</td>
+          <td><strong>${fmtBRL(l.total)}</strong></td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick='openListaCompraReceipt(${JSON.stringify(l)})'>Cupom</button>
+            <button class="btn btn-success btn-sm" onclick="convertListaToNotaEntrada('${id}')">Dar Entrada Estoque</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
     // ==================== CLIENTES & VIACEP ====================
     async function buscarCEP(cep) {
       const clean = cep.replace(/\D/g, '');
@@ -1721,12 +2284,15 @@
 
       const allOpts = '<option value="">-- Selecione um item --</option>' + allItems.map(([id, p]) => `<option value="${id}">${p.nome} (${fmtBRL(p.preco)})</option>`).join('');
       const prodOnlyOpts = '<option value="">-- Selecione um produto --</option>' + onlyProds.map(([id, p]) => `<option value="${id}">${p.nome} (Est: ${p.estAtual} | ${fmtBRL(p.preco)})</option>`).join('');
+      const prodCostOpts = '<option value="">-- Selecione uma mercadoria --</option>' + onlyProds.map(([id, p]) => `<option value="${id}">${p.nome} (Est: ${p.estAtual} | Custo: ${fmtBRL(p.custo)})</option>`).join('');
 
       document.getElementById('venda-prod-select').innerHTML = allOpts;
       document.getElementById('orc-prod-select').innerHTML = allOpts;
       document.getElementById('os-prod-select').innerHTML = allOpts;
       document.getElementById('troca-dev-select').innerHTML = prodOnlyOpts;
       document.getElementById('troca-nov-select').innerHTML = prodOnlyOpts;
+      document.getElementById('nota-prod-select').innerHTML = prodCostOpts;
+      document.getElementById('lista-prod-select').innerHTML = prodCostOpts;
 
       const clis = Object.entries(storeData.clientes).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
       const cliOpts = '<option value="">Consumidor Não Identificado</option>' + clis.map(([id, c]) => `<option value="${id}">${c.nome} (${c.whats || ''})</option>`).join('');
@@ -1734,6 +2300,11 @@
       document.getElementById('orc-cliente-select').innerHTML = cliOpts;
       document.getElementById('os-cliente-select').innerHTML = cliOpts;
       document.getElementById('troca-cliente-select').innerHTML = cliOpts;
+
+      const forns = Object.entries(storeData.fornecedores).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
+      const fornOpts = '<option value="">-- Selecione o Fornecedor --</option>' + forns.map(([id, f]) => `<option value="${id}">${f.nome}</option>`).join('');
+      document.getElementById('nota-forn-select').innerHTML = fornOpts;
+      document.getElementById('lista-forn-select').innerHTML = fornOpts;
     }
 
     // ==================== CARRINHOS (VENDA, ORÇAMENTO, OS) ====================
@@ -1916,7 +2487,6 @@
       const totNov = trocaNovList.reduce((s, i) => s + i.subtotal, 0);
       const diff = totNov - totDev;
 
-      // 1. Atualiza estoque: devolvidos SOMAM, novos SUBTRAEM
       for (const it of trocaDevList) {
         const p = storeData.produtos[it.prodId];
         if (p && p.tipo !== 'servico') {
@@ -1931,7 +2501,6 @@
         }
       }
 
-      // 2. Atualiza o caixa conforme diferença
       const trocaObj = {
         data: new Date().toISOString(),
         clienteNome: cli ? cli.nome : 'Consumidor Final',
@@ -1941,11 +2510,9 @@
         novos: [...trocaNovList]
       };
 
-      const key = db.ref().push().key;
-      await db.ref(`lojas/${currentUser.uid}/trocas/${key}`).set(trocaObj);
+      await db.ref(`lojas/${currentUser.uid}/trocas/${db.ref().push().key}`).set(trocaObj);
 
       if (diff > 0) {
-        // Cliente pagou diferença -> entra no caixa como venda de complemento
         const custoDiff = trocaNovList.reduce((s,i)=>s+(i.custo*i.qtd),0) - trocaDevList.reduce((s,i)=>s+(i.custo*i.qtd),0);
         await db.ref(`lojas/${currentUser.uid}/vendas/${db.ref().push().key}`).set({
           data: trocaObj.data,
@@ -1956,7 +2523,6 @@
           itens: [{ nome: 'Diferença de Troca', qtd: 1, preco: diff, subtotal: diff }]
         });
       } else if (diff < 0) {
-        // Loja devolveu dinheiro ao cliente -> registra saída paga no caixa
         await db.ref(`lojas/${currentUser.uid}/despesas/${db.ref().push().key}`).set({
           desc: `Devolução de Troca (${trocaObj.clienteNome} - ${pgto})`,
           valor: Math.abs(diff),
@@ -2070,7 +2636,6 @@
         const pgto = document.getElementById('os-pgto').value;
         const custoTotal = cartOS.reduce((s, i) => s + ((i.custo || 0) * i.qtd), 0);
 
-        // Baixa peças no estoque
         for (const item of cartOS) {
           const p = storeData.produtos[item.prodId];
           if (p && p.tipo !== 'servico') {
@@ -2078,7 +2643,6 @@
           }
         }
 
-        // Lança entrada no financeiro/vendas
         await db.ref(`lojas/${currentUser.uid}/vendas/${db.ref().push().key}`).set({
           data: new Date().toISOString(),
           clienteId: cliId,
@@ -2199,8 +2763,7 @@
         itens: [...cartOrc]
       };
 
-      const key = db.ref().push().key;
-      await db.ref(`lojas/${currentUser.uid}/orcamentos/${key}`).set(quoteObj);
+      await db.ref(`lojas/${currentUser.uid}/orcamentos/${db.ref().push().key}`).set(quoteObj);
 
       cartOrc = [];
       document.getElementById('orc-desconto').value = '0,00';
@@ -2326,8 +2889,7 @@
     // ==================== FINANCEIRO & DASHBOARD ====================
     async function saveExpense(e) {
       e.preventDefault();
-      const key = db.ref().push().key;
-      await db.ref(`lojas/${currentUser.uid}/despesas/${key}`).set({
+      await db.ref(`lojas/${currentUser.uid}/despesas/${db.ref().push().key}`).set({
         desc: document.getElementById('exp-desc').value.trim(),
         valor: parseBRL(document.getElementById('exp-valor').value),
         venc: document.getElementById('exp-venc').value,
@@ -2351,7 +2913,7 @@
 
       document.getElementById('fin-kpis').innerHTML = `
         <div class="kpi-card" style="border-left-color:var(--success);"><div class="kpi-label">Total Recebido (Vendas + OS + Trocas)</div><div class="kpi-val" style="color:var(--success);">${fmtBRL(totalEntradas)}</div></div>
-        <div class="kpi-card" style="border-left-color:var(--danger);"><div class="kpi-label">Despesas Pagas / Estornos Troca</div><div class="kpi-val" style="color:var(--danger);">${fmtBRL(totalPago)}</div></div>
+        <div class="kpi-card" style="border-left-color:var(--danger);"><div class="kpi-label">Despesas & Notas Pagas</div><div class="kpi-val" style="color:var(--danger);">${fmtBRL(totalPago)}</div></div>
         <div class="kpi-card" style="border-left-color:var(--warning);"><div class="kpi-label">Contas a Pagar</div><div class="kpi-val" style="color:var(--warning);">${fmtBRL(totalPendente)}</div></div>
         <div class="kpi-card"><div class="kpi-label">Saldo Líquido em Caixa</div><div class="kpi-val">${fmtBRL(totalEntradas - totalPago)}</div></div>
       `;
@@ -2430,6 +2992,8 @@
     document.getElementById('orc-validade').value = todayISO();
     document.getElementById('exp-venc').value = todayISO();
     document.getElementById('os-previsao').value = todayISO();
+    document.getElementById('nota-data').value = todayISO();
+    document.getElementById('nota-venc').value = todayISO();
     lucide.createIcons();
   </script>
 </body>
