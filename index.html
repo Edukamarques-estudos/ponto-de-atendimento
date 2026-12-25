@@ -6,17 +6,15 @@
   <meta name="theme-color" content="#CC092F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ponto de Atendimento - PDV & Gestão</title>
+  <title>Ponto de Atendimento - PDV, OS & Gestão</title>
 
-  <!-- Fontes e Ícones -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- html2canvas para gerar Cupom JPG -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-  <!-- Firebase SDK Compat (Auth + Realtime Database) -->
+  <!-- Firebase SDK Compat -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -40,6 +38,8 @@
       --warning-soft: rgba(217, 119, 6, 0.12);
       --danger: #DC2626;
       --danger-soft: rgba(220, 38, 38, 0.12);
+      --info: #2563EB;
+      --info-soft: rgba(37, 99, 235, 0.12);
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       --radius: 14px;
     }
@@ -115,16 +115,16 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    .form-group { text-align: left; margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 6px; }
-    .input {
+    .form-group { text-align: left; margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.71rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); margin-bottom: 5px; }
+    .input, textarea.input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -134,12 +134,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 11px;
       border: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.2s, background 0.2s;
     }
@@ -148,8 +148,9 @@
     .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
     .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 8px 12px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 8px; }
 
     .btn-link-reset {
       margin-top: 14px;
@@ -169,7 +170,7 @@
     }
     .btn-link-reset:hover { border-color: var(--brand); color: var(--brand); }
 
-    /* ================= TELA DE BLOQUEIO / ASSINATURA ================= */
+    /* ================= TELA DE BLOQUEIO ================= */
     #blocked-screen {
       display: none;
       min-height: 100vh;
@@ -179,7 +180,7 @@
       padding: 20px;
     }
 
-    /* ================= LAYOUT PRINCIPAL (PC + MOBILE) ================= */
+    /* ================= LAYOUT PRINCIPAL ================= */
     #app-shell { display: none; min-height: 100vh; }
 
     .sidebar {
@@ -194,21 +195,21 @@
     .sidebar-header {
       background: var(--brand-gradient);
       color: #fff;
-      padding: 22px 18px;
+      padding: 20px 18px;
     }
-    .sidebar-brand { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .sidebar-store { font-size: 0.78rem; opacity: 0.9; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-brand { font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
+    .sidebar-store { font-size: 0.78rem; opacity: 0.92; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .nav-list { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .nav-list { padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
     .nav-item {
-      display: flex; align-items: center; gap: 11px;
-      padding: 11px 14px;
-      border-radius: 11px;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       text-align: left;
       width: 100%;
@@ -217,7 +218,7 @@
     .nav-item.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
     .nav-item.saas-only { border: 1px dashed var(--brand); color: var(--brand); margin-top: 6px; }
 
-    .sidebar-footer { padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
 
     .main-area { margin-left: 255px; padding: 20px 24px 95px; max-width: 1380px; }
 
@@ -225,7 +226,7 @@
       display: none;
       background: var(--brand-gradient);
       color: #fff;
-      padding: 14px 16px;
+      padding: 13px 16px;
       align-items: center;
       justify-content: space-between;
       position: sticky; top: 0; z-index: 35;
@@ -237,20 +238,20 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       z-index: 40;
-      padding: 6px 4px;
+      padding: 6px 2px;
       justify-content: space-around;
     }
     .bnav-btn {
       background: transparent; border: none; color: var(--text-muted);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.68rem; font-weight: 700; padding: 4px 6px; cursor: pointer;
+      font-size: 0.65rem; font-weight: 700; padding: 4px 5px; cursor: pointer;
     }
     .bnav-btn.active { color: var(--brand); }
 
     @media (max-width: 860px) {
       .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.4); }
-      .main-area { margin-left: 0; padding: 16px 14px 92px; }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.45); }
+      .main-area { margin-left: 0; padding: 15px 13px 92px; }
       .topbar-mobile { display: flex; }
       .bottom-nav { display: flex; }
     }
@@ -260,9 +261,9 @@
     .page-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .page-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.4px; }
-    .page-sub { font-size: 0.82rem; color: var(--text-muted); }
+    .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .page-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.4px; }
+    .page-sub { font-size: 0.81rem; color: var(--text-muted); }
 
     .card {
       background: var(--surface);
@@ -272,34 +273,36 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-    .card-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 0.96rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow);
       border-left: 4px solid var(--brand);
     }
-    .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-val { font-size: 1.45rem; font-weight: 800; margin-top: 6px; }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; margin-top: 5px; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; }
+    @media (max-width: 860px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th { text-align: left; padding: 10px 12px; background: var(--surface-2); color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; border-bottom: 1px solid var(--border); }
-    td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; padding: 9px 11px; background: var(--surface-2); color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 
-    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 0.71rem; font-weight: 700; }
     .badge-success { background: var(--success-soft); color: var(--success); }
     .badge-warning { background: var(--warning-soft); color: var(--warning); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     .badge-brand { background: var(--brand-soft); color: var(--brand); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
 
     /* ================= CUPOM TÉRMICO AMARELO (ESTILO MERCADO) ================= */
     #receipt-render-box {
@@ -336,7 +339,6 @@
       max-height: 92vh; overflow-y: auto;
     }
 
-    /* Gráficos simples em CSS */
     .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 18px; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 38px; background: var(--brand-gradient); border-radius: 8px 8px 2px 2px; min-height: 4px; transition: height 0.3s; }
@@ -354,22 +356,22 @@
 </head>
 <body>
 
-  <!-- ==================== 1. TELA DE LOGIN / CADASTRO / ALTERAR SENHA ==================== -->
+  <!-- ==================== 1. TELA DE LOGIN / CADASTRO (3 DIAS GRÁTIS) ==================== -->
   <div id="auth-screen">
     <div class="auth-card">
       <div class="auth-logo"><i data-lucide="store" size="32"></i></div>
       <div class="auth-title">Ponto de Atendimento</div>
-      <div class="auth-sub">PDV, Orçamentos, Estoque & Gestão Financeira</div>
+      <div class="auth-sub">PDV, Ordem de Serviço, Trocas & Gestão</div>
 
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Entrar na Loja</button>
-        <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Criar Conta</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Testar 3 Dias Grátis</button>
       </div>
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)">
         <div class="form-group" id="group-store-name" style="display:none;">
-          <label>Nome da Loja / Empresa</label>
-          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Mercado Silva ou Auto Elétrica" />
+          <label>Nome da Loja / Assistência</label>
+          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Mercado Silva ou Tech Cell" />
         </div>
         <div class="form-group">
           <label>E-mail de Acesso</label>
@@ -391,20 +393,20 @@
     </div>
   </div>
 
-  <!-- ==================== 2. TELA DE BLOQUEIO / AGUARDANDO LIBERAÇÃO ==================== -->
+  <!-- ==================== 2. TELA DE BLOQUEIO APÓS 3 DIAS OU VENCIMENTO ==================== -->
   <div id="blocked-screen">
     <div class="auth-card">
       <div class="auth-logo"><i data-lucide="lock" size="32"></i></div>
-      <div class="auth-title">Acesso Pendente ou Vencido</div>
-      <div class="auth-sub" id="blocked-reason">
-        Sua loja ainda não está liberada ou sua mensalidade venceu. Entre em contato com o administrador para ativar seu acesso.
+      <div class="auth-title">Período de Teste ou Plano Vencido</div>
+      <div class="auth-sub">
+        Seus 3 dias gratuitos ou sua mensalidade expiraram. Solicite a liberação de mais dias ao administrador para continuar usando o sistema.
       </div>
       <div style="background:var(--surface-2); padding:12px; border-radius:12px; font-size:0.82rem; margin-bottom:16px; border:1px solid var(--border);">
-        <strong>E-mail cadastrado:</strong> <span id="blocked-user-email">-</span><br>
-        <strong>Validade atual:</strong> <span id="blocked-user-exp">-</span>
+        <strong>E-mail da conta:</strong> <span id="blocked-user-email">-</span><br>
+        <strong>Vencimento:</strong> <span id="blocked-user-exp">-</span>
       </div>
       <button class="btn btn-primary" onclick="checkSubscriptionAndLoad()" style="margin-bottom:10px;">
-        <i data-lucide="refresh-cw" size="16"></i> Já paguei, verificar novamente
+        <i data-lucide="refresh-cw" size="16"></i> Já renovei, liberar agora
       </button>
       <button class="btn btn-outline" onclick="logoutUser()" style="width:100%;">
         <i data-lucide="log-out" size="16"></i> Sair da Conta
@@ -419,8 +421,8 @@
       <div style="display:flex; align-items:center; gap:10px;">
         <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; cursor:pointer;"><i data-lucide="menu" size="24"></i></button>
         <div>
-          <div style="font-weight:800; font-size:0.98rem;" id="mob-store-name">Ponto de Atendimento</div>
-          <div style="font-size:0.7rem; opacity:0.85;" id="mob-sub-status">Ativo</div>
+          <div style="font-weight:800; font-size:0.96rem;" id="mob-store-name">Ponto de Atendimento</div>
+          <div style="font-size:0.7rem; opacity:0.88;" id="mob-sub-status">Ativo</div>
         </div>
       </div>
       <button onclick="toggleTheme()" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:7px; border-radius:9px; cursor:pointer;">
@@ -428,10 +430,10 @@
       </button>
     </div>
 
-    <!-- Sidebar PC / Gaveta Mobile -->
+    <!-- Sidebar PC / Menu Mobile -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-brand"><i data-lucide="store" size="22"></i> Ponto Atendimento</div>
+        <div class="sidebar-brand"><i data-lucide="store" size="21"></i> Ponto Atendimento</div>
         <div class="sidebar-store" id="side-store-name">Minha Loja</div>
         <div style="font-size:0.7rem; margin-top:6px; background:rgba(0,0,0,0.22); padding:4px 8px; border-radius:6px; display:inline-block;" id="side-validade">
           Licença: Ativa
@@ -441,6 +443,8 @@
       <nav class="nav-list">
         <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i> Início & Gráficos</button>
         <button class="nav-item" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i> Vendas (PDV)</button>
+        <button class="nav-item" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="18"></i> Trocas & Devoluções</button>
+        <button class="nav-item" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i> Ordem de Serviço (OS)</button>
         <button class="nav-item" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="18"></i> Orçamentos</button>
         <button class="nav-item" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="18"></i> Produtos & Serviços</button>
         <button class="nav-item" data-page="clientes" onclick="goPage('clientes')"><i data-lucide="users" size="18"></i> Clientes</button>
@@ -464,7 +468,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Resumo da Loja</h1>
-            <div class="page-sub">Acompanhe vendas, lucro e alertas em tempo real</div>
+            <div class="page-sub">Acompanhe faturamento, lucro, ordens de serviço e estoque</div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <select id="dash-period" class="input" style="width:auto; padding:8px 12px; font-size:0.84rem;" onchange="renderDashboard()">
@@ -479,16 +483,16 @@
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Faturamento no Período</div>
+            <div class="kpi-label">Faturamento Líquido (Vendas + OS + Trocas)</div>
             <div class="kpi-val" id="kpi-fat">R$ 0,00</div>
           </div>
           <div class="kpi-card" style="border-left-color: var(--success);">
             <div class="kpi-label">Lucro Estimado (Venda - Custo)</div>
             <div class="kpi-val" style="color:var(--success);" id="kpi-lucro">R$ 0,00</div>
           </div>
-          <div class="kpi-card" style="border-left-color: var(--warning);">
-            <div class="kpi-label">Qtd. Vendas / Ticket Médio</div>
-            <div class="kpi-val" id="kpi-ticket">0 | R$ 0,00</div>
+          <div class="kpi-card" style="border-left-color: var(--info);">
+            <div class="kpi-label">OS em Aberto / Andamento</div>
+            <div class="kpi-val" style="color:var(--info);" id="kpi-os-abertas">0</div>
           </div>
           <div class="kpi-card" style="border-left-color: var(--danger);">
             <div class="kpi-label">Contas a Pagar Pendentes</div>
@@ -591,7 +595,250 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 3: ORÇAMENTOS ===== -->
+      <!-- ===== PÁGINA 3: TROCAS & DEVOLUÇÕES ===== -->
+      <section class="page-section" id="page-trocas">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Trocas & Devoluções</h1>
+            <div class="page-sub">Ajusta estoque automaticamente (devolvido entra, novo sai) e atualiza o caixa</div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <!-- Lado 1: Produto que o cliente está devolvendo -->
+          <div class="card" style="border-top: 4px solid var(--warning);">
+            <div class="card-title"><i data-lucide="corner-down-left" size="18"></i> 1. Itens Devolvidos pelo Cliente (+ Estoque)</div>
+            <div class="grid-form">
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Produto Devolvido</label>
+                <select id="troca-dev-select" class="input" onchange="fillTrocaPrice('dev')"></select>
+              </div>
+              <div class="form-group">
+                <label>Qtd.</label>
+                <input type="number" id="troca-dev-qtd" class="input" value="1" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Valor Unit. (R$)</label>
+                <input type="text" id="troca-dev-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
+              </div>
+            </div>
+            <button class="btn btn-warning" style="width:100%;" onclick="addTrocaItem('dev')">
+              <i data-lucide="plus" size="16"></i> Adicionar Item Devolvido
+            </button>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>Produto</th><th>Qtd</th><th>Crédito</th><th></th></tr></thead>
+                <tbody id="troca-dev-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Lado 2: Produto novo que o cliente está levando -->
+          <div class="card" style="border-top: 4px solid var(--success);">
+            <div class="card-title"><i data-lucide="corner-up-right" size="18"></i> 2. Novos Itens Levados pelo Cliente (- Estoque)</div>
+            <div class="grid-form">
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Novo Produto</label>
+                <select id="troca-nov-select" class="input" onchange="fillTrocaPrice('nov')"></select>
+              </div>
+              <div class="form-group">
+                <label>Qtd.</label>
+                <input type="number" id="troca-nov-qtd" class="input" value="1" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Valor Unit. (R$)</label>
+                <input type="text" id="troca-nov-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
+              </div>
+            </div>
+            <button class="btn btn-success" style="width:100%;" onclick="addTrocaItem('nov')">
+              <i data-lucide="plus" size="16"></i> Adicionar Novo Item
+            </button>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>Produto</th><th>Qtd</th><th>Valor</th><th></th></tr></thead>
+                <tbody id="troca-nov-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fechamento Financeiro da Troca -->
+        <div class="card">
+          <div class="card-title"><i data-lucide="scale" size="18"></i> 3. Acerto Financeiro & Atualização de Caixa</div>
+          <div class="grid-form">
+            <div class="form-group">
+              <label>Cliente</label>
+              <select id="troca-cliente-select" class="input"></select>
+            </div>
+            <div class="form-group">
+              <label>Forma de Pgto / Devolução no Caixa</label>
+              <select id="troca-pgto" class="input">
+                <option value="Dinheiro">Dinheiro (Gaveta)</option>
+                <option value="Pix">Pix</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Motivo / Observação</label>
+              <input type="text" id="troca-obs" class="input" placeholder="Ex: Troca de tamanho ou defeito" />
+            </div>
+          </div>
+
+          <div style="background:var(--surface-2); padding:15px; border-radius:12px; margin:12px 0; border:1px solid var(--border); display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">CRÉDITO DEVOLVIDO:</div>
+              <div style="font-size:1.15rem; font-weight:800; color:var(--warning);" id="troca-tot-dev">R$ 0,00</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">NOVOS ITENS:</div>
+              <div style="font-size:1.15rem; font-weight:800;" id="troca-tot-nov">R$ 0,00</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;" id="troca-saldo-label">SALDO DA TROCA:</div>
+              <div style="font-size:1.25rem; font-weight:800; color:var(--brand);" id="troca-saldo-val">R$ 0,00 (Sem diferença)</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="finalizeTroca()">
+            <i data-lucide="check-circle-2" size="18"></i> Concluir Troca, Atualizar Estoque/Caixa & Gerar Cupom JPG
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i data-lucide="history" size="18"></i> Histórico de Trocas</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Cliente</th><th>Devolvido</th><th>Levado</th><th>Acerto Caixa</th><th>Cupom</th></tr></thead>
+              <tbody id="trocas-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 4: ORDEM DE SERVIÇO (OS) ===== -->
+      <section class="page-section" id="page-os">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Ordem de Serviço (OS)</h1>
+            <div class="page-sub">Registre solicitações, equipamentos, defeitos, peças e mão de obra</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><i data-lucide="clipboard-list" size="18"></i> Dados da Solicitação de Serviço</div>
+            <input type="hidden" id="os-edit-id" />
+            <div class="grid-form">
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Cliente</label>
+                <select id="os-cliente-select" class="input"></select>
+              </div>
+              <div class="form-group">
+                <label>Status da OS</label>
+                <select id="os-status" class="input">
+                  <option value="Aberta">Aberta / Em Análise</option>
+                  <option value="Em Andamento">Em Andamento</option>
+                  <option value="Aguardando Peça">Aguardando Peça</option>
+                  <option value="Concluída">Concluída (Pronta)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Previsão de Entrega</label>
+                <input type="date" id="os-previsao" class="input" />
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Equipamento / Veículo / Objeto</label>
+                <input type="text" id="os-equipamento" class="input" placeholder="Ex: iPhone 13, HB20 1.0, Máquina de Café..." required />
+              </div>
+              <div class="form-group">
+                <label>Nº Série / Placa / Modelo</label>
+                <input type="text" id="os-serial" class="input" placeholder="Ex: ABC-1234 ou SN-9988" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Defeito Relatado / Solicitação do Cliente</label>
+              <textarea id="os-defeito" class="input" rows="2" placeholder="Descreva o problema informado pelo cliente..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Laudo Técnico / Serviço Executado</label>
+              <textarea id="os-laudo" class="input" rows="2" placeholder="O que foi diagnosticado ou realizado..."></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i data-lucide="wrench" size="18"></i> Peças & Mão de Obra da OS</div>
+            <div class="grid-form">
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Selecionar Serviço ou Peça</label>
+                <select id="os-prod-select" class="input" onchange="fillItemPrice('os')"></select>
+              </div>
+              <div class="form-group">
+                <label>Qtd.</label>
+                <input type="number" id="os-qtd" class="input" value="1" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Valor Unit. (R$)</label>
+                <input type="text" id="os-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
+              </div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="addCartItem('os')">
+              <i data-lucide="plus" size="16"></i> Adicionar Peça/Serviço na OS
+            </button>
+
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>Item</th><th>Qtd</th><th>Subtotal</th><th></th></tr></thead>
+                <tbody id="os-cart-body"></tbody>
+              </table>
+            </div>
+
+            <div class="grid-form" style="margin-top:12px;">
+              <div class="form-group">
+                <label>Desconto (R$)</label>
+                <input type="text" id="os-desconto" class="input" value="0,00" onkeyup="maskCurrency(this); updateCartTotals('os')" />
+              </div>
+              <div class="form-group">
+                <label>Forma Pgto (se faturar)</label>
+                <select id="os-pgto" class="input">
+                  <option value="Pix">Pix</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Cartão de Débito">Cartão de Débito</option>
+                  <option value="Cartão de Crédito">Cartão de Crédito</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="background:var(--surface-2); padding:13px; border-radius:12px; margin:10px 0; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700;">TOTAL DA OS:</span>
+              <strong style="font-size:1.25rem; color:var(--brand);" id="os-total">R$ 0,00</strong>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-primary" onclick="saveOS(false)">
+                <i data-lucide="save" size="17"></i> Salvar OS & Gerar Comprovante JPG
+              </button>
+              <button class="btn btn-success" onclick="saveOS(true)">
+                <i data-lucide="check-circle" size="17"></i> Concluir OS, Baixar Peças & Lançar no Caixa
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="resetOSForm()">Limpar Formulário</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i data-lucide="list-checks" size="18"></i> Ordens de Serviço Registradas</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nº / Data</th><th>Cliente</th><th>Equipamento</th><th>Status</th><th>Total</th><th>Ações</th></tr></thead>
+              <tbody id="os-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 5: ORÇAMENTOS ===== -->
       <section class="page-section" id="page-orcamentos">
         <div class="page-header">
           <div>
@@ -671,7 +918,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 4: PRODUTOS & SERVIÇOS ===== -->
+      <!-- ===== PÁGINA 6: PRODUTOS & SERVIÇOS ===== -->
       <section class="page-section" id="page-produtos">
         <div class="page-header">
           <div>
@@ -694,7 +941,7 @@
               </div>
               <div class="form-group" style="grid-column: span 2;">
                 <label>Nome do Produto ou Serviço</label>
-                <input type="text" id="prod-nome" class="input" placeholder="Ex: Troca de Óleo ou Arroz 5kg" required />
+                <input type="text" id="prod-nome" class="input" placeholder="Ex: Troca de Óleo ou Camiseta P" required />
               </div>
               <div class="form-group">
                 <label>Custo (R$)</label>
@@ -731,7 +978,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 5: CLIENTES (COM BUSCA DE CEP) ===== -->
+      <!-- ===== PÁGINA 7: CLIENTES (COM BUSCA DE CEP) ===== -->
       <section class="page-section" id="page-clientes">
         <div class="page-header">
           <div>
@@ -798,12 +1045,12 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 6: FINANCEIRO & CONFERÊNCIA DE CAIXA ===== -->
+      <!-- ===== PÁGINA 8: FINANCEIRO & CONFERÊNCIA DE CAIXA ===== -->
       <section class="page-section" id="page-financeiro">
         <div class="page-header">
           <div>
             <h1 class="page-title">Financeiro & Conferência de Caixa</h1>
-            <div class="page-sub">Contas a pagar, recebimentos por forma de pagamento e sangrias</div>
+            <div class="page-sub">Contas a pagar, recebimentos, devoluções de troca e conferência por pagamento</div>
           </div>
         </div>
 
@@ -845,17 +1092,17 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><i data-lucide="receipt" size="18"></i> Contas a Pagar & Despesas</div>
+          <div class="card-title"><i data-lucide="receipt" size="18"></i> Contas a Pagar, Despesas & Estornos de Troca</div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Vencimento</th><th>Descrição</th><th>Valor</th><th>Status</th><th>Ação</th></tr></thead>
+              <thead><tr><th>Data/Venc.</th><th>Descrição</th><th>Valor</th><th>Status</th><th>Ação</th></tr></thead>
               <tbody id="expenses-body"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ===== PÁGINA 7: ADM (DADOS DA LOJA PARA O CUPOM) ===== -->
+      <!-- ===== PÁGINA 9: ADM (DADOS DA LOJA PARA O CUPOM) ===== -->
       <section class="page-section" id="page-adm">
         <div class="page-header">
           <div>
@@ -893,12 +1140,12 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 8: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
+      <!-- ===== PÁGINA 10: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
       <section class="page-section" id="page-saas">
         <div class="page-header">
           <div>
             <h1 class="page-title">Gestão de Lojas Alugadas (Master)</h1>
-            <div class="page-sub">Libere novos cadastros, renove mensalidades (+30 dias) ou bloqueie inadimplentes</div>
+            <div class="page-sub">Novos cadastros ganham 3 dias grátis. Adicione +30 dias após o pagamento</div>
           </div>
           <button class="btn btn-outline btn-sm" onclick="loadSaasUsers()"><i data-lucide="refresh-cw" size="15"></i> Atualizar Lista</button>
         </div>
@@ -912,7 +1159,7 @@
                   <th>Cadastro</th>
                   <th>Validade</th>
                   <th>Status</th>
-                  <th>Controle de Aluguel</th>
+                  <th>Adicionar Dias / Bloquear</th>
                 </tr>
               </thead>
               <tbody id="saas-users-body"></tbody>
@@ -925,11 +1172,11 @@
 
     <!-- Bottom Nav Mobile -->
     <nav class="bottom-nav">
-      <button class="bnav-btn active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="19"></i>Início</button>
-      <button class="bnav-btn" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="19"></i>Vendas</button>
-      <button class="bnav-btn" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="19"></i>Orçam.</button>
-      <button class="bnav-btn" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="19"></i>Itens</button>
-      <button class="bnav-btn" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="19"></i>Caixa</button>
+      <button class="bnav-btn active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i>Início</button>
+      <button class="bnav-btn" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i>Vendas</button>
+      <button class="bnav-btn" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="18"></i>Trocas</button>
+      <button class="bnav-btn" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i>OS</button>
+      <button class="bnav-btn" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="18"></i>Caixa</button>
     </nav>
   </div>
 
@@ -964,7 +1211,6 @@
         <button onclick="closeModal('password-modal')" style="background:none; border:none; cursor:pointer; color:var(--text);"><i data-lucide="x" size="22"></i></button>
       </div>
 
-      <!-- Modo deslogado: envia link de redefinição por e-mail -->
       <div id="pwd-reset-email-box">
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
           Digite o e-mail cadastrado da loja. Enviaremos um link seguro para você cadastrar uma nova senha:
@@ -976,7 +1222,6 @@
         <button class="btn btn-primary" onclick="sendPasswordReset()"><i data-lucide="mail" size="16"></i> Enviar Link de Nova Senha</button>
       </div>
 
-      <!-- Modo logado: troca senha direto -->
       <div id="pwd-change-logged-box" style="display:none;">
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
           Digite sua nova senha de acesso (mínimo 6 caracteres):
@@ -995,6 +1240,8 @@
   <script>
     // ==================== CONFIGURAÇÃO FIREBASE ====================
     const MASTER_EMAIL = "estudo.esm@gmail.com";
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+
     const firebaseConfig = {
       apiKey: "AIzaSyA3qe4GozNvKGhoWcmZe-xVzZ2klNis0rU",
       authDomain: "ponto-de-atendimento.firebaseapp.com",
@@ -1014,11 +1261,17 @@
       produtos: {},
       clientes: {},
       vendas: {},
+      trocas: {},
+      ordens_servico: {},
       orcamentos: {},
       despesas: {}
     };
+
     let cartVenda = [];
     let cartOrc = [];
+    let cartOS = [];
+    let trocaDevList = [];
+    let trocaNovList = [];
     let lastReceiptWhats = '';
     let lastReceiptTitle = 'comprovante';
 
@@ -1059,14 +1312,14 @@
       return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
     }
 
-    // ==================== AUTENTICAÇÃO & ASSINATURA ====================
+    // ==================== AUTENTICAÇÃO & 3 DIAS GRÁTIS ====================
     function switchAuthMode(mode) {
       authMode = mode;
       document.getElementById('tab-login').classList.toggle('active', mode === 'login');
       document.getElementById('tab-register').classList.toggle('active', mode === 'register');
       document.getElementById('group-store-name').style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('auth-store-name').required = mode === 'register';
-      document.querySelector('#auth-submit-btn span').textContent = mode === 'login' ? 'Acessar Sistema' : 'Criar Conta da Loja';
+      document.querySelector('#auth-submit-btn span').textContent = mode === 'login' ? 'Acessar Sistema' : 'Criar Conta (3 Dias Grátis)';
     }
 
     async function handleAuthSubmit(e) {
@@ -1078,18 +1331,20 @@
       try {
         if (authMode === 'login') {
           await auth.signInWithEmailAndPassword(email, pass);
-          showToast('Login realizado!');
+          showToast('Bem-vindo de volta!');
         } else {
           const cred = await auth.createUserWithEmailAndPassword(email, pass);
           const isMaster = email === MASTER_EMAIL;
+          const validadeInicial = isMaster ? 4102444800000 : (Date.now() + THREE_DAYS_MS);
+
           await db.ref('saas_usuarios/' + cred.user.uid).set({
             email: email,
             nomeLoja: storeName || 'Nova Loja',
             criadoEm: Date.now(),
-            ativo: isMaster ? true : false,
-            validadeMs: isMaster ? 4102444800000 : 0
+            ativo: true,
+            validadeMs: validadeInicial
           });
-          showToast('Conta criada! Verificando liberação...');
+          showToast(isMaster ? 'Conta Master ativada!' : 'Conta criada com 3 dias grátis!');
         }
       } catch (err) {
         let msg = err.message;
@@ -1103,15 +1358,11 @@
     function openPasswordModal(isLogged) {
       document.getElementById('pwd-reset-email-box').style.display = isLogged ? 'none' : 'block';
       document.getElementById('pwd-change-logged-box').style.display = isLogged ? 'block' : 'none';
-      if (!isLogged) {
-        document.getElementById('reset-email-input').value = document.getElementById('auth-email').value;
-      }
+      if (!isLogged) document.getElementById('reset-email-input').value = document.getElementById('auth-email').value;
       document.getElementById('password-modal').classList.add('open');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     async function sendPasswordReset() {
       const email = document.getElementById('reset-email-input').value.trim();
@@ -1119,7 +1370,7 @@
       try {
         await auth.sendPasswordResetEmail(email);
         closeModal('password-modal');
-        alert('Enviamos um link para redefinir sua senha no e-mail: ' + email + ' (verifique também a caixa de Spam).');
+        alert('Link para nova senha enviado para: ' + email + ' (verifique também o Spam).');
       } catch (err) {
         alert('Erro ao enviar e-mail: ' + err.message);
       }
@@ -1134,13 +1385,11 @@
         closeModal('password-modal');
         showToast('Senha alterada com sucesso!');
       } catch (err) {
-        alert('Por segurança, saia e entre novamente antes de trocar a senha (' + err.message + ').');
+        alert('Por segurança, saia e entre novamente antes de trocar a senha.');
       }
     }
 
-    function logoutUser() {
-      auth.signOut();
-    }
+    function logoutUser() { auth.signOut(); }
 
     auth.onAuthStateChanged(user => {
       currentUser = user;
@@ -1165,8 +1414,8 @@
           email: currentUser.email,
           nomeLoja: isMaster ? 'Administração Master' : 'Loja Cadastrada',
           criadoEm: Date.now(),
-          ativo: isMaster,
-          validadeMs: isMaster ? 4102444800000 : 0
+          ativo: true,
+          validadeMs: isMaster ? 4102444800000 : (Date.now() + THREE_DAYS_MS)
         };
         await userRef.set(info);
       }
@@ -1178,11 +1427,10 @@
         document.getElementById('app-shell').style.display = 'none';
         document.getElementById('blocked-screen').style.display = 'flex';
         document.getElementById('blocked-user-email').textContent = currentUser.email;
-        document.getElementById('blocked-user-exp').textContent = info.validadeMs ? new Date(info.validadeMs).toLocaleDateString('pt-BR') : 'Aguardando 1ª liberação';
+        document.getElementById('blocked-user-exp').textContent = info.validadeMs ? new Date(info.validadeMs).toLocaleString('pt-BR') : 'Expirado';
         return;
       }
 
-      // Acesso liberado!
       document.getElementById('auth-screen').style.display = 'none';
       document.getElementById('blocked-screen').style.display = 'none';
       document.getElementById('app-shell').style.display = 'block';
@@ -1208,6 +1456,8 @@
         storeData.produtos = val.produtos || {};
         storeData.clientes = val.clientes || {};
         storeData.vendas = val.vendas || {};
+        storeData.trocas = val.trocas || {};
+        storeData.ordens_servico = val.ordens_servico || {};
         storeData.orcamentos = val.orcamentos || {};
         storeData.despesas = val.despesas || {};
 
@@ -1219,6 +1469,8 @@
         renderClients();
         renderSelects();
         renderSalesHistory();
+        renderTrocasHistory();
+        renderOSHistory();
         renderQuotesHistory();
         renderFinanceiro();
         renderDashboard();
@@ -1234,10 +1486,7 @@
       if (page === 'saas') loadSaasUsers();
     }
 
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
-    }
-
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
     function toggleTheme() {
       document.body.classList.toggle('dark');
       localStorage.setItem('pdv_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
@@ -1255,7 +1504,7 @@
       Object.entries(users).forEach(([uid, u]) => {
         const isSelf = u.email === MASTER_EMAIL;
         const active = u.ativo && Number(u.validadeMs || 0) > Date.now();
-        const dtValid = u.validadeMs ? new Date(u.validadeMs).toLocaleDateString('pt-BR') : 'Não liberado';
+        const dtValid = u.validadeMs ? new Date(u.validadeMs).toLocaleString('pt-BR') : 'Não liberado';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><strong>${u.nomeLoja || 'Loja'}</strong><br><small style="color:var(--text-muted)">${u.email}</small></td>
@@ -1264,8 +1513,9 @@
           <td><span class="badge ${active || isSelf ? 'badge-success' : 'badge-danger'}">${active || isSelf ? 'Ativo' : 'Bloqueado'}</span></td>
           <td>
             ${isSelf ? '<small>Administrador</small>' : `
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
                 <button class="btn btn-success btn-sm" onclick="renewUserSaaS('${uid}', ${u.validadeMs || 0}, 30)">+30 Dias</button>
+                <button class="btn btn-outline btn-sm" onclick="renewUserSaaS('${uid}', ${u.validadeMs || 0}, 7)">+7 Dias</button>
                 <button class="btn btn-danger btn-sm" onclick="blockUserSaaS('${uid}')">Bloquear</button>
               </div>
             `}
@@ -1279,7 +1529,7 @@
       const base = Math.max(Date.now(), Number(currentValidMs || 0));
       const newValid = base + days * 24 * 60 * 60 * 1000;
       await db.ref('saas_usuarios/' + uid).update({ ativo: true, validadeMs: newValid });
-      showToast('Acesso liberado por +' + days + ' dias!');
+      showToast('Adicionado +' + days + ' dias com sucesso!');
       loadSaasUsers();
     }
 
@@ -1367,8 +1617,7 @@
     function renderProducts() {
       const tbody = document.getElementById('produtos-body');
       tbody.innerHTML = '';
-      const entries = Object.entries(storeData.produtos).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
-      entries.forEach(([id, p]) => {
+      Object.entries(storeData.produtos).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR')).forEach(([id, p]) => {
         const isProd = p.tipo !== 'servico';
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -1467,18 +1716,33 @@
     }
 
     function renderSelects() {
-      const prods = Object.entries(storeData.produtos).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
-      const prodOpts = '<option value="">-- Selecione um item --</option>' + prods.map(([id, p]) => `<option value="${id}">${p.nome} (${fmtBRL(p.preco)})</option>`).join('');
-      document.getElementById('venda-prod-select').innerHTML = prodOpts;
-      document.getElementById('orc-prod-select').innerHTML = prodOpts;
+      const allItems = Object.entries(storeData.produtos).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
+      const onlyProds = allItems.filter(([, p]) => p.tipo !== 'servico');
+
+      const allOpts = '<option value="">-- Selecione um item --</option>' + allItems.map(([id, p]) => `<option value="${id}">${p.nome} (${fmtBRL(p.preco)})</option>`).join('');
+      const prodOnlyOpts = '<option value="">-- Selecione um produto --</option>' + onlyProds.map(([id, p]) => `<option value="${id}">${p.nome} (Est: ${p.estAtual} | ${fmtBRL(p.preco)})</option>`).join('');
+
+      document.getElementById('venda-prod-select').innerHTML = allOpts;
+      document.getElementById('orc-prod-select').innerHTML = allOpts;
+      document.getElementById('os-prod-select').innerHTML = allOpts;
+      document.getElementById('troca-dev-select').innerHTML = prodOnlyOpts;
+      document.getElementById('troca-nov-select').innerHTML = prodOnlyOpts;
 
       const clis = Object.entries(storeData.clientes).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
       const cliOpts = '<option value="">Consumidor Não Identificado</option>' + clis.map(([id, c]) => `<option value="${id}">${c.nome} (${c.whats || ''})</option>`).join('');
       document.getElementById('venda-cliente-select').innerHTML = cliOpts;
       document.getElementById('orc-cliente-select').innerHTML = cliOpts;
+      document.getElementById('os-cliente-select').innerHTML = cliOpts;
+      document.getElementById('troca-cliente-select').innerHTML = cliOpts;
     }
 
-    // ==================== VENDAS & ORÇAMENTOS ====================
+    // ==================== CARRINHOS (VENDA, ORÇAMENTO, OS) ====================
+    function getCartRef(prefix) {
+      if (prefix === 'venda') return cartVenda;
+      if (prefix === 'orc') return cartOrc;
+      return cartOS;
+    }
+
     function fillItemPrice(prefix) {
       const id = document.getElementById(prefix + '-prod-select').value;
       const p = storeData.produtos[id];
@@ -1491,7 +1755,7 @@
       const prod = storeData.produtos[prodId];
       const qtd = Math.max(1, Number(document.getElementById(prefix + '-qtd').value || 1));
       const preco = parseBRL(document.getElementById(prefix + '-preco').value);
-      const list = prefix === 'venda' ? cartVenda : cartOrc;
+      const list = getCartRef(prefix);
 
       list.push({ prodId, nome: prod.nome, tipo: prod.tipo, custo: prod.custo || 0, qtd, preco, subtotal: qtd * preco });
       document.getElementById(prefix + '-qtd').value = 1;
@@ -1499,31 +1763,27 @@
     }
 
     function removeCartItem(prefix, idx) {
-      const list = prefix === 'venda' ? cartVenda : cartOrc;
+      const list = getCartRef(prefix);
       list.splice(idx, 1);
       renderCart(prefix);
     }
 
     function renderCart(prefix) {
-      const list = prefix === 'venda' ? cartVenda : cartOrc;
+      const list = getCartRef(prefix);
       const tbody = document.getElementById(prefix + '-cart-body');
       tbody.innerHTML = '';
       list.forEach((item, idx) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${item.nome}</td>
-          <td>${item.qtd}</td>
-          <td>${fmtBRL(item.preco)}</td>
-          <td><strong>${fmtBRL(item.subtotal)}</strong></td>
-          <td><button class="btn btn-danger btn-sm" onclick="removeCartItem('${prefix}', ${idx})">X</button></td>
-        `;
+        tr.innerHTML = prefix === 'os'
+          ? `<td>${item.nome}</td><td>${item.qtd}</td><td><strong>${fmtBRL(item.subtotal)}</strong></td><td><button class="btn btn-danger btn-sm" onclick="removeCartItem('os', ${idx})">X</button></td>`
+          : `<td>${item.nome}</td><td>${item.qtd}</td><td>${fmtBRL(item.preco)}</td><td><strong>${fmtBRL(item.subtotal)}</strong></td><td><button class="btn btn-danger btn-sm" onclick="removeCartItem('${prefix}', ${idx})">X</button></td>`;
         tbody.appendChild(tr);
       });
       updateCartTotals(prefix);
     }
 
     function updateCartTotals(prefix) {
-      const list = prefix === 'venda' ? cartVenda : cartOrc;
+      const list = getCartRef(prefix);
       const sub = list.reduce((s, i) => s + i.subtotal, 0);
       const desc = parseBRL(document.getElementById(prefix + '-desconto').value);
       const tot = Math.max(0, sub - desc);
@@ -1531,6 +1791,7 @@
       document.getElementById(prefix + '-total').textContent = fmtBRL(tot);
     }
 
+    // ==================== VENDAS ====================
     async function finalizeSale() {
       if (!cartVenda.length) return alert('Adicione pelo menos um item à venda.');
       const cliId = document.getElementById('venda-cliente-select').value;
@@ -1553,12 +1814,10 @@
       const key = db.ref().push().key;
       await db.ref(`lojas/${currentUser.uid}/vendas/${key}`).set(saleObj);
 
-      // Baixa automática no estoque
       for (const item of cartVenda) {
         const p = storeData.produtos[item.prodId];
         if (p && p.tipo !== 'servico') {
-          const novoEst = Math.max(0, Number(p.estAtual || 0) - item.qtd);
-          await db.ref(`lojas/${currentUser.uid}/produtos/${item.prodId}/estAtual`).set(novoEst);
+          await db.ref(`lojas/${currentUser.uid}/produtos/${item.prodId}/estAtual`).set(Math.max(0, Number(p.estAtual || 0) - item.qtd));
         }
       }
 
@@ -1569,6 +1828,357 @@
       openReceiptModal(saleObj, 'COMPROVANTE DE VENDA');
     }
 
+    function renderSalesHistory() {
+      const tbody = document.getElementById('vendas-history-body');
+      tbody.innerHTML = '';
+      Object.entries(storeData.vendas).sort((a,b) => b[1].data.localeCompare(a[1].data)).slice(0, 25).forEach(([id, v]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(v.data).toLocaleString('pt-BR')}</td>
+          <td>${v.clienteNome}</td>
+          <td>${v.pgto}</td>
+          <td><strong>${fmtBRL(v.total)}</strong></td>
+          <td><button class="btn btn-outline btn-sm" onclick='openReceiptModal(${JSON.stringify(v)}, "COMPROVANTE DE VENDA")'>Ver Cupom</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== TROCAS & DEVOLUÇÕES ====================
+    function fillTrocaPrice(side) {
+      const id = document.getElementById(`troca-${side}-select`).value;
+      const p = storeData.produtos[id];
+      document.getElementById(`troca-${side}-preco`).value = p ? Number(p.preco).toFixed(2).replace('.', ',') : '0,00';
+    }
+
+    function addTrocaItem(side) {
+      const prodId = document.getElementById(`troca-${side}-select`).value;
+      if (!prodId) return alert('Selecione um produto.');
+      const prod = storeData.produtos[prodId];
+      const qtd = Math.max(1, Number(document.getElementById(`troca-${side}-qtd`).value || 1));
+      const preco = parseBRL(document.getElementById(`troca-${side}-preco`).value);
+      const list = side === 'dev' ? trocaDevList : trocaNovList;
+
+      list.push({ prodId, nome: prod.nome, custo: prod.custo || 0, qtd, preco, subtotal: qtd * preco });
+      document.getElementById(`troca-${side}-qtd`).value = 1;
+      renderTrocaTables();
+    }
+
+    function removeTrocaItem(side, idx) {
+      (side === 'dev' ? trocaDevList : trocaNovList).splice(idx, 1);
+      renderTrocaTables();
+    }
+
+    function renderTrocaTables() {
+      ['dev', 'nov'].forEach(side => {
+        const list = side === 'dev' ? trocaDevList : trocaNovList;
+        const tbody = document.getElementById(`troca-${side}-body`);
+        tbody.innerHTML = '';
+        list.forEach((it, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${it.nome}</td><td>${it.qtd}</td><td><strong>${fmtBRL(it.subtotal)}</strong></td><td><button class="btn btn-danger btn-sm" onclick="removeTrocaItem('${side}', ${idx})">X</button></td>`;
+          tbody.appendChild(tr);
+        });
+      });
+
+      const totDev = trocaDevList.reduce((s, i) => s + i.subtotal, 0);
+      const totNov = trocaNovList.reduce((s, i) => s + i.subtotal, 0);
+      const diff = totNov - totDev;
+
+      document.getElementById('troca-tot-dev').textContent = fmtBRL(totDev);
+      document.getElementById('troca-tot-nov').textContent = fmtBRL(totNov);
+
+      const lbl = document.getElementById('troca-saldo-label');
+      const valEl = document.getElementById('troca-saldo-val');
+      if (diff > 0) {
+        lbl.textContent = 'CLIENTE PAGA DIFERENÇA (+ CAIXA):';
+        valEl.style.color = 'var(--success)';
+        valEl.textContent = fmtBRL(diff);
+      } else if (diff < 0) {
+        lbl.textContent = 'DEVOLVER TROCO AO CLIENTE (- CAIXA):';
+        valEl.style.color = 'var(--danger)';
+        valEl.textContent = fmtBRL(Math.abs(diff));
+      } else {
+        lbl.textContent = 'SALDO DA TROCA:';
+        valEl.style.color = 'var(--brand)';
+        valEl.textContent = 'R$ 0,00 (Troca equivalente)';
+      }
+    }
+
+    async function finalizeTroca() {
+      if (!trocaDevList.length && !trocaNovList.length) return alert('Adicione os itens devolvidos e/ou os novos itens.');
+      const cliId = document.getElementById('troca-cliente-select').value;
+      const cli = storeData.clientes[cliId] || null;
+      const pgto = document.getElementById('troca-pgto').value;
+      const obs = document.getElementById('troca-obs').value.trim();
+
+      const totDev = trocaDevList.reduce((s, i) => s + i.subtotal, 0);
+      const totNov = trocaNovList.reduce((s, i) => s + i.subtotal, 0);
+      const diff = totNov - totDev;
+
+      // 1. Atualiza estoque: devolvidos SOMAM, novos SUBTRAEM
+      for (const it of trocaDevList) {
+        const p = storeData.produtos[it.prodId];
+        if (p && p.tipo !== 'servico') {
+          await db.ref(`lojas/${currentUser.uid}/produtos/${it.prodId}/estAtual`).set(Number(p.estAtual || 0) + it.qtd);
+        }
+      }
+      for (const it of trocaNovList) {
+        const p = storeData.produtos[it.prodId];
+        if (p && p.tipo !== 'servico') {
+          const curEst = Number(p.estAtual || 0) + (trocaDevList.find(d => d.prodId === it.prodId)?.qtd || 0);
+          await db.ref(`lojas/${currentUser.uid}/produtos/${it.prodId}/estAtual`).set(Math.max(0, curEst - it.qtd));
+        }
+      }
+
+      // 2. Atualiza o caixa conforme diferença
+      const trocaObj = {
+        data: new Date().toISOString(),
+        clienteNome: cli ? cli.nome : 'Consumidor Final',
+        clienteWhats: cli ? cli.whats : '',
+        pgto, obs, totDev, totNov, diff,
+        devolvidos: [...trocaDevList],
+        novos: [...trocaNovList]
+      };
+
+      const key = db.ref().push().key;
+      await db.ref(`lojas/${currentUser.uid}/trocas/${key}`).set(trocaObj);
+
+      if (diff > 0) {
+        // Cliente pagou diferença -> entra no caixa como venda de complemento
+        const custoDiff = trocaNovList.reduce((s,i)=>s+(i.custo*i.qtd),0) - trocaDevList.reduce((s,i)=>s+(i.custo*i.qtd),0);
+        await db.ref(`lojas/${currentUser.uid}/vendas/${db.ref().push().key}`).set({
+          data: trocaObj.data,
+          clienteNome: trocaObj.clienteNome,
+          pgto,
+          subtotal: diff, desconto: 0, total: diff,
+          custoTotal: Math.max(0, custoDiff),
+          itens: [{ nome: 'Diferença de Troca', qtd: 1, preco: diff, subtotal: diff }]
+        });
+      } else if (diff < 0) {
+        // Loja devolveu dinheiro ao cliente -> registra saída paga no caixa
+        await db.ref(`lojas/${currentUser.uid}/despesas/${db.ref().push().key}`).set({
+          desc: `Devolução de Troca (${trocaObj.clienteNome} - ${pgto})`,
+          valor: Math.abs(diff),
+          venc: todayISO(),
+          status: 'pago'
+        });
+      }
+
+      trocaDevList = [];
+      trocaNovList = [];
+      document.getElementById('troca-obs').value = '';
+      renderTrocaTables();
+      showToast('Troca concluída! Estoque e caixa atualizados.');
+      openTrocaReceipt(trocaObj);
+    }
+
+    function openTrocaReceipt(t) {
+      const cfg = storeData.config;
+      lastReceiptWhats = (t.clienteWhats || '').replace(/\D/g, '');
+      lastReceiptTitle = 'comprovante_troca';
+
+      const devHtml = (t.devolvidos || []).map(i => `<div class="rcp-row rcp-plain"><span>+ ${i.qtd}x ${i.nome}</span><span>${fmtBRL(i.subtotal)}</span></div>`).join('') || '<div class="rcp-plain">Nenhum</div>';
+      const novHtml = (t.novos || []).map(i => `<div class="rcp-row rcp-plain"><span>- ${i.qtd}x ${i.nome}</span><span>${fmtBRL(i.subtotal)}</span></div>`).join('') || '<div class="rcp-plain">Nenhum</div>';
+
+      let acertoTxt = 'TROCA EQUIVALENTE: R$ 0,00';
+      if (t.diff > 0) acertoTxt = `PAGO PELO CLIENTE (${t.pgto}): ${fmtBRL(t.diff)}`;
+      if (t.diff < 0) acertoTxt = `DEVOLVIDO AO CLIENTE (${t.pgto}): ${fmtBRL(Math.abs(t.diff))}`;
+
+      document.getElementById('receipt-render-box').innerHTML = `
+        <div class="rcp-header-bold">${(cfg.nome || 'MINHA LOJA').toUpperCase()}</div>
+        <div class="rcp-header-bold">${cfg.endereco || ''}</div>
+        <div class="rcp-header-bold">TEL: ${cfg.telefone || ''}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">*** COMPROVANTE DE TROCA ***</div>
+        <div class="rcp-plain">DATA: ${new Date(t.data).toLocaleString('pt-BR')}</div>
+        <div class="rcp-plain">CLIENTE: ${t.clienteNome}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain">ITENS DEVOLVIDOS (CREDITO):</div>
+        ${devHtml}
+        <div class="rcp-row rcp-plain"><span>SUBTOTAL CREDITO:</span><span>${fmtBRL(t.totDev)}</span></div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain">NOVOS ITENS RETIRADOS:</div>
+        ${novHtml}
+        <div class="rcp-row rcp-plain"><span>SUBTOTAL NOVOS:</span><span>${fmtBRL(t.totNov)}</span></div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain">${acertoTxt}</div>
+        ${t.obs ? `<div class="rcp-plain">OBS: ${t.obs}</div>` : ''}
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">${cfg.rodape || 'Obrigado pela preferencia!'}</div>
+      `;
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function renderTrocasHistory() {
+      const tbody = document.getElementById('trocas-history-body');
+      tbody.innerHTML = '';
+      Object.entries(storeData.trocas).sort((a,b) => b[1].data.localeCompare(a[1].data)).forEach(([id, t]) => {
+        let badge = `<span class="badge badge-brand">R$ 0,00</span>`;
+        if (t.diff > 0) badge = `<span class="badge badge-success">+ ${fmtBRL(t.diff)} (Recebido)</span>`;
+        if (t.diff < 0) badge = `<span class="badge badge-danger">- ${fmtBRL(Math.abs(t.diff))} (Devolvido)</span>`;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${fmtDateBR(t.data)}</td>
+          <td>${t.clienteNome}</td>
+          <td>${fmtBRL(t.totDev)}</td>
+          <td>${fmtBRL(t.totNov)}</td>
+          <td>${badge}</td>
+          <td><button class="btn btn-outline btn-sm" onclick='openTrocaReceipt(${JSON.stringify(t)})'>Cupom</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== ORDEM DE SERVIÇO (OS) ====================
+    async function saveOS(concluirEFaturar) {
+      const equip = document.getElementById('os-equipamento').value.trim();
+      if (!equip) return alert('Informe o equipamento, veículo ou objeto da Ordem de Serviço.');
+
+      const cliId = document.getElementById('os-cliente-select').value;
+      const cli = storeData.clientes[cliId] || null;
+      const editId = document.getElementById('os-edit-id').value;
+      const key = editId || db.ref().push().key;
+
+      const sub = cartOS.reduce((s, i) => s + i.subtotal, 0);
+      const desc = parseBRL(document.getElementById('os-desconto').value);
+      const total = Math.max(0, sub - desc);
+      const status = concluirEFaturar ? 'Concluída' : document.getElementById('os-status').value;
+
+      const osObj = {
+        numero: editId && storeData.ordens_servico[editId] ? storeData.ordens_servico[editId].numero : Math.floor(1000 + Math.random() * 9000),
+        data: editId && storeData.ordens_servico[editId] ? storeData.ordens_servico[editId].data : new Date().toISOString(),
+        clienteId: cliId,
+        clienteNome: cli ? cli.nome : 'Cliente Balcão',
+        clienteWhats: cli ? cli.whats : '',
+        status,
+        previsao: document.getElementById('os-previsao').value,
+        equipamento: equip,
+        serial: document.getElementById('os-serial').value.trim(),
+        defeito: document.getElementById('os-defeito').value.trim(),
+        laudo: document.getElementById('os-laudo').value.trim(),
+        itens: [...cartOS],
+        subtotal: sub,
+        desconto: desc,
+        total,
+        faturada: concluirEFaturar ? true : (editId && storeData.ordens_servico[editId]?.faturada || false)
+      };
+
+      await db.ref(`lojas/${currentUser.uid}/ordens_servico/${key}`).set(osObj);
+
+      if (concluirEFaturar) {
+        const pgto = document.getElementById('os-pgto').value;
+        const custoTotal = cartOS.reduce((s, i) => s + ((i.custo || 0) * i.qtd), 0);
+
+        // Baixa peças no estoque
+        for (const item of cartOS) {
+          const p = storeData.produtos[item.prodId];
+          if (p && p.tipo !== 'servico') {
+            await db.ref(`lojas/${currentUser.uid}/produtos/${item.prodId}/estAtual`).set(Math.max(0, Number(p.estAtual || 0) - item.qtd));
+          }
+        }
+
+        // Lança entrada no financeiro/vendas
+        await db.ref(`lojas/${currentUser.uid}/vendas/${db.ref().push().key}`).set({
+          data: new Date().toISOString(),
+          clienteId: cliId,
+          clienteNome: osObj.clienteNome,
+          clienteWhats: osObj.clienteWhats,
+          pgto,
+          subtotal: sub, desconto: desc, total, custoTotal,
+          itens: cartOS.length ? [...cartOS] : [{ nome: `Serviço OS #${osObj.numero} (${equip})`, qtd: 1, preco: total, subtotal: total }]
+        });
+        showToast('OS Concluída, peças baixadas e valor lançado no caixa!');
+      } else {
+        showToast('Ordem de Serviço salva!');
+      }
+
+      resetOSForm();
+      openOSReceipt(osObj);
+    }
+
+    function editOS(id) {
+      const o = storeData.ordens_servico[id];
+      if (!o) return;
+      document.getElementById('os-edit-id').value = id;
+      document.getElementById('os-cliente-select').value = o.clienteId || '';
+      document.getElementById('os-status').value = o.status || 'Aberta';
+      document.getElementById('os-previsao').value = o.previsao || '';
+      document.getElementById('os-equipamento').value = o.equipamento || '';
+      document.getElementById('os-serial').value = o.serial || '';
+      document.getElementById('os-defeito').value = o.defeito || '';
+      document.getElementById('os-laudo').value = o.laudo || '';
+      document.getElementById('os-desconto').value = Number(o.desconto || 0).toFixed(2).replace('.', ',');
+      cartOS = [...(o.itens || [])];
+      renderCart('os');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetOSForm() {
+      ['os-edit-id','os-equipamento','os-serial','os-defeito','os-laudo'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('os-status').value = 'Aberta';
+      document.getElementById('os-desconto').value = '0,00';
+      cartOS = [];
+      renderCart('os');
+    }
+
+    function openOSReceipt(o) {
+      const cfg = storeData.config;
+      lastReceiptWhats = (o.clienteWhats || '').replace(/\D/g, '');
+      lastReceiptTitle = `os_${o.numero}`;
+
+      const itensHtml = (o.itens || []).map(i => `
+        <div class="rcp-plain">${i.qtd}x ${i.nome}</div>
+        <div class="rcp-row rcp-plain"><span>&nbsp;&nbsp;(${fmtBRL(i.preco)} un)</span><span>${fmtBRL(i.subtotal)}</span></div>
+      `).join('');
+
+      document.getElementById('receipt-render-box').innerHTML = `
+        <div class="rcp-header-bold">${(cfg.nome || 'MINHA LOJA').toUpperCase()}</div>
+        <div class="rcp-header-bold">${cfg.endereco || ''}</div>
+        <div class="rcp-header-bold">TEL: ${cfg.telefone || ''}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">*** ORDEM DE SERVICO #${o.numero} ***</div>
+        <div class="rcp-plain">DATA: ${new Date(o.data).toLocaleString('pt-BR')}</div>
+        <div class="rcp-plain">STATUS: ${o.status.toUpperCase()}</div>
+        ${o.previsao ? `<div class="rcp-plain">PREVISAO: ${fmtDateBR(o.previsao)}</div>` : ''}
+        <div class="rcp-plain">CLIENTE: ${o.clienteNome}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain">EQUIP/OBJETO: ${o.equipamento}</div>
+        ${o.serial ? `<div class="rcp-plain">SERIE/PLACA: ${o.serial}</div>` : ''}
+        ${o.defeito ? `<div class="rcp-plain">DEFEITO: ${o.defeito}</div>` : ''}
+        ${o.laudo ? `<div class="rcp-plain">SERVICO/LAUDO: ${o.laudo}</div>` : ''}
+        ${itensHtml ? `<div class="rcp-line"></div>${itensHtml}` : ''}
+        <div class="rcp-line"></div>
+        ${o.desconto > 0 ? `<div class="rcp-row rcp-plain"><span>DESCONTO:</span><span>-${fmtBRL(o.desconto)}</span></div>` : ''}
+        <div class="rcp-row rcp-plain" style="font-size:15px;"><span>TOTAL OS:</span><span>${fmtBRL(o.total)}</span></div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">${cfg.rodape || 'Obrigado pela preferencia!'}</div>
+      `;
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function renderOSHistory() {
+      const tbody = document.getElementById('os-history-body');
+      tbody.innerHTML = '';
+      Object.entries(storeData.ordens_servico).sort((a,b) => b[1].data.localeCompare(a[1].data)).forEach(([id, o]) => {
+        const badgeCls = o.status === 'Concluída' ? 'badge-success' : (o.status === 'Aguardando Peça' ? 'badge-danger' : 'badge-info');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>#${o.numero}</strong><br><small>${fmtDateBR(o.data)}</small></td>
+          <td>${o.clienteNome}</td>
+          <td>${o.equipamento}<br><small style="color:var(--text-muted)">${o.serial || ''}</small></td>
+          <td><span class="badge ${badgeCls}">${o.status}</span></td>
+          <td><strong>${fmtBRL(o.total)}</strong></td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="editOS('${id}')">Editar</button>
+            <button class="btn btn-outline btn-sm" onclick='openOSReceipt(${JSON.stringify(o)})'>Cupom</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== ORÇAMENTOS ====================
     async function finalizeQuote() {
       if (!cartOrc.length) return alert('Adicione pelo menos um item ao orçamento.');
       const cliId = document.getElementById('orc-cliente-select').value;
@@ -1613,8 +2223,7 @@
         custoTotal: (q.itens || []).reduce((s, i) => s + ((i.custo || 0) * i.qtd), 0),
         itens: q.itens || []
       };
-      const key = db.ref().push().key;
-      await db.ref(`lojas/${currentUser.uid}/vendas/${key}`).set(saleObj);
+      await db.ref(`lojas/${currentUser.uid}/vendas/${db.ref().push().key}`).set(saleObj);
       for (const item of saleObj.itens) {
         const p = storeData.produtos[item.prodId];
         if (p && p.tipo !== 'servico') {
@@ -1623,22 +2232,6 @@
       }
       showToast('Orçamento convertido em venda!');
       openReceiptModal(saleObj, 'COMPROVANTE DE VENDA');
-    }
-
-    function renderSalesHistory() {
-      const tbody = document.getElementById('vendas-history-body');
-      tbody.innerHTML = '';
-      Object.entries(storeData.vendas).sort((a,b) => b[1].data.localeCompare(a[1].data)).slice(0, 25).forEach(([id, v]) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${new Date(v.data).toLocaleString('pt-BR')}</td>
-          <td>${v.clienteNome}</td>
-          <td>${v.pgto}</td>
-          <td><strong>${fmtBRL(v.total)}</strong></td>
-          <td><button class="btn btn-outline btn-sm" onclick='openReceiptModal(${JSON.stringify(v)}, "COMPROVANTE DE VENDA")'>Ver Cupom</button></td>
-        `;
-        tbody.appendChild(tr);
-      });
     }
 
     function renderQuotesHistory() {
@@ -1713,7 +2306,6 @@
         } catch (e) {}
       }
 
-      // Fallback para PC: baixa o JPG e abre o WhatsApp Web
       downloadBlob(blob, `${lastReceiptTitle}.jpg`);
       const phone = lastReceiptWhats ? (lastReceiptWhats.startsWith('55') ? lastReceiptWhats : '55' + lastReceiptWhats) : '';
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent('Segue o comprovante em anexo!')}`, '_blank');
@@ -1758,18 +2350,17 @@
       const totalPendente = despesas.filter(([,d]) => d.status !== 'pago').reduce((s, [,d]) => s + Number(d.valor || 0), 0);
 
       document.getElementById('fin-kpis').innerHTML = `
-        <div class="kpi-card" style="border-left-color:var(--success);"><div class="kpi-label">Total Recebido (Vendas)</div><div class="kpi-val" style="color:var(--success);">${fmtBRL(totalEntradas)}</div></div>
-        <div class="kpi-card" style="border-left-color:var(--danger);"><div class="kpi-label">Despesas Pagas / Sangrias</div><div class="kpi-val" style="color:var(--danger);">${fmtBRL(totalPago)}</div></div>
+        <div class="kpi-card" style="border-left-color:var(--success);"><div class="kpi-label">Total Recebido (Vendas + OS + Trocas)</div><div class="kpi-val" style="color:var(--success);">${fmtBRL(totalEntradas)}</div></div>
+        <div class="kpi-card" style="border-left-color:var(--danger);"><div class="kpi-label">Despesas Pagas / Estornos Troca</div><div class="kpi-val" style="color:var(--danger);">${fmtBRL(totalPago)}</div></div>
         <div class="kpi-card" style="border-left-color:var(--warning);"><div class="kpi-label">Contas a Pagar</div><div class="kpi-val" style="color:var(--warning);">${fmtBRL(totalPendente)}</div></div>
         <div class="kpi-card"><div class="kpi-label">Saldo Líquido em Caixa</div><div class="kpi-val">${fmtBRL(totalEntradas - totalPago)}</div></div>
       `;
 
-      // Conferência por forma de pagamento
       const byMethod = {};
       vendas.forEach(v => { byMethod[v.pgto] = (byMethod[v.pgto] || 0) + Number(v.total || 0); });
       document.getElementById('caixa-conferencia').innerHTML = Object.keys(byMethod).length
         ? Object.entries(byMethod).map(([m, val]) => `<div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border);"><span>${m}</span><strong>${fmtBRL(val)}</strong></div>`).join('')
-        : '<div style="color:var(--text-muted); font-size:0.85rem;">Nenhuma venda registrada ainda.</div>';
+        : '<div style="color:var(--text-muted); font-size:0.85rem;">Nenhuma movimentação registrada ainda.</div>';
 
       const tbody = document.getElementById('expenses-body');
       tbody.innerHTML = '';
@@ -1806,15 +2397,14 @@
 
       const fat = vendas.reduce((s, v) => s + Number(v.total || 0), 0);
       const custo = vendas.reduce((s, v) => s + Number(v.custoTotal || 0), 0);
-      const ticket = vendas.length ? fat / vendas.length : 0;
+      const osAbertas = Object.values(storeData.ordens_servico).filter(o => o.status !== 'Concluída').length;
       const pagar = Object.values(storeData.despesas).filter(d => d.status !== 'pago').reduce((s, d) => s + Number(d.valor || 0), 0);
 
       document.getElementById('kpi-fat').textContent = fmtBRL(fat);
       document.getElementById('kpi-lucro').textContent = fmtBRL(fat - custo);
-      document.getElementById('kpi-ticket').textContent = `${vendas.length} | ${fmtBRL(ticket)}`;
+      document.getElementById('kpi-os-abertas').textContent = osAbertas;
       document.getElementById('kpi-pagar').textContent = fmtBRL(pagar);
 
-      // Gráfico últimos 7 dias
       const days = [];
       for (let i = 6; i >= 0; i--) {
         const d = new Date(Date.now() - i * 86400000);
@@ -1831,16 +2421,15 @@
         </div>
       `).join('');
 
-      // Estoque baixo
       const low = Object.values(storeData.produtos).filter(p => p.tipo !== 'servico' && Number(p.estAtual || 0) <= 5);
       document.getElementById('dash-low-stock').innerHTML = low.length
         ? low.map(p => `<div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);"><span>${p.nome}</span><span class="badge badge-danger">${p.estAtual} un.</span></div>`).join('')
         : 'Nenhum produto com estoque crítico.';
     }
 
-    // Inicializa ícones e datas padrão
     document.getElementById('orc-validade').value = todayISO();
     document.getElementById('exp-venc').value = todayISO();
+    document.getElementById('os-previsao').value = todayISO();
     lucide.createIcons();
   </script>
 </body>
