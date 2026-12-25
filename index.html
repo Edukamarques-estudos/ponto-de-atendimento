@@ -7,12 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ponto de Atendimento" />
-  <title>Ponto de Atendimento — PDV, OS, Trocas & Gestão</title>
+  <title>Ponto de Atendimento — PDV, OS, Trocas, Etiquetas & Gestão</title>
 
-  <!-- Fontes, Ícones e Gerador de Imagem JPG -->
+  <!-- Fontes, Ícones, Código de Barras e Gerador de Imagem JPG -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Firebase Compat SDK -->
@@ -167,29 +168,29 @@
     .sidebar-nav {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 10px;
+      padding: 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
     .nav-section-lbl {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      padding: 10px 12px 4px;
+      padding: 9px 12px 3px;
     }
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 10px 13px;
+      gap: 10px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: none;
       background: transparent;
       color: var(--text);
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
@@ -198,13 +199,13 @@
     .nav-item:hover { background: var(--brand-soft); color: var(--brand); }
     .nav-item.active { background: var(--brand); color: #fff; }
     .sidebar-footer {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-top: 1px solid var(--border);
       font-size: 0.78rem;
       color: var(--text-muted);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .topbar-mobile {
@@ -303,6 +304,24 @@
     }
     .input:focus { border-color: var(--brand); }
 
+    .scanner-box {
+      background: var(--brand-soft);
+      border: 1.5px dashed var(--brand);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+    .scanner-box label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--brand);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -400,6 +419,93 @@
     .rcp-plain { font-weight: 400 !important; }
     .rcp-line { border-top: 1px dashed #6B6238; margin: 8px 0; }
     .rcp-row { display: flex; justify-content: space-between; gap: 8px; }
+
+    /* ==================== ETIQUETAS DE CÓDIGO DE BARRAS ==================== */
+    .label-preview-wrapper {
+      background: #E5E7EB;
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    body.dark .label-preview-wrapper { background: #090D12; }
+
+    .labels-sheet {
+      background: #FFFFFF;
+      color: #000000;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .labels-sheet * { color: #000000 !important; }
+
+    /* Layouts por modelo */
+    .labels-sheet.tpl-termica-50x30 { width: 52mm; padding: 1mm; gap: 2mm; flex-direction: column; }
+    .labels-sheet.tpl-gondola-80x30 { width: 82mm; padding: 1mm; gap: 2mm; flex-direction: column; }
+    .labels-sheet.tpl-mini-33x21 { width: 105mm; padding: 2mm; gap: 1.5mm; }
+    .labels-sheet.tpl-a4-3col { width: 210mm; padding: 12.7mm 4.6mm; column-gap: 2.5mm; row-gap: 0; }
+    .labels-sheet.tpl-a4-2col { width: 210mm; padding: 15.5mm 4.5mm; column-gap: 3mm; row-gap: 0; }
+
+    .lbl-card {
+      border: 1px dashed #9CA3AF;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Medidas exatas de cada etiqueta */
+    .tpl-termica-50x30 .lbl-card { width: 50mm; height: 30mm; padding: 1.5mm 2mm; }
+    .tpl-gondola-80x30 .lbl-card { width: 80mm; height: 30mm; padding: 2mm 3mm; flex-direction: row; justify-content: space-between; text-align: left; }
+    .tpl-mini-33x21 .lbl-card { width: 33mm; height: 21mm; padding: 1mm; }
+    .tpl-a4-3col .lbl-card { width: 66.7mm; height: 25.4mm; padding: 1.5mm 2mm; }
+    .tpl-a4-2col .lbl-card { width: 99mm; height: 38mm; padding: 2.5mm 3.5mm; }
+
+    .lbl-store { font-size: 7px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1; }
+    .lbl-name { font-size: 8.5px; font-weight: 700; line-height: 1.15; max-height: 2.3em; overflow: hidden; margin: 1px 0; }
+    .lbl-price { font-size: 11px; font-weight: 800; line-height: 1.1; }
+    .lbl-svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    /* Ajustes específicos Gôndola 80x30 */
+    .tpl-gondola-80x30 .lbl-gondola-left { flex: 1; padding-right: 2mm; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+    .tpl-gondola-80x30 .lbl-name { font-size: 10px; font-weight: 800; }
+    .tpl-gondola-80x30 .lbl-gondola-right { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; min-width: 26mm; border-left: 1px solid #000; padding-left: 2mm; }
+    .tpl-gondola-80x30 .lbl-price { font-size: 15px; font-weight: 900; }
+
+    /* Ajustes específicos Mini 33x21 */
+    .tpl-mini-33x21 .lbl-store { display: none; }
+    .tpl-mini-33x21 .lbl-name { font-size: 7px; }
+    .tpl-mini-33x21 .lbl-price { font-size: 8.5px; }
+
+    /* Ajustes específicos A4 2 colunas */
+    .tpl-a4-2col .lbl-store { font-size: 8.5px; }
+    .tpl-a4-2col .lbl-name { font-size: 11px; }
+    .tpl-a4-2col .lbl-price { font-size: 14px; }
+
+    /* ==================== REGRAS DE IMPRESSÃO LIMPA ==================== */
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area-container, #print-area-container * { visibility: visible !important; }
+      #print-area-container {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .labels-sheet { box-shadow: none !important; margin: 0 !important; }
+      .lbl-card { border: none !important; }
+    }
 
     /* ==================== MODAIS & TOAST ==================== */
     .modal-backdrop {
@@ -540,7 +646,7 @@
         <div class="auth-logo-icon"><i data-lucide="store" size="24"></i></div>
         <div>
           <h2 style="font-size:1.25rem; font-weight:800;">Ponto de Atendimento</h2>
-          <p style="font-size:0.8rem; color:var(--text-muted);">PDV, OS, Trocas, Estoque & Compras</p>
+          <p style="font-size:0.8rem; color:var(--text-muted);">PDV, OS, Trocas, Etiquetas & Gestão</p>
         </div>
       </div>
 
@@ -582,7 +688,7 @@
         </button>
       </div>
 
-      <div class="sys-version-discreet" style="margin-top:14px;">v.<span class="app-ver-label">2412202601</span></div>
+      <div class="sys-version-discreet" style="margin-top:14px;">v.<span class="app-ver-label">2512202601</span></div>
     </div>
   </section>
 
@@ -652,6 +758,7 @@
 
         <div class="nav-section-lbl">Estoque & Suprimentos</div>
         <button class="nav-item" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="17"></i> Produtos & Serviços</button>
+        <button class="nav-item" data-page="etiquetas" onclick="goPage('etiquetas')"><i data-lucide="barcode" size="17"></i> Etiquetas & Cód. Barras</button>
         <button class="nav-item" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="17"></i> Compras & Notas Entrada</button>
         <button class="nav-item" data-page="fornecedores" onclick="goPage('fornecedores')"><i data-lucide="building-2" size="17"></i> Fornecedores</button>
 
@@ -672,7 +779,7 @@
           <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openPasswordModal(true)"><i data-lucide="key-round" size="14"></i> Senha</button>
           <button class="btn btn-outline btn-sm" style="flex:1;" onclick="logoutUser()"><i data-lucide="log-out" size="14"></i> Sair</button>
         </div>
-        <div class="sys-version-discreet">v.<span class="app-ver-label">2412202601</span></div>
+        <div class="sys-version-discreet">v.<span class="app-ver-label">2512202601</span></div>
       </div>
     </aside>
 
@@ -731,21 +838,31 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 2: VENDAS (PDV) ===== -->
+      <!-- ===== PÁGINA 2: VENDAS (PDV COM LEITOR DE CÓDIGO DE BARRAS) ===== -->
       <section class="page-section" id="page-vendas">
         <div class="page-header">
           <div>
             <h1 class="page-title">Frente de Caixa (PDV)</h1>
-            <div class="page-sub">Registre vendas, dê baixa automática no estoque e gere cupom JPG</div>
+            <div class="page-sub">Passe o leitor de código de barras ou selecione o produto e gere cupom JPG</div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <div class="card-title"><i data-lucide="plus-circle" size="18"></i> Adicionar Produto ou Serviço</div>
+
+            <!-- Campo Leitor Código de Barras -->
+            <div class="scanner-box">
+              <label for="venda-barcode-input"><i data-lucide="barcode" size="15"></i> Leitor Código de Barras / Busca Rápida (Enter)</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="venda-barcode-input" class="input" style="background:var(--surface);" placeholder="Bipe o código de barras ou digite o código..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); scanBarcodeToVenda(); }" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="scanBarcodeToVenda()">Lançar</button>
+              </div>
+            </div>
+
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
-                <label>Produto / Serviço</label>
+                <label>Ou Selecione na Lista</label>
                 <select id="venda-prod-select" class="input" onchange="fillItemPrice('venda')"></select>
               </div>
               <div class="form-group">
@@ -1132,13 +1249,16 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 6: PRODUTOS & SERVIÇOS ===== -->
+      <!-- ===== PÁGINA 6: PRODUTOS & SERVIÇOS (COM CÓDIGO DE BARRAS) ===== -->
       <section class="page-section" id="page-produtos">
         <div class="page-header">
           <div>
             <h1 class="page-title">Produtos & Serviços</h1>
-            <div class="page-sub">Cadastre preços, custos e controle o saldo diário do estoque</div>
+            <div class="page-sub">Cadastre código de barras, preços, custos e controle o saldo diário do estoque</div>
           </div>
+          <button class="btn btn-outline btn-sm" onclick="goPage('etiquetas')">
+            <i data-lucide="barcode" size="15"></i> Imprimir Etiquetas
+          </button>
         </div>
 
         <div class="card">
@@ -1156,6 +1276,15 @@
               <div class="form-group" style="grid-column: span 2;">
                 <label>Nome do Produto ou Serviço</label>
                 <input type="text" id="prod-nome" class="input" placeholder="Ex: Troca de Óleo ou Camiseta P" required />
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Código de Barras / SKU</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="prod-barcode" class="input" placeholder="Bipe, digite ou gere automático" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="generateRandomBarcode()" title="Gerar código único">
+                    <i data-lucide="wand-2" size="14"></i> Gerar
+                  </button>
+                </div>
               </div>
               <div class="form-group">
                 <label>Custo (R$)</label>
@@ -1182,17 +1311,96 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><i data-lucide="list" size="18"></i> Catálogo Cadastrado</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div class="card-title" style="margin:0;"><i data-lucide="list" size="18"></i> Catálogo Cadastrado</div>
+            <button class="btn btn-warning btn-sm" onclick="generateMissingBarcodes()">
+              <i data-lucide="barcode" size="14"></i> Gerar Código nos Itens Sem Código
+            </button>
+          </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nome</th><th>Tipo</th><th>Custo</th><th>Venda</th><th>Est. Inicial</th><th>Saldo do Dia</th><th>Ações</th></tr></thead>
+              <thead><tr><th>Cód. Barras</th><th>Nome</th><th>Tipo</th><th>Custo</th><th>Venda</th><th>Saldo Dia</th><th>Ações</th></tr></thead>
               <tbody id="produtos-body"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ===== PÁGINA 7: COMPRAS DE MERCADORIAS & NOTAS DE ENTRADA ===== -->
+      <!-- ===== PÁGINA 7: CENTRAL DE ETIQUETAS & CÓDIGO DE BARRAS ===== -->
+      <section class="page-section" id="page-etiquetas">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Etiquetas & Código de Barras</h1>
+            <div class="page-sub">Escolha o modelo da etiqueta, a quantidade por produto e imprima direto</div>
+          </div>
+          <button class="btn btn-primary" onclick="window.print()">
+            <i data-lucide="printer" size="18"></i> Imprimir Etiquetas Agora
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Configuração dos Itens e Modelo -->
+          <div class="card">
+            <div class="card-title"><i data-lucide="sliders" size="18"></i> 1. Modelo & Opções da Etiqueta</div>
+
+            <div class="form-group">
+              <label>Formato / Tamanho da Etiqueta</label>
+              <select id="lbl-template" class="input" onchange="renderLabelsSheet()">
+                <option value="tpl-termica-50x30">Etiqueta Adesiva Padrão — 50mm x 30mm (Rolo Térmico)</option>
+                <option value="tpl-gondola-80x30">Gôndola / Prateleira — 80mm x 30mm (Preço Destaque)</option>
+                <option value="tpl-mini-33x21">Mini Peça / Bijuteria — 33mm x 21mm (3 Colunas)</option>
+                <option value="tpl-a4-3col">Folha A4 — 3 Colunas (66,7mm x 25,4mm / Pimaco 6180)</option>
+                <option value="tpl-a4-2col">Folha A4 Grande — 2 Colunas (99mm x 38mm / Caixas)</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px; font-size:0.83rem; font-weight:600;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="lbl-show-store" checked onchange="renderLabelsSheet()" /> Nome da Loja
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="lbl-show-price" checked onchange="renderLabelsSheet()" /> Preço (R$)
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="lbl-show-code" checked onchange="renderLabelsSheet()" /> Número do Código
+              </label>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong style="font-size:0.84rem;">2. Quantidade de Etiquetas por Produto:</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillLabelQtyFromStock()">Puxar Qtd do Estoque</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearLabelQuantities()">Zerar Tudo</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="max-height:340px; overflow-y:auto;">
+              <table>
+                <thead><tr><th>Produto</th><th>Código</th><th>Est.</th><th style="width:82px;">Qtd Etiq.</th></tr></thead>
+                <tbody id="lbl-products-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pré-visualização Real para Impressão -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div class="card-title" style="margin:0;"><i data-lucide="eye" size="18"></i> Pré-visualização de Impressão</div>
+              <span class="badge badge-brand" id="lbl-total-count">0 etiquetas</span>
+            </div>
+
+            <div class="label-preview-wrapper" id="print-area-container">
+              <div class="labels-sheet tpl-termica-50x30" id="labels-sheet-output"></div>
+            </div>
+
+            <button class="btn btn-success" style="width:100%; margin-top:12px;" onclick="window.print()">
+              <i data-lucide="printer" size="18"></i> Enviar para Impressora (Térmica ou A4)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 8: COMPRAS DE MERCADORIAS & NOTAS DE ENTRADA ===== -->
       <section class="page-section" id="page-compras">
         <div class="page-header">
           <div>
@@ -1362,7 +1570,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 8: CADASTRO DE FORNECEDORES (CPF OU CNPJ AUTOMÁTICO) ===== -->
+      <!-- ===== PÁGINA 9: CADASTRO DE FORNECEDORES (CPF OU CNPJ AUTOMÁTICO) ===== -->
       <section class="page-section" id="page-fornecedores">
         <div class="page-header">
           <div>
@@ -1417,7 +1625,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 9: CLIENTES (CPF OU CNPJ AUTOMÁTICO + VIACEP) ===== -->
+      <!-- ===== PÁGINA 10: CLIENTES (CPF OU CNPJ AUTOMÁTICO + VIACEP) ===== -->
       <section class="page-section" id="page-clientes">
         <div class="page-header">
           <div>
@@ -1484,7 +1692,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 10: FINANCEIRO & CONFERÊNCIA DE CAIXA ===== -->
+      <!-- ===== PÁGINA 11: FINANCEIRO & CONFERÊNCIA DE CAIXA ===== -->
       <section class="page-section" id="page-financeiro">
         <div class="page-header">
           <div>
@@ -1541,7 +1749,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 11: ADM (DADOS DA LOJA PARA O CUPOM) ===== -->
+      <!-- ===== PÁGINA 12: ADM (DADOS DA LOJA PARA O CUPOM) ===== -->
       <section class="page-section" id="page-adm">
         <div class="page-header">
           <div>
@@ -1579,23 +1787,23 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 12: TUTORIAL & NOVIDADES ===== -->
+      <!-- ===== PÁGINA 13: TUTORIAL & NOVIDADES ===== -->
       <section class="page-section" id="page-tutorial">
         <div class="page-header">
           <div>
             <h1 class="page-title">Tutorial & Novidades</h1>
             <div class="page-sub">Guia rápido de operação do dia a dia e histórico de atualizações</div>
           </div>
-          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2412202601</span></span>
+          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2512202601</span></span>
         </div>
 
         <div class="card" style="border-left: 4px solid var(--success);">
-          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2412202601</span></div>
+          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2512202601</span></div>
           <ul style="padding-left:18px; font-size:0.84rem; line-height:1.65; color:var(--text);">
-            <li><strong>Detecção Automática de CPF e CNPJ:</strong> Nas telas de Clientes, Fornecedores e ADM, o campo identifica sozinho se você digitou 11 números (CPF) ou 14 números (CNPJ) e aplica a pontuação correta.</li>
-            <li><strong>Compras & Notas de Entrada:</strong> Puxe itens com estoque baixo em 1 clique, envie pedidos pelo WhatsApp do fornecedor e dê entrada de notas somando estoque e lançando boleto no Contas a Pagar.</li>
-            <li><strong>Instalação Rápida Android & iPhone (Apple):</strong> Botão <em>Instalar App</em> ao lado do seletor de tema para usar o sistema em tela cheia sem barra de navegador.</li>
-            <li><strong>Ordem de Serviço (OS) & Trocas:</strong> Controle completo de atendimento técnico, devoluções, ajuste automático de estoque/caixa e cupom amarelo JPG.</li>
+            <li><strong>Código de Barras & Leitor no PDV:</strong> Cadastre códigos de fábrica ou gere códigos automáticos com 1 clique. Na tela de Vendas, basta bipar com leitor USB/Bluetooth que o item cai direto no carrinho.</li>
+            <li><strong>Impressão de Etiquetas (5 Modelos):</strong> Acesse <em>Etiquetas & Cód. Barras</em> para imprimir etiquetas térmicas (50x30mm), gôndola (80x30mm), mini peça (33x21mm) ou folhas A4 (2 ou 3 colunas).</li>
+            <li><strong>Detecção Automática de CPF e CNPJ:</strong> Nas telas de Clientes, Fornecedores e ADM, o campo identifica sozinho 11 números (CPF) ou 14 números (CNPJ).</li>
+            <li><strong>Compras & Notas de Entrada:</strong> Puxe itens com estoque baixo em 1 clique, envie pedidos pelo WhatsApp e dê entrada de notas somando estoque e lançando boleto no Contas a Pagar.</li>
           </ul>
         </div>
 
@@ -1607,12 +1815,12 @@
               <p>Acesse <strong>ADM (Dados da Loja)</strong> e preencha Nome, Endereço e Telefone. Essas informações saem em negrito no topo de todos os cupons JPG.</p>
             </div>
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="package" size="16"></i> 2. Cadastre Produtos & Serviços</div>
-              <p>Em <strong>Produtos & Serviços</strong>, escolha se é Produto (com controle de estoque inicial e saldo do dia) ou Serviço/Mão de Obra, informando custo e preço de venda.</p>
+              <div class="tut-item-head"><i data-lucide="barcode" size="16"></i> 2. Produtos & Código de Barras</div>
+              <p>Em <strong>Produtos & Serviços</strong>, bipe o código de barras original ou clique em <em>Gerar</em>. Depois acesse <strong>Etiquetas & Cód. Barras</strong> para imprimir.</p>
             </div>
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="shopping-cart" size="16"></i> 3. Vendas (PDV) e Cupom JPG</div>
-              <p>Selecione os itens, escolha a forma de pagamento e clique em <strong>Finalizar Venda</strong>. O sistema baixa o estoque e gera o cupom amarelo pronto para enviar no WhatsApp.</p>
+              <div class="tut-item-head"><i data-lucide="shopping-cart" size="16"></i> 3. Vendas Rápidas com Leitor</div>
+              <p>Na tela <strong>Vendas (PDV)</strong>, deixe o cursor no campo do leitor e bipe os produtos. Cada bipagem adiciona o item ou soma +1 na quantidade automaticamente.</p>
             </div>
             <div class="tut-item">
               <div class="tut-item-head"><i data-lucide="wrench" size="16"></i> 4. Ordem de Serviço (OS)</div>
@@ -1620,17 +1828,17 @@
             </div>
             <div class="tut-item">
               <div class="tut-item-head"><i data-lucide="arrow-left-right" size="16"></i> 5. Trocas & Devoluções</div>
-              <p>Informe o item devolvido (volta para o estoque) e o novo item levado (sai do estoque). O sistema calcula automaticamente se o cliente paga diferença ou recebe troco.</p>
+              <p>Informe o item devolvido (volta para o estoque) e o novo item levado (sai do estoque). O sistema calcula automaticamente diferença ou troco.</p>
             </div>
             <div class="tut-item">
               <div class="tut-item-head"><i data-lucide="truck" size="16"></i> 6. Fornecedores & Notas Entrada</div>
-              <p>Cadastre seus fornecedores, monte a <strong>Lista de Compras</strong> e, quando a mercadoria chegar, lance a <strong>Nota de Entrada</strong> para somar o estoque e atualizar custos.</p>
+              <p>Cadastre fornecedores, monte a <strong>Lista de Compras</strong> e lance a <strong>Nota de Entrada</strong> para somar o estoque e atualizar custos.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== PÁGINA 13: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
+      <!-- ===== PÁGINA 14: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
       <section class="page-section" id="page-saas">
         <div class="page-header">
           <div>
@@ -1664,8 +1872,8 @@
     <nav class="bottom-nav">
       <button class="bnav-btn active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i>Início</button>
       <button class="bnav-btn" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i>Vendas</button>
-      <button class="bnav-btn" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i>OS</button>
-      <button class="bnav-btn" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="18"></i>Compras</button>
+      <button class="bnav-btn" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="18"></i>Itens</button>
+      <button class="bnav-btn" data-page="etiquetas" onclick="goPage('etiquetas')"><i data-lucide="barcode" size="18"></i>Etiquetas</button>
       <button class="bnav-btn" data-page="tutorial" onclick="goPage('tutorial')"><i data-lucide="book-open" size="18"></i>Ajuda</button>
     </nav>
   </div>
@@ -1787,7 +1995,7 @@
 
   <script>
     // ==================== VERSÃO DO SISTEMA (DATA + SEQUÊNCIA DO DIA) ====================
-    const APP_VERSION = "2412202601";
+    const APP_VERSION = "2512202601";
     document.querySelectorAll('.app-ver-label').forEach(el => el.textContent = APP_VERSION);
 
     // ==================== PWA MANIFEST & SERVICE WORKER INLINE ====================
@@ -1906,6 +2114,7 @@
     let trocaNovList = [];
     let notaItemsList = [];
     let listaCompraItems = [];
+    let labelQuantities = {};
     let lastReceiptWhats = '';
     let lastReceiptTitle = 'comprovante';
 
@@ -2128,6 +2337,8 @@
 
         fillAdmForm();
         renderProducts();
+        renderLabelsTable();
+        renderLabelsSheet();
         renderSuppliers();
         renderClients();
         renderSelects();
@@ -2149,6 +2360,8 @@
       document.querySelectorAll('.nav-item, .bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
       document.getElementById('sidebar').classList.remove('open');
       if (page === 'saas') loadSaasUsers();
+      if (page === 'vendas') setTimeout(() => document.getElementById('venda-barcode-input')?.focus(), 100);
+      if (page === 'etiquetas') { renderLabelsTable(); renderLabelsSheet(); }
     }
 
     function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
@@ -2229,7 +2442,33 @@
       showToast('Dados da loja salvos!');
     }
 
-    // ==================== PRODUTOS & SERVIÇOS ====================
+    // ==================== PRODUTOS, CÓDIGO DE BARRAS & ETIQUETAS ====================
+    function buildUniqueBarcodeNumber() {
+      const existing = new Set(Object.values(storeData.produtos).map(p => String(p.barcode || '').trim()));
+      let code = '';
+      do {
+        const rand9 = String(Math.floor(100000000 + Math.random() * 900000000));
+        code = '789' + rand9;
+      } while (existing.has(code));
+      return code;
+    }
+
+    function generateRandomBarcode() {
+      document.getElementById('prod-barcode').value = buildUniqueBarcodeNumber();
+      showToast('Código único gerado!');
+    }
+
+    async function generateMissingBarcodes() {
+      const entries = Object.entries(storeData.produtos).filter(([, p]) => !p.barcode || !String(p.barcode).trim());
+      if (!entries.length) return showToast('Todos os itens já possuem código!');
+      for (const [id] of entries) {
+        const code = buildUniqueBarcodeNumber();
+        storeData.produtos[id].barcode = code;
+        await db.ref(`lojas/${currentUser.uid}/produtos/${id}/barcode`).set(code);
+      }
+      showToast(`${entries.length} código(s) gerado(s) com sucesso!`);
+    }
+
     function toggleStockFields() {
       const isProd = document.getElementById('prod-tipo').value === 'produto';
       document.getElementById('box-est-ini').style.display = isProd ? 'block' : 'none';
@@ -2240,8 +2479,10 @@
       e.preventDefault();
       const id = document.getElementById('prod-id').value || db.ref().push().key;
       const tipo = document.getElementById('prod-tipo').value;
+      const barcode = document.getElementById('prod-barcode').value.trim() || buildUniqueBarcodeNumber();
       await db.ref(`lojas/${currentUser.uid}/produtos/${id}`).set({
         tipo,
+        barcode,
         nome: document.getElementById('prod-nome').value.trim(),
         custo: parseBRL(document.getElementById('prod-custo').value),
         preco: parseBRL(document.getElementById('prod-preco').value),
@@ -2249,7 +2490,7 @@
         estAtual: tipo === 'produto' ? Number(document.getElementById('prod-est-atual').value || 0) : 0
       });
       resetProdForm();
-      showToast('Item salvo!');
+      showToast('Item salvo com código ' + barcode + '!');
     }
 
     function editProduct(id) {
@@ -2259,6 +2500,7 @@
       document.getElementById('prod-tipo').value = p.tipo || 'produto';
       toggleStockFields();
       document.getElementById('prod-nome').value = p.nome;
+      document.getElementById('prod-barcode').value = p.barcode || '';
       document.getElementById('prod-custo').value = Number(p.custo || 0).toFixed(2).replace('.', ',');
       document.getElementById('prod-preco').value = Number(p.preco || 0).toFixed(2).replace('.', ',');
       document.getElementById('prod-est-ini').value = p.estIni || 0;
@@ -2275,10 +2517,16 @@
     function resetProdForm() {
       document.getElementById('prod-id').value = '';
       document.getElementById('prod-nome').value = '';
+      document.getElementById('prod-barcode').value = '';
       document.getElementById('prod-custo').value = '0,00';
       document.getElementById('prod-preco').value = '0,00';
       document.getElementById('prod-est-ini').value = '0';
       document.getElementById('prod-est-atual').value = '0';
+    }
+
+    function quickPrintSingleProduct(id) {
+      labelQuantities = { [id]: 1 };
+      goPage('etiquetas');
     }
 
     function renderProducts() {
@@ -2288,19 +2536,178 @@
         const isProd = p.tipo !== 'servico';
         const tr = document.createElement('tr');
         tr.innerHTML = `
+          <td><code style="font-size:0.78rem; background:var(--surface-2); padding:2px 6px; border-radius:6px; border:1px solid var(--border);">${p.barcode || '-'}</code></td>
           <td><strong>${p.nome}</strong></td>
           <td><span class="badge ${isProd ? 'badge-brand' : 'badge-warning'}">${isProd ? 'Produto' : 'Serviço'}</span></td>
           <td>${fmtBRL(p.custo)}</td>
           <td><strong>${fmtBRL(p.preco)}</strong></td>
-          <td>${isProd ? p.estIni : '-'}</td>
           <td>${isProd ? `<strong style="color:${p.estAtual <= 5 ? 'var(--danger)' : 'var(--success)'}">${p.estAtual}</strong>` : '-'}</td>
-          <td>
+          <td style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="quickPrintSingleProduct('${id}')" title="Imprimir Etiqueta"><i data-lucide="barcode" size="13"></i></button>
             <button class="btn btn-outline btn-sm" onclick="editProduct('${id}')">Editar</button>
             <button class="btn btn-danger btn-sm" onclick="deleteProduct('${id}')">X</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
+      lucide.createIcons();
+    }
+
+    // ==================== CENTRAL DE IMPRESSÃO DE ETIQUETAS ====================
+    function renderLabelsTable() {
+      const tbody = document.getElementById('lbl-products-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      Object.entries(storeData.produtos).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR')).forEach(([id, p]) => {
+        const q = labelQuantities[id] || 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${p.nome}</strong><br><small style="color:var(--text-muted)">${fmtBRL(p.preco)}</small></td>
+          <td><small>${p.barcode || 'Sem cód.'}</small></td>
+          <td>${p.tipo !== 'servico' ? (p.estAtual || 0) : '-'}</td>
+          <td>
+            <input type="number" min="0" max="500" value="${q}" class="input" style="padding:5px 7px; font-size:0.84rem;"
+              onchange="setLabelQty('${id}', this.value)" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setLabelQty(id, val) {
+      labelQuantities[id] = Math.max(0, Number(val || 0));
+      renderLabelsSheet();
+    }
+
+    function fillLabelQtyFromStock() {
+      Object.entries(storeData.produtos).forEach(([id, p]) => {
+        if (p.tipo !== 'servico' && Number(p.estAtual || 0) > 0) {
+          labelQuantities[id] = Number(p.estAtual);
+        }
+      });
+      renderLabelsTable();
+      renderLabelsSheet();
+      showToast('Quantidades preenchidas pelo saldo em estoque!');
+    }
+
+    function clearLabelQuantities() {
+      labelQuantities = {};
+      renderLabelsTable();
+      renderLabelsSheet();
+    }
+
+    function renderLabelsSheet() {
+      const sheet = document.getElementById('labels-sheet-output');
+      if (!sheet) return;
+      const tpl = document.getElementById('lbl-template').value;
+      const showStore = document.getElementById('lbl-show-store').checked;
+      const showPrice = document.getElementById('lbl-show-price').checked;
+      const showCode = document.getElementById('lbl-show-code').checked;
+      const storeName = (storeData.config.nome || 'MINHA LOJA').toUpperCase();
+
+      sheet.className = 'labels-sheet ' + tpl;
+      sheet.innerHTML = '';
+
+      let totalLabels = 0;
+      const barHeight = tpl === 'tpl-mini-33x21' ? 20 : (tpl === 'tpl-a4-2col' ? 36 : 26);
+      const barWidth = tpl === 'tpl-mini-33x21' ? 1.0 : (tpl === 'tpl-a4-2col' ? 1.6 : 1.25);
+
+      Object.entries(storeData.produtos).forEach(([id, p]) => {
+        const qty = Number(labelQuantities[id] || 0);
+        if (qty <= 0) return;
+        const codeVal = String(p.barcode || id.slice(-8)).trim();
+
+        for (let i = 0; i < qty; i++) {
+          totalLabels++;
+          const card = document.createElement('div');
+          card.className = 'lbl-card';
+          const svgId = `bc_${totalLabels}`;
+
+          if (tpl === 'tpl-gondola-80x30') {
+            card.innerHTML = `
+              <div class="lbl-gondola-left">
+                ${showStore ? `<div class="lbl-store">${storeName}</div>` : ''}
+                <div class="lbl-name">${p.nome}</div>
+                <svg id="${svgId}" class="lbl-svg"></svg>
+              </div>
+              <div class="lbl-gondola-right">
+                <span style="font-size:7px; font-weight:700;">PREÇO</span>
+                ${showPrice ? `<div class="lbl-price">${fmtBRL(p.preco)}</div>` : ''}
+              </div>
+            `;
+          } else {
+            card.innerHTML = `
+              ${showStore ? `<div class="lbl-store">${storeName}</div>` : ''}
+              <div class="lbl-name">${p.nome}</div>
+              <svg id="${svgId}" class="lbl-svg"></svg>
+              ${showPrice ? `<div class="lbl-price">${fmtBRL(p.preco)}</div>` : ''}
+            `;
+          }
+          sheet.appendChild(card);
+
+          try {
+            JsBarcode(`#${svgId}`, codeVal, {
+              format: "CODE128",
+              width: barWidth,
+              height: barHeight,
+              displayValue: showCode,
+              fontSize: tpl === 'tpl-mini-33x21' ? 8 : 10,
+              margin: 1
+            });
+          } catch (err) {}
+        }
+      });
+
+      document.getElementById('lbl-total-count').textContent = `${totalLabels} etiqueta(s)`;
+      if (totalLabels === 0) {
+        sheet.innerHTML = `<div style="padding:24px; text-align:center; width:100%; font-size:0.84rem; color:#4B5563 !important;">Informe a quantidade de etiquetas ao lado (ou clique em <strong>Puxar Qtd do Estoque</strong>) para visualizar aqui.</div>`;
+      }
+    }
+
+    // ==================== LEITOR DE CÓDIGO DE BARRAS NO PDV ====================
+    function scanBarcodeToVenda() {
+      const inp = document.getElementById('venda-barcode-input');
+      const raw = inp.value.trim().toLowerCase();
+      if (!raw) return;
+
+      const entries = Object.entries(storeData.produtos);
+      // 1. Busca exata pelo código de barras
+      let found = entries.find(([, p]) => String(p.barcode || '').trim().toLowerCase() === raw);
+      // 2. Fallback: busca parcial no código ou nome
+      if (!found) {
+        found = entries.find(([, p]) =>
+          String(p.barcode || '').toLowerCase().includes(raw) ||
+          String(p.nome || '').toLowerCase().includes(raw)
+        );
+      }
+
+      if (!found) {
+        showToast('Nenhum produto encontrado para: ' + inp.value);
+        inp.select();
+        return;
+      }
+
+      const [prodId, prod] = found;
+      const existing = cartVenda.find(it => it.prodId === prodId);
+      if (existing) {
+        existing.qtd += 1;
+        existing.subtotal = existing.qtd * existing.preco;
+      } else {
+        cartVenda.push({
+          prodId,
+          nome: prod.nome,
+          tipo: prod.tipo,
+          custo: prod.custo || 0,
+          qtd: 1,
+          preco: prod.preco || 0,
+          subtotal: prod.preco || 0
+        });
+      }
+
+      renderCart('venda');
+      inp.value = '';
+      inp.focus();
+      showToast('+1 ' + prod.nome);
     }
 
     // ==================== FORNECEDORES ====================
@@ -2713,7 +3120,7 @@
       const allItems = Object.entries(storeData.produtos).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
       const onlyProds = allItems.filter(([, p]) => p.tipo !== 'servico');
 
-      const allOpts = '<option value="">-- Selecione um item --</option>' + allItems.map(([id, p]) => `<option value="${id}">${p.nome} (${fmtBRL(p.preco)})</option>`).join('');
+      const allOpts = '<option value="">-- Selecione um item --</option>' + allItems.map(([id, p]) => `<option value="${id}">${p.barcode ? '['+p.barcode+'] ' : ''}${p.nome} (${fmtBRL(p.preco)})</option>`).join('');
       const prodOnlyOpts = '<option value="">-- Selecione um produto --</option>' + onlyProds.map(([id, p]) => `<option value="${id}">${p.nome} (Est: ${p.estAtual} | ${fmtBRL(p.preco)})</option>`).join('');
       const prodCostOpts = '<option value="">-- Selecione uma mercadoria --</option>' + onlyProds.map(([id, p]) => `<option value="${id}">${p.nome} (Est: ${p.estAtual} | Custo: ${fmtBRL(p.custo)})</option>`).join('');
 
