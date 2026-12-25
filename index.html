@@ -7,16 +7,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ponto de Atendimento" />
-  <title>Ponto de Atendimento — PDV, OS, Trocas, Etiquetas & Gestão</title>
+  <title>Ponto de Atendimento — PDV, OS, Etiquetas & Gestão</title>
 
-  <!-- Fontes, Ícones, Código de Barras e Gerador de Imagem JPG -->
+  <!-- Fontes, Ícones Lucide, html2canvas, JsBarcode e SheetJS (Excel .xlsx) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
-  <!-- Firebase Compat SDK -->
+  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -24,35 +26,35 @@
   <style>
     :root {
       --brand: #CC092F;
-      --brand-dark: #9B0522;
-      --brand-soft: rgba(204, 9, 47, 0.12);
-      --brand-grad: linear-gradient(135deg, #CC092F 0%, #8E001C 100%);
-      --bg: #F3F4F6;
+      --brand-dark: #9B0020;
+      --brand-light: #FFF0F3;
+      --bg: #F4F5F7;
       --surface: #FFFFFF;
       --surface-2: #F9FAFB;
-      --text: #111827;
-      --text-muted: #6B7280;
-      --border: #E5E7EB;
-      --success: #059669;
+      --text: #1A1D21;
+      --text-muted: #5F6875;
+      --border: #E2E5EC;
+      --success: #16A34A;
       --warning: #D97706;
       --danger: #DC2626;
       --info: #2563EB;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --shadow: 0 4px 16px rgba(16, 24, 40, 0.06);
       --radius: 14px;
     }
 
     body.dark {
-      --bg: #0D1117;
-      --surface: #161B22;
-      --surface-2: #21262D;
-      --text: #F0F6FC;
-      --text-muted: #8B949E;
-      --border: #30363D;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      --bg: #0F1115;
+      --surface: #181B22;
+      --surface-2: #20242E;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #2C313D;
+      --brand-light: rgba(204, 9, 47, 0.18);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.25s, color 0.25s; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.2s, color 0.2s; }
 
     /* ==================== TELA DE LOGIN / CADASTRO ==================== */
     #auth-screen {
@@ -61,32 +63,38 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: var(--brand-grad);
+      background: linear-gradient(135deg, #CC092F 0%, #7A0018 100%);
     }
+
     .auth-card {
       background: var(--surface);
-      color: var(--text);
       width: 100%;
       max-width: 430px;
       border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      position: relative;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
     }
+
     .auth-logo {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 18px;
     }
-    .auth-logo-icon {
-      width: 46px; height: 46px;
+
+    .auth-logo-badge {
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
-      background: var(--brand-grad);
+      background: var(--brand);
       color: #fff;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
+
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -96,201 +104,45 @@
       margin-bottom: 18px;
       border: 1px solid var(--border);
     }
+
     .auth-tab {
       border: none;
       background: transparent;
       padding: 9px;
-      border-radius: 8px;
       font-weight: 600;
       font-size: 0.88rem;
       color: var(--text-muted);
+      border-radius: 8px;
       cursor: pointer;
     }
+
     .auth-tab.active {
       background: var(--brand);
       color: #fff;
     }
-    .trial-banner {
-      background: rgba(5, 150, 105, 0.12);
-      border: 1px solid rgba(5, 150, 105, 0.3);
-      color: var(--success);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
 
-    /* ==================== TELA DE BLOQUEIO SAAS ==================== */
-    #blocked-screen {
-      min-height: 100vh;
-      display: none;
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: var(--bg);
-    }
-    .blocked-card {
-      max-width: 460px;
-      width: 100%;
-      background: var(--surface);
-      border: 2px solid var(--brand);
-      border-radius: 20px;
-      padding: 32px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    /* ==================== LAYOUT PRINCIPAL ==================== */
-    #app-shell { display: none; min-height: 100vh; }
-    .sidebar {
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: 265px;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      z-index: 40;
-      transition: transform 0.25s ease;
-    }
-    .sidebar-brand {
-      background: var(--brand-grad);
-      color: #fff;
-      padding: 18px 18px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .sidebar-nav {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .nav-section-lbl {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      padding: 9px 12px 3px;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.15s;
-    }
-    .nav-item:hover { background: var(--brand-soft); color: var(--brand); }
-    .nav-item.active { background: var(--brand); color: #fff; }
-    .sidebar-footer {
-      padding: 11px 14px;
-      border-top: 1px solid var(--border);
       font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .topbar-mobile {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--brand-grad);
-      color: #fff;
-      padding: 12px 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .main-content {
-      margin-left: 265px;
-      padding: 22px 24px 90px;
-      max-width: 1420px;
-    }
-
-    .page-section { display: none; }
-    .page-section.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .page-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .page-title { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; }
-    .page-sub { font-size: 0.84rem; color: var(--text-muted); }
-
-    /* ==================== COMPONENTES UI ==================== */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .card-title {
-      font-size: 1rem;
       font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--brand);
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-    .kpi-val { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
-
-    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; }
-
-    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
-    .form-group label { font-size: 0.77rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display:flex; justify-content:space-between; align-items:center; }
     .doc-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
+      background: var(--brand-light);
+      color: var(--brand);
       padding: 1px 6px;
       border-radius: 6px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      letter-spacing: 0.03em;
+      font-size: 0.7rem;
+      font-weight: 800;
     }
+
     .input, select.input, textarea.input {
       width: 100%;
       padding: 10px 12px;
@@ -298,29 +150,12 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.91rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border 0.15s;
+      transition: border 0.2s;
     }
-    .input:focus { border-color: var(--brand); }
 
-    .scanner-box {
-      background: var(--brand-soft);
-      border: 1.5px dashed var(--brand);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
-    }
-    .scanner-box label {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--brand);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
+    .input:focus { border-color: var(--brand); }
 
     .btn {
       display: inline-flex;
@@ -330,207 +165,398 @@
       padding: 10px 15px;
       border-radius: 10px;
       border: none;
-      font-weight: 700;
-      font-size: 0.86rem;
+      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.15s;
       text-decoration: none;
     }
-    .btn-primary { background: var(--brand-grad); color: #fff; }
-    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-warning { background: var(--warning); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
     .btn-info { background: var(--info); color: #fff; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
-    .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 8px; }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.79rem; border-radius: 8px; }
+
+    /* ==================== TELA DE BLOQUEIO (SAAS EXPIRADO) ==================== */
+    #blocked-screen {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .blocked-card {
+      background: var(--surface);
+      max-width: 460px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 18px;
+      border: 2px solid var(--brand);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    /* ==================== SHELL PRINCIPAL ==================== */
+    #app-shell { display: none; min-height: 100vh; }
+
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 256px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+
+    .side-header {
+      background: var(--brand);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-nav {
+      flex: 1;
+      padding: 10px 8px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 12px 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active { background: var(--brand-light); color: var(--brand); }
+
+    .side-footer {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .main-content {
+      margin-left: 256px;
+      padding: 20px 24px 86px;
+      max-width: 1320px;
+    }
+
+    .topbar-mobile {
+      display: none;
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .page-title { font-size: 1.35rem; font-weight: 800; }
+    .page-sub { font-size: 0.84rem; color: var(--text-muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; margin-top: 5px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); background: var(--surface-2); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.73rem; text-transform: uppercase; color: var(--text-muted); background: var(--surface-2); }
 
     .badge {
-      padding: 3px 9px;
+      display: inline-block;
+      padding: 3px 8px;
       border-radius: 99px;
       font-size: 0.72rem;
       font-weight: 700;
-      display: inline-block;
     }
-    .badge-success { background: rgba(5,150,105,0.14); color: var(--success); }
-    .badge-danger { background: rgba(220,38,38,0.14); color: var(--danger); }
-    .badge-warning { background: rgba(217,119,6,0.14); color: var(--warning); }
-    .badge-info { background: rgba(37,99,235,0.14); color: var(--info); }
-    .badge-brand { background: var(--brand-soft); color: var(--brand); }
+    .badge-success { background: rgba(22, 163, 74, 0.14); color: var(--success); }
+    .badge-danger { background: rgba(220, 38, 38, 0.14); color: var(--danger); }
+    .badge-warning { background: rgba(217, 119, 6, 0.14); color: var(--warning); }
+    .badge-info { background: rgba(37, 99, 235, 0.14); color: var(--info); }
+    .badge-brand { background: var(--brand-light); color: var(--brand); }
 
-    /* Sub-abas internas */
+    /* Sub-tabs */
     .sub-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: var(--surface-2);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       margin-bottom: 16px;
     }
     .sub-tab {
       flex: 1;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border: none;
       background: transparent;
-      border-radius: 9px;
+      border-radius: 8px;
       font-weight: 700;
       font-size: 0.84rem;
       color: var(--text-muted);
       cursor: pointer;
     }
-    .sub-tab.active {
-      background: var(--brand);
-      color: #fff;
+    .sub-tab.active { background: var(--brand); color: #fff; }
+
+    /* Barra Scanner PDV */
+    .scanner-box {
+      background: var(--brand-light);
+      border: 2px dashed var(--brand);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+    .scanner-box label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 6px;
+      text-transform: uppercase;
     }
 
-    /* Gráfico de Barras Simples */
-    .bar-chart {
+    /* Faixa Importação Excel */
+    .excel-box {
+      background: rgba(22, 163, 74, 0.08);
+      border: 1px dashed var(--success);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
-      align-items: flex-end;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      height: 170px;
-      padding-top: 20px;
     }
+
+    /* Gráfico simples */
+    .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 20px; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar-fill { width: 100%; max-width: 42px; background: var(--brand-grad); border-radius: 8px 8px 0 0; min-height: 4px; transition: height 0.3s; }
+    .bar-fill { width: 100%; max-width: 38px; background: var(--brand); border-radius: 8px 8px 0 0; min-height: 4px; transition: height 0.3s; }
     .bar-lbl { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
 
-    /* ==================== CUPOM AMARELO TÉRMICO ==================== */
-    #receipt-render-box {
-      width: 320px;
-      margin: 0 auto;
-      background: #FEF6C9;
-      color: #1A1A1A;
-      padding: 20px 16px;
-      border: 1px dashed #B5A665;
-      font-family: 'Courier Prime', monospace;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    #receipt-render-box * { font-family: 'Courier Prime', monospace !important; color: #1A1A1A !important; }
-    .rcp-header-bold { font-weight: 700 !important; text-align: center; font-size: 14px; }
-    .rcp-plain { font-weight: 400 !important; }
-    .rcp-line { border-top: 1px dashed #6B6238; margin: 8px 0; }
-    .rcp-row { display: flex; justify-content: space-between; gap: 8px; }
-
-    /* ==================== ETIQUETAS DE CÓDIGO DE BARRAS ==================== */
+    /* ==================== MODELOS DE ETIQUETAS ==================== */
     .label-preview-wrapper {
       background: #E5E7EB;
-      padding: 18px;
+      padding: 16px;
       border-radius: 12px;
-      overflow-x: auto;
-      max-height: 540px;
-      overflow-y: auto;
+      max-height: 520px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
     }
-    body.dark .label-preview-wrapper { background: #090D12; }
 
     .labels-sheet {
       background: #FFFFFF;
-      color: #000000;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      color: #000000 !important;
+      padding: 6mm;
+      display: grid;
+      gap: 3mm;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     }
-    .labels-sheet * { color: #000000 !important; }
 
-    /* Layouts por modelo */
-    .labels-sheet.tpl-termica-50x30 { width: 52mm; padding: 1mm; gap: 2mm; flex-direction: column; }
-    .labels-sheet.tpl-gondola-80x30 { width: 82mm; padding: 1mm; gap: 2mm; flex-direction: column; }
-    .labels-sheet.tpl-mini-33x21 { width: 105mm; padding: 2mm; gap: 1.5mm; }
-    .labels-sheet.tpl-a4-3col { width: 210mm; padding: 12.7mm 4.6mm; column-gap: 2.5mm; row-gap: 0; }
-    .labels-sheet.tpl-a4-2col { width: 210mm; padding: 15.5mm 4.5mm; column-gap: 3mm; row-gap: 0; }
+    .labels-sheet.tpl-termica-50x30 { grid-template-columns: repeat(2, 50mm); }
+    .labels-sheet.tpl-termica-50x30 .lbl-card { width: 50mm; height: 30mm; }
+
+    .labels-sheet.tpl-gondola-80x30 { grid-template-columns: 80mm; }
+    .labels-sheet.tpl-gondola-80x30 .lbl-card { width: 80mm; height: 30mm; flex-direction: row; justify-content: space-between; text-align: left; padding: 2mm 3mm; }
+
+    .labels-sheet.tpl-mini-33x21 { grid-template-columns: repeat(3, 33mm); gap: 2mm; }
+    .labels-sheet.tpl-mini-33x21 .lbl-card { width: 33mm; height: 21mm; padding: 1mm; }
+    .labels-sheet.tpl-mini-33x21 .lbl-store { display: none; }
+    .labels-sheet.tpl-mini-33x21 .lbl-name { font-size: 7px; }
+    .labels-sheet.tpl-mini-33x21 .lbl-price { font-size: 9px; }
+
+    .labels-sheet.tpl-a4-3col { grid-template-columns: repeat(3, 66.7mm); gap: 2.5mm; }
+    .labels-sheet.tpl-a4-3col .lbl-card { width: 66.7mm; height: 25.4mm; }
+
+    .labels-sheet.tpl-a4-2col { grid-template-columns: repeat(2, 99mm); gap: 3mm; }
+    .labels-sheet.tpl-a4-2col .lbl-card { width: 99mm; height: 38mm; }
+    .labels-sheet.tpl-a4-2col .lbl-name { font-size: 11px; }
+    .labels-sheet.tpl-a4-2col .lbl-price { font-size: 14px; }
 
     .lbl-card {
       border: 1px dashed #9CA3AF;
-      background: #FFFFFF;
+      border-radius: 3px;
+      padding: 1.5mm 2mm;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      background: #FFFFFF !important;
+      color: #000000 !important;
       overflow: hidden;
       page-break-inside: avoid;
-      break-inside: avoid;
     }
 
-    /* Medidas exatas de cada etiqueta */
-    .tpl-termica-50x30 .lbl-card { width: 50mm; height: 30mm; padding: 1.5mm 2mm; }
-    .tpl-gondola-80x30 .lbl-card { width: 80mm; height: 30mm; padding: 2mm 3mm; flex-direction: row; justify-content: space-between; text-align: left; }
-    .tpl-mini-33x21 .lbl-card { width: 33mm; height: 21mm; padding: 1mm; }
-    .tpl-a4-3col .lbl-card { width: 66.7mm; height: 25.4mm; padding: 1.5mm 2mm; }
-    .tpl-a4-2col .lbl-card { width: 99mm; height: 38mm; padding: 2.5mm 3.5mm; }
+    .lbl-store { font-size: 7px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; color: #000 !important; }
+    .lbl-name { font-size: 9px; font-weight: 700; line-height: 1.15; max-height: 2.3em; overflow: hidden; color: #000 !important; margin: 1px 0; }
+    .lbl-price { font-size: 11px; font-weight: 800; color: #000 !important; }
+    .lbl-svg { max-width: 96%; height: auto; display: block; }
 
-    .lbl-store { font-size: 7px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1; }
-    .lbl-name { font-size: 8.5px; font-weight: 700; line-height: 1.15; max-height: 2.3em; overflow: hidden; margin: 1px 0; }
-    .lbl-price { font-size: 11px; font-weight: 800; line-height: 1.1; }
-    .lbl-svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .lbl-gondola-left { display: flex; flex-direction: column; justify-content: center; max-width: 56%; }
+    .lbl-gondola-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; border-left: 1px solid #000; padding-left: 2.5mm; }
+    .lbl-gondola-right .lbl-price { font-size: 15px; }
 
-    /* Ajustes específicos Gôndola 80x30 */
-    .tpl-gondola-80x30 .lbl-gondola-left { flex: 1; padding-right: 2mm; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-    .tpl-gondola-80x30 .lbl-name { font-size: 10px; font-weight: 800; }
-    .tpl-gondola-80x30 .lbl-gondola-right { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; min-width: 26mm; border-left: 1px solid #000; padding-left: 2mm; }
-    .tpl-gondola-80x30 .lbl-price { font-size: 15px; font-weight: 900; }
-
-    /* Ajustes específicos Mini 33x21 */
-    .tpl-mini-33x21 .lbl-store { display: none; }
-    .tpl-mini-33x21 .lbl-name { font-size: 7px; }
-    .tpl-mini-33x21 .lbl-price { font-size: 8.5px; }
-
-    /* Ajustes específicos A4 2 colunas */
-    .tpl-a4-2col .lbl-store { font-size: 8.5px; }
-    .tpl-a4-2col .lbl-name { font-size: 11px; }
-    .tpl-a4-2col .lbl-price { font-size: 14px; }
-
-    /* ==================== REGRAS DE IMPRESSÃO LIMPA ==================== */
-    @media print {
-      body * { visibility: hidden !important; }
-      #print-area-container, #print-area-container * { visibility: visible !important; }
-      #print-area-container {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        background: #FFFFFF !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .labels-sheet { box-shadow: none !important; margin: 0 !important; }
-      .lbl-card { border: none !important; }
-    }
-
-    /* ==================== MODAIS & TOAST ==================== */
+    /* ==================== MODAL GENÉRICO & DIÁLOGO PRÓPRIO ==================== */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      display: none;
+      z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 90;
     }
     .modal-backdrop.open { display: flex; }
+
+    #sys-dialog-modal { z-index: 200; }
+
     .modal-box {
       background: var(--surface);
-      color: var(--text);
-      width: 100%;
+      border-radius: 16px;
       max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      border: 1px solid var(--border);
       max-height: 92vh;
       overflow-y: auto;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
+    .sys-dialog-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sys-dialog-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==================== CUPOM TÉRMICO AMARELO (JPG) ==================== */
+    #receipt-render-box {
+      background: #FEF6C9;
+      color: #111111 !important;
+      width: 320px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      line-height: 1.42;
+      border-top: 3px dashed #C7B97B;
+      border-bottom: 3px dashed #C7B97B;
+    }
+    #receipt-render-box * { font-family: 'Courier Prime', monospace !important; color: #111111 !important; }
+    .rcp-header-bold { font-weight: 700 !important; text-align: center; font-size: 14px; }
+    .rcp-plain { font-weight: 400 !important; }
+    .rcp-line { border-top: 1px dashed #333; margin: 8px 0; }
+    .rcp-row { display: flex; justify-content: space-between; gap: 8px; }
+
+    /* Passos de Instalação & Tutorial */
     .install-step {
       display: flex;
       gap: 10px;
@@ -538,18 +564,21 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: 10px;
       margin-bottom: 9px;
       font-size: 0.84rem;
     }
     .install-step-num {
-      width: 24px; height: 24px;
-      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
       background: var(--brand);
       color: #fff;
       font-weight: 800;
       font-size: 0.78rem;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
@@ -562,108 +591,111 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
     }
     .tut-item-head {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
       color: var(--brand);
+      margin-bottom: 6px;
     }
-    .tut-item p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
+    .tut-item p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
 
-    .sys-version-discreet {
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      opacity: 0.6;
-      letter-spacing: 0.04em;
-      text-align: center;
-      user-select: none;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 78px;
-      right: 20px;
-      background: #111827;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      z-index: 120;
-      display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    }
-
+    /* Bottom nav mobile */
     .bottom-nav {
       display: none;
       position: fixed;
       bottom: 0; left: 0; right: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      z-index: 40;
-      justify-content: space-around;
+      z-index: 45;
       padding: 6px 4px;
     }
     .bnav-btn {
-      background: none;
+      flex: 1;
       border: none;
+      background: transparent;
       color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.66rem;
-      font-weight: 700;
+      font-size: 0.67rem;
+      font-weight: 600;
       cursor: pointer;
     }
     .bnav-btn.active { color: var(--brand); }
 
-    @media (max-width: 960px) {
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 250;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 920px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .topbar-mobile { display: flex; }
       .main-content { margin-left: 0; padding: 14px 14px 86px; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .topbar-mobile { display: flex; }
       .bottom-nav { display: flex; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ==================== IMPRESSÃO DIRETA DE ETIQUETAS ==================== */
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area-container, #print-area-container * { visibility: visible !important; }
+      #print-area-container {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .labels-sheet { box-shadow: none !important; padding: 2mm !important; }
+      .lbl-card { border: 1px solid #D1D5DB !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. TELA DE ACESSO / CADASTRO ==================== -->
-  <section id="auth-screen">
+  <!-- ==================== 1. TELA DE ACESSO / CRIAÇÃO DE CONTA ==================== -->
+  <div id="auth-screen">
     <div class="auth-card">
       <div class="auth-logo">
-        <div class="auth-logo-icon"><i data-lucide="store" size="24"></i></div>
+        <div class="auth-logo-badge"><i data-lucide="store" size="26"></i></div>
         <div>
-          <h2 style="font-size:1.25rem; font-weight:800;">Ponto de Atendimento</h2>
-          <p style="font-size:0.8rem; color:var(--text-muted);">PDV, OS, Trocas, Etiquetas & Gestão</p>
+          <h2 style="font-size:1.18rem; font-weight:800;">Ponto de Atendimento</h2>
+          <p style="font-size:0.78rem; color:var(--text-muted);">PDV, OS, Trocas, Etiquetas & Gestão • v<span class="app-ver-label">2512202602</span></p>
         </div>
       </div>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Entrar</button>
-        <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Criar Loja Grátis</button>
+        <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Testar 3 Dias Grátis</button>
       </div>
 
-      <div class="trial-banner">
-        <i data-lucide="gift" size="18"></i>
-        <span>Novos cadastros ganham <strong>3 dias grátis</strong> para testar completo!</span>
-      </div>
-
-      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+      <form onsubmit="handleAuthSubmit(event)">
         <div class="form-group" id="group-store-name" style="display:none;">
           <label>Nome da Sua Loja / Empresa</label>
-          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Oficina & Peças Silva" />
+          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Auto Center Silva" />
         </div>
         <div class="form-group">
           <label>E-mail</label>
@@ -673,131 +705,120 @@
           <label>Senha</label>
           <input type="password" id="auth-password" class="input" placeholder="Mínimo 6 caracteres" minlength="6" required />
         </div>
-
         <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;" id="auth-submit-btn">
-          <span>Acessar Sistema</span>
+          <i data-lucide="log-in" size="18"></i> <span>Acessar Sistema</span>
         </button>
       </form>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:8px; flex-wrap:wrap;">
-        <button type="button" onclick="openPasswordModal(false)" style="background:none; border:none; color:var(--brand); font-size:0.82rem; font-weight:700; cursor:pointer;">
-          Esqueci ou quero alterar minha senha
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openPasswordModal(false)">
+          <i data-lucide="key-round" size="15"></i> Esqueci / Alterar Senha
         </button>
         <button type="button" class="btn btn-outline btn-sm" onclick="triggerInstallApp()">
-          <i data-lucide="smartphone" size="14"></i> Instalar App
+          <i data-lucide="smartphone" size="15"></i> Instalar App
         </button>
       </div>
-
-      <div class="sys-version-discreet" style="margin-top:14px;">v.<span class="app-ver-label">2512202601</span></div>
     </div>
-  </section>
+  </div>
 
-  <!-- ==================== 2. TELA DE ASSINATURA VENCIDA ==================== -->
-  <section id="blocked-screen">
+  <!-- ==================== 2. TELA DE BLOQUEIO (ASSINATURA VENCIDA) ==================== -->
+  <div id="blocked-screen">
     <div class="blocked-card">
-      <div style="width:56px; height:56px; border-radius:50%; background:var(--brand-soft); color:var(--brand); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+      <div style="width:56px; height:56px; border-radius:50%; background:var(--brand-light); color:var(--brand); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
         <i data-lucide="lock" size="28"></i>
       </div>
-      <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:8px;">Período de Acesso Expirado</h2>
+      <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">Período de Acesso Encerrado</h2>
       <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:18px;">
-        Seu período de teste gratuito de 3 dias ou sua mensalidade venceu. Para renovar por mais <strong>30 dias</strong> e liberar imediatamente seu painel, entre em contato com o administrador.
+        Seu período de teste gratuito de <strong>3 dias</strong> ou sua mensalidade de <strong>30 dias</strong> expirou.
+        Entre em contato com o administrador para renovar sua licença por mais 30 dias.
       </p>
       <div style="background:var(--surface-2); padding:12px; border-radius:10px; font-size:0.82rem; margin-bottom:18px; border:1px solid var(--border);">
         <div><strong>Conta:</strong> <span id="blocked-user-email">-</span></div>
         <div><strong>Vencimento:</strong> <span id="blocked-user-exp">-</span></div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn btn-primary" onclick="checkSubscriptionAndLoad()">
-          <i data-lucide="refresh-cw" size="16"></i> Já Paguei — Verificar Liberação
-        </button>
-        <button class="btn btn-outline" onclick="logoutUser()">Sair da Conta</button>
-      </div>
+      <button class="btn btn-outline" style="width:100%;" onclick="logoutUser()">
+        <i data-lucide="log-out" size="16"></i> Sair da Conta
+      </button>
     </div>
-  </section>
+  </div>
 
   <!-- ==================== 3. APLICATIVO PRINCIPAL ==================== -->
   <div id="app-shell">
     <!-- Topbar Mobile -->
-    <header class="topbar-mobile">
-      <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-        <button onclick="toggleSidebar()" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:7px; border-radius:8px; cursor:pointer; flex-shrink:0;">
-          <i data-lucide="menu" size="20"></i>
-        </button>
-        <div style="min-width:0;">
-          <div id="mob-store-name" style="font-weight:800; font-size:0.93rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ponto de Atendimento</div>
-          <div id="mob-sub-status" style="font-size:0.68rem; opacity:0.9;">Ativo</div>
+    <div class="topbar-mobile">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; cursor:pointer;"><i data-lucide="menu" size="24"></i></button>
+        <div>
+          <div style="font-weight:800; font-size:0.95rem;" id="mob-store-name">Ponto de Atendimento</div>
+          <div style="font-size:0.7rem; opacity:0.9;" id="mob-sub-status">Online • v<span class="app-ver-label">2512202602</span></div>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <button onclick="triggerInstallApp()" title="Instalar no Android ou iPhone" style="background:rgba(255,255,255,0.22); border:none; color:#fff; padding:7px 10px; border-radius:8px; cursor:pointer; font-size:0.74rem; font-weight:700; display:flex; align-items:center; gap:4px;">
-          <i data-lucide="download" size="15"></i> Instalar
-        </button>
-        <button onclick="toggleTheme()" title="Alternar Tema Claro/Escuro" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:7px; border-radius:8px; cursor:pointer;">
-          <i data-lucide="sun-moon" size="18"></i>
-        </button>
+      <div style="display:flex; gap:8px;">
+        <button onclick="triggerInstallApp()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:6px 10px; border-radius:8px; font-size:0.75rem; font-weight:700;">Instalar</button>
+        <button onclick="toggleTheme()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:6px; border-radius:8px;"><i data-lucide="moon" size="18"></i></button>
       </div>
-    </header>
+    </div>
 
-    <!-- Sidebar Desktop / Gaveta Mobile -->
+    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
+      <div class="side-header">
         <i data-lucide="store" size="24"></i>
         <div style="overflow:hidden;">
-          <div id="side-store-name" style="font-weight:800; font-size:0.96rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ponto de Atendimento</div>
-          <div id="side-validade" style="font-size:0.71rem; opacity:0.9;">Carregando...</div>
+          <div style="font-weight:800; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="side-store-name">Minha Loja</div>
+          <div style="font-size:0.69rem; opacity:0.92;" id="side-validade">Carregando...</div>
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <div class="nav-section-lbl">Atendimento & Caixa</div>
+      <nav class="side-nav">
+        <div class="nav-group-label">Atendimento & Caixa</div>
         <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="17"></i> Início (Painel)</button>
         <button class="nav-item" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="17"></i> Vendas (PDV)</button>
         <button class="nav-item" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="17"></i> Trocas & Devoluções</button>
         <button class="nav-item" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="17"></i> Ordem de Serviço (OS)</button>
         <button class="nav-item" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="17"></i> Orçamentos</button>
 
-        <div class="nav-section-lbl">Estoque & Suprimentos</div>
+        <div class="nav-group-label">Estoque & Etiquetas</div>
         <button class="nav-item" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="17"></i> Produtos & Serviços</button>
         <button class="nav-item" data-page="etiquetas" onclick="goPage('etiquetas')"><i data-lucide="barcode" size="17"></i> Etiquetas & Cód. Barras</button>
-        <button class="nav-item" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="17"></i> Compras & Notas Entrada</button>
-        <button class="nav-item" data-page="fornecedores" onclick="goPage('fornecedores')"><i data-lucide="building-2" size="17"></i> Fornecedores</button>
+        <button class="nav-item" data-page="compras" onclick="goPage('compras')"><i data-lucide="clipboard-list" size="17"></i> Compras & Notas Entrada</button>
+        <button class="nav-item" data-page="fornecedores" onclick="goPage('fornecedores')"><i data-lucide="truck" size="17"></i> Fornecedores</button>
 
-        <div class="nav-section-lbl">Gestão & Sistema</div>
+        <div class="nav-group-label">Relacionamento & Gestão</div>
         <button class="nav-item" data-page="clientes" onclick="goPage('clientes')"><i data-lucide="users" size="17"></i> Clientes</button>
         <button class="nav-item" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="17"></i> Financeiro & Caixa</button>
         <button class="nav-item" data-page="adm" onclick="goPage('adm')"><i data-lucide="settings" size="17"></i> ADM (Dados da Loja)</button>
         <button class="nav-item" data-page="tutorial" onclick="goPage('tutorial')"><i data-lucide="book-open" size="17"></i> Tutorial & Novidades</button>
-        <button class="nav-item" id="nav-saas" data-page="saas" onclick="goPage('saas')" style="display:none; color:var(--brand);"><i data-lucide="shield-check" size="17"></i> Lojas Alugadas (Master)</button>
+        <button class="nav-item" data-page="saas" id="nav-saas" style="display:none; color:var(--brand);" onclick="goPage('saas')"><i data-lucide="shield-check" size="17"></i> Lojas Alugadas (Master)</button>
       </nav>
 
-      <div class="sidebar-footer">
+      <div class="side-footer">
         <div style="display:flex; gap:6px;">
           <button class="btn btn-outline btn-sm" style="flex:1;" onclick="toggleTheme()"><i data-lucide="sun-moon" size="14"></i> Tema</button>
-          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="triggerInstallApp()"><i data-lucide="download" size="14"></i> Instalar App</button>
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="triggerInstallApp()"><i data-lucide="download" size="14"></i> Instalar App</button>
         </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openPasswordModal(true)"><i data-lucide="key-round" size="14"></i> Senha</button>
-          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="logoutUser()"><i data-lucide="log-out" size="14"></i> Sair</button>
+        <button class="btn btn-outline btn-sm" onclick="openPasswordModal(true)"><i data-lucide="key-round" size="14"></i> Alterar Senha</button>
+        <button class="btn btn-danger btn-sm" onclick="logoutUser()"><i data-lucide="log-out" size="14"></i> Sair</button>
+        <div style="text-align:center; font-size:0.68rem; color:var(--text-muted); padding-top:2px;">
+          Versão <strong class="app-ver-label">2512202602</strong>
         </div>
-        <div class="sys-version-discreet">v.<span class="app-ver-label">2512202601</span></div>
       </div>
     </aside>
 
-    <!-- Conteúdo das Páginas -->
+    <!-- Conteúdo Principal -->
     <main class="main-content">
 
-      <!-- ===== PÁGINA 1: INÍCIO ===== -->
+      <!-- ===== PÁGINA 1: INÍCIO (DASHBOARD) ===== -->
       <section class="page-section active" id="page-inicio">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Visão Geral da Loja</h1>
-            <div class="page-sub">Acompanhe vendas, lucros, OS abertas e alertas de reposição</div>
+            <h1 class="page-title">Resumo da Loja</h1>
+            <div class="page-sub">Acompanhe vendas, lucros, OS abertas e estoque baixo • Versão <span class="app-ver-label">2512202602</span></div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <select id="dash-period" class="input" style="width:auto;" onchange="renderDashboard()">
               <option value="hoje">Hoje</option>
               <option value="semana">Últimos 7 dias</option>
-              <option value="mes" selected>Este Mês</option>
+              <option value="mes">Este Mês</option>
               <option value="data">Data Específica</option>
             </select>
             <input type="date" id="dash-date" class="input" style="width:auto; display:none;" onchange="renderDashboard()" />
@@ -814,7 +835,7 @@
             <div class="kpi-val" style="color:var(--success);" id="kpi-lucro">R$ 0,00</div>
           </div>
           <div class="kpi-card" style="border-left-color:var(--info);">
-            <div class="kpi-label">Ordens de Serviço Abertas</div>
+            <div class="kpi-label">OS em Aberto</div>
             <div class="kpi-val" style="color:var(--info);" id="kpi-os-abertas">0</div>
           </div>
           <div class="kpi-card" style="border-left-color:var(--danger);">
@@ -851,7 +872,6 @@
           <div class="card">
             <div class="card-title"><i data-lucide="plus-circle" size="18"></i> Adicionar Produto ou Serviço</div>
 
-            <!-- Campo Leitor Código de Barras -->
             <div class="scanner-box">
               <label for="venda-barcode-input"><i data-lucide="barcode" size="15"></i> Leitor Código de Barras / Busca Rápida (Enter)</label>
               <div style="display:flex; gap:8px;">
@@ -945,7 +965,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Lado 1: Produto Devolvido -->
           <div class="card" style="border-top: 4px solid var(--warning);">
             <div class="card-title"><i data-lucide="corner-down-left" size="18"></i> 1. Item Devolvido pelo Cliente (+ Estoque)</div>
             <div class="grid-form">
@@ -973,7 +992,6 @@
             </div>
           </div>
 
-          <!-- Lado 2: Novo Produto Levado -->
           <div class="card" style="border-top: 4px solid var(--info);">
             <div class="card-title"><i data-lucide="shopping-bag" size="18"></i> 2. Novo Item Retirado (- Estoque)</div>
             <div class="grid-form">
@@ -1249,16 +1267,38 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 6: PRODUTOS & SERVIÇOS (COM CÓDIGO DE BARRAS) ===== -->
+      <!-- ===== PÁGINA 6: PRODUTOS & SERVIÇOS (COM EXCEL E CÓDIGO DE BARRAS) ===== -->
       <section class="page-section" id="page-produtos">
         <div class="page-header">
           <div>
             <h1 class="page-title">Produtos & Serviços</h1>
-            <div class="page-sub">Cadastre código de barras, preços, custos e controle o saldo diário do estoque</div>
+            <div class="page-sub">Cadastre manualmente, importe sua planilha Excel ou imprima etiquetas</div>
           </div>
           <button class="btn btn-outline btn-sm" onclick="goPage('etiquetas')">
             <i data-lucide="barcode" size="15"></i> Imprimir Etiquetas
           </button>
+        </div>
+
+        <!-- Faixa de Importação e Modelo Excel -->
+        <div class="excel-box">
+          <div style="display:flex; align-items:center; gap:10px; min-width:220px;">
+            <div style="width:38px; height:38px; border-radius:10px; background:var(--success); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i data-lucide="file-spreadsheet" size="20"></i>
+            </div>
+            <div>
+              <strong style="font-size:0.9rem; display:block;">Importar Lista de Produtos do Excel</strong>
+              <span style="font-size:0.78rem; color:var(--text-muted);">Baixe o modelo pronto, preencha no Excel (.xlsx) e envie aqui</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadExcelTemplate()">
+              <i data-lucide="download" size="15"></i> Baixar Modelo Excel (.xlsx)
+            </button>
+            <label class="btn btn-success btn-sm" style="cursor:pointer; margin:0;">
+              <i data-lucide="upload" size="15"></i> Importar Planilha Excel
+              <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importProductsFromExcel(event)" />
+            </label>
+          </div>
         </div>
 
         <div class="card">
@@ -1313,9 +1353,14 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <div class="card-title" style="margin:0;"><i data-lucide="list" size="18"></i> Catálogo Cadastrado</div>
-            <button class="btn btn-warning btn-sm" onclick="generateMissingBarcodes()">
-              <i data-lucide="barcode" size="14"></i> Gerar Código nos Itens Sem Código
-            </button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="exportCurrentProductsToExcel()">
+                <i data-lucide="file-down" size="14"></i> Exportar Catálogo (.xlsx)
+              </button>
+              <button class="btn btn-warning btn-sm" onclick="generateMissingBarcodes()">
+                <i data-lucide="barcode" size="14"></i> Gerar Código nos Sem Código
+              </button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -1339,7 +1384,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Configuração dos Itens e Modelo -->
           <div class="card">
             <div class="card-title"><i data-lucide="sliders" size="18"></i> 1. Modelo & Opções da Etiqueta</div>
 
@@ -1382,7 +1426,6 @@
             </div>
           </div>
 
-          <!-- Pré-visualização Real para Impressão -->
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <div class="card-title" style="margin:0;"><i data-lucide="eye" size="18"></i> Pré-visualização de Impressão</div>
@@ -1794,16 +1837,16 @@
             <h1 class="page-title">Tutorial & Novidades</h1>
             <div class="page-sub">Guia rápido de operação do dia a dia e histórico de atualizações</div>
           </div>
-          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2512202601</span></span>
+          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2512202602</span></span>
         </div>
 
         <div class="card" style="border-left: 4px solid var(--success);">
-          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2512202601</span></div>
+          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2512202602</span></div>
           <ul style="padding-left:18px; font-size:0.84rem; line-height:1.65; color:var(--text);">
-            <li><strong>Código de Barras & Leitor no PDV:</strong> Cadastre códigos de fábrica ou gere códigos automáticos com 1 clique. Na tela de Vendas, basta bipar com leitor USB/Bluetooth que o item cai direto no carrinho.</li>
-            <li><strong>Impressão de Etiquetas (5 Modelos):</strong> Acesse <em>Etiquetas & Cód. Barras</em> para imprimir etiquetas térmicas (50x30mm), gôndola (80x30mm), mini peça (33x21mm) ou folhas A4 (2 ou 3 colunas).</li>
+            <li><strong>Importação de Planilha Excel + Modelo Pronto:</strong> Em <em>Produtos & Serviços</em>, baixe o modelo <code>.xlsx</code>, preencha seus produtos no Excel e importe tudo em segundos (com geração automática de código de barras).</li>
+            <li><strong>Avisos Próprios do Sistema:</strong> Todas as confirmações e mensagens agora aparecem assinadas por <em>O Sistema</em> / <em>O Administrador</em> em janelas integradas ao visual da loja.</li>
+            <li><strong>Código de Barras & Leitor no PDV:</strong> Bipe com leitor USB/Bluetooth na tela de Vendas ou imprima etiquetas em 5 formatos diferentes (térmica, gôndola, mini e folha A4).</li>
             <li><strong>Detecção Automática de CPF e CNPJ:</strong> Nas telas de Clientes, Fornecedores e ADM, o campo identifica sozinho 11 números (CPF) ou 14 números (CNPJ).</li>
-            <li><strong>Compras & Notas de Entrada:</strong> Puxe itens com estoque baixo em 1 clique, envie pedidos pelo WhatsApp e dê entrada de notas somando estoque e lançando boleto no Contas a Pagar.</li>
           </ul>
         </div>
 
@@ -1811,16 +1854,16 @@
           <div class="card-title"><i data-lucide="book-open-check" size="18"></i> Passo a Passo para Usar o Sistema</div>
           <div class="tut-grid">
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="settings" size="16"></i> 1. Configure a Loja (ADM)</div>
-              <p>Acesse <strong>ADM (Dados da Loja)</strong> e preencha Nome, Endereço e Telefone. Essas informações saem em negrito no topo de todos os cupons JPG.</p>
+              <div class="tut-item-head"><i data-lucide="file-spreadsheet" size="16"></i> 1. Importar Produtos via Excel</div>
+              <p>Vá em <strong>Produtos & Serviços</strong>, clique em <em>Baixar Modelo Excel (.xlsx)</em>, preencha sua lista no computador e clique em <em>Importar Planilha Excel</em>.</p>
             </div>
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="barcode" size="16"></i> 2. Produtos & Código de Barras</div>
-              <p>Em <strong>Produtos & Serviços</strong>, bipe o código de barras original ou clique em <em>Gerar</em>. Depois acesse <strong>Etiquetas & Cód. Barras</strong> para imprimir.</p>
+              <div class="tut-item-head"><i data-lucide="barcode" size="16"></i> 2. Etiquetas & Código de Barras</div>
+              <p>Em <strong>Etiquetas & Cód. Barras</strong>, escolha o modelo (térmica 50x30mm, gôndola 80x30mm ou A4), defina as quantidades e clique em <em>Imprimir</em>.</p>
             </div>
             <div class="tut-item">
               <div class="tut-item-head"><i data-lucide="shopping-cart" size="16"></i> 3. Vendas Rápidas com Leitor</div>
-              <p>Na tela <strong>Vendas (PDV)</strong>, deixe o cursor no campo do leitor e bipe os produtos. Cada bipagem adiciona o item ou soma +1 na quantidade automaticamente.</p>
+              <p>Na tela <strong>Vendas (PDV)</strong>, deixe o cursor no campo do leitor e bipe os produtos. Cada bipagem adiciona o item ou soma +1 na quantidade.</p>
             </div>
             <div class="tut-item">
               <div class="tut-item-head"><i data-lucide="wrench" size="16"></i> 4. Ordem de Serviço (OS)</div>
@@ -1838,7 +1881,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 14: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
+      <!-- ===== PÁGINA 14: GESTÃO SAAS MASTER ===== -->
       <section class="page-section" id="page-saas">
         <div class="page-header">
           <div>
@@ -1991,12 +2034,67 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL PRÓPRIO DO SISTEMA (SUBSTITUI ALERT/CONFIRM DO NAVEGADOR) ==================== -->
+  <div class="modal-backdrop" id="sys-dialog-modal">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="sys-dialog-header">
+        <div class="sys-dialog-badge"><i data-lucide="bell-ring" size="18"></i></div>
+        <div>
+          <strong id="sys-dialog-title" style="font-size:1rem; display:block;">O Sistema informa</strong>
+          <small style="color:var(--text-muted); font-size:0.74rem;">Ponto de Atendimento</small>
+        </div>
+      </div>
+      <p id="sys-dialog-msg" style="font-size:0.9rem; line-height:1.5; margin-bottom:18px; color:var(--text);"></p>
+      <div id="sys-dialog-actions" style="display:flex; justify-content:flex-end; gap:8px;"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==================== VERSÃO DO SISTEMA (DATA + SEQUÊNCIA DO DIA) ====================
-    const APP_VERSION = "2512202601";
+    // ==================== VERSÃO DO SISTEMA ====================
+    const APP_VERSION = "2512202602";
     document.querySelectorAll('.app-ver-label').forEach(el => el.textContent = APP_VERSION);
+
+    // ==================== DIÁLOGOS PRÓPRIOS ("O Sistema" / "O Administrador") ====================
+    function sysAlert(msg, title = "O Sistema informa") {
+      return new Promise(resolve => {
+        document.getElementById('sys-dialog-title').textContent = title;
+        document.getElementById('sys-dialog-msg').textContent = msg;
+        const actions = document.getElementById('sys-dialog-actions');
+        actions.innerHTML = `<button type="button" class="btn btn-primary" id="sys-dlg-ok">Entendi</button>`;
+        const modal = document.getElementById('sys-dialog-modal');
+        modal.classList.add('open');
+        const okBtn = document.getElementById('sys-dlg-ok');
+        okBtn.focus();
+        okBtn.onclick = () => {
+          modal.classList.remove('open');
+          resolve(true);
+        };
+      });
+    }
+
+    function sysConfirm(msg, title = "Confirmação do Sistema") {
+      return new Promise(resolve => {
+        document.getElementById('sys-dialog-title').textContent = title;
+        document.getElementById('sys-dialog-msg').textContent = msg;
+        const actions = document.getElementById('sys-dialog-actions');
+        actions.innerHTML = `
+          <button type="button" class="btn btn-outline" id="sys-dlg-cancel">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="sys-dlg-yes">Confirmar</button>
+        `;
+        const modal = document.getElementById('sys-dialog-modal');
+        modal.classList.add('open');
+        document.getElementById('sys-dlg-cancel').onclick = () => {
+          modal.classList.remove('open');
+          resolve(false);
+        };
+        document.getElementById('sys-dlg-yes').onclick = () => {
+          modal.classList.remove('open');
+          resolve(true);
+        };
+      });
+    }
 
     // ==================== PWA MANIFEST & SERVICE WORKER INLINE ====================
     (function setupPWA() {
@@ -2162,7 +2260,14 @@
     function parseBRL(str) {
       if (typeof str === 'number') return str;
       if (!str) return 0;
-      return parseFloat(String(str).replace(/\./g, '').replace(',', '.')) || 0;
+      const clean = String(str).replace(/[R$\s]/g, '').trim();
+      if (clean.includes(',') && clean.includes('.')) {
+        return parseFloat(clean.replace(/\./g, '').replace(',', '.')) || 0;
+      }
+      if (clean.includes(',')) {
+        return parseFloat(clean.replace(',', '.')) || 0;
+      }
+      return parseFloat(clean) || 0;
     }
 
     function fmtBRL(val) {
@@ -2219,7 +2324,7 @@
         if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') msg = 'E-mail ou senha incorretos.';
         if (err.code === 'auth/email-already-in-use') msg = 'Este e-mail já está cadastrado.';
         if (err.code === 'auth/weak-password') msg = 'A senha precisa ter pelo menos 6 caracteres.';
-        alert('Atenção: ' + msg);
+        await sysAlert(msg, 'Aviso de Acesso');
       }
     }
 
@@ -2234,26 +2339,26 @@
 
     async function sendPasswordReset() {
       const email = document.getElementById('reset-email-input').value.trim();
-      if (!email) return alert('Informe o e-mail cadastrado.');
+      if (!email) return sysAlert('Informe o e-mail cadastrado.', 'O Sistema informa');
       try {
         await auth.sendPasswordResetEmail(email);
         closeModal('password-modal');
-        alert('Link para nova senha enviado para: ' + email + ' (verifique também o Spam).');
+        await sysAlert('Link para nova senha enviado para: ' + email + ' (verifique também a caixa de Spam).', 'O Sistema informa');
       } catch (err) {
-        alert('Erro ao enviar e-mail: ' + err.message);
+        await sysAlert('Não foi possível enviar o e-mail: ' + err.message, 'O Sistema informa');
       }
     }
 
     async function changeLoggedPassword() {
       const newPwd = document.getElementById('new-pwd-input').value;
-      if (!newPwd || newPwd.length < 6) return alert('Digite uma nova senha com pelo menos 6 caracteres.');
+      if (!newPwd || newPwd.length < 6) return sysAlert('Digite uma nova senha com pelo menos 6 caracteres.', 'O Sistema informa');
       try {
         await currentUser.updatePassword(newPwd);
         document.getElementById('new-pwd-input').value = '';
         closeModal('password-modal');
         showToast('Senha alterada com sucesso!');
       } catch (err) {
-        alert('Por segurança, saia e entre novamente antes de trocar a senha.');
+        await sysAlert('Por segurança, saia da conta e entre novamente antes de trocar a senha.', 'O Sistema informa');
       }
     }
 
@@ -2390,7 +2495,7 @@
           <td><strong>${isSelf ? 'Vitalício' : dtValid}</strong></td>
           <td><span class="badge ${active || isSelf ? 'badge-success' : 'badge-danger'}">${active || isSelf ? 'Ativo' : 'Bloqueado'}</span></td>
           <td>
-            ${isSelf ? '<small>Administrador</small>' : `
+            ${isSelf ? '<small>O Administrador</small>' : `
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
                 <button class="btn btn-success btn-sm" onclick="renewUserSaaS('${uid}', ${u.validadeMs || 0}, 30)">+30 Dias</button>
                 <button class="btn btn-outline btn-sm" onclick="renewUserSaaS('${uid}', ${u.validadeMs || 0}, 7)">+7 Dias</button>
@@ -2412,7 +2517,8 @@
     }
 
     async function blockUserSaaS(uid) {
-      if (!confirm('Deseja bloquear o acesso desta loja imediatamente?')) return;
+      const ok = await sysConfirm('Deseja bloquear o acesso desta loja imediatamente?', 'Ação do Administrador');
+      if (!ok) return;
       await db.ref('saas_usuarios/' + uid).update({ ativo: false });
       showToast('Loja bloqueada.');
       loadSaasUsers();
@@ -2440,6 +2546,128 @@
         rodape: document.getElementById('adm-rodape').value.trim()
       });
       showToast('Dados da loja salvos!');
+    }
+
+    // ==================== EXCEL: MODELO PARA DOWNLOAD, IMPORTAÇÃO E EXPORTAÇÃO ====================
+    function downloadExcelTemplate() {
+      const rows = [
+        {
+          Nome: "Camiseta Algodão Preta M",
+          Tipo: "produto",
+          Codigo_Barras: "7891000200011",
+          Custo: 22.50,
+          Preco_Venda: 49.90,
+          Estoque: 15
+        },
+        {
+          Nome: "Óleo Motor 5W30 Sintético",
+          Tipo: "produto",
+          Codigo_Barras: "",
+          Custo: 31.00,
+          Preco_Venda: 55.00,
+          Estoque: 24
+        },
+        {
+          Nome: "Mão de Obra / Revisão Geral",
+          Tipo: "servico",
+          Codigo_Barras: "",
+          Custo: 0,
+          Preco_Venda: 120.00,
+          Estoque: 0
+        }
+      ];
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [{ wch: 32 }, { wch: 12 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 10 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Produtos");
+      XLSX.writeFile(wb, "modelo_produtos_ponto_atendimento.xlsx");
+      showToast('Modelo de planilha Excel baixado!');
+    }
+
+    function exportCurrentProductsToExcel() {
+      const list = Object.values(storeData.produtos);
+      if (!list.length) return sysAlert('Você ainda não possui produtos cadastrados para exportar.', 'O Sistema informa');
+
+      const rows = list.map(p => ({
+        Nome: p.nome,
+        Tipo: p.tipo || 'produto',
+        Codigo_Barras: p.barcode || '',
+        Custo: Number(p.custo || 0),
+        Preco_Venda: Number(p.preco || 0),
+        Estoque: Number(p.estAtual || 0)
+      }));
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [{ wch: 32 }, { wch: 12 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 10 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Catalogo");
+      XLSX.writeFile(wb, "catalogo_produtos_loja.xlsx");
+      showToast('Catálogo exportado para Excel!');
+    }
+
+    async function importProductsFromExcel(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const wb = XLSX.read(buffer, { type: 'array' });
+        const firstSheet = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+        if (!rows.length) {
+          event.target.value = '';
+          return sysAlert('A planilha selecionada está vazia.', 'O Sistema informa');
+        }
+
+        const updates = {};
+        let importedCount = 0;
+
+        rows.forEach(row => {
+          const norm = {};
+          Object.keys(row).forEach(k => {
+            norm[k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()] = row[k];
+          });
+
+          const nome = String(norm['nome'] || norm['produto'] || norm['descricao'] || '').trim();
+          if (!nome) return;
+
+          const tipoRaw = String(norm['tipo'] || 'produto').toLowerCase().trim();
+          const tipo = tipoRaw.startsWith('serv') ? 'servico' : 'produto';
+
+          let barcode = String(norm['codigo_barras'] || norm['codigo'] || norm['ean'] || norm['sku'] || '').trim();
+          if (!barcode) barcode = buildUniqueBarcodeNumber();
+
+          const custo = parseBRL(norm['custo'] || norm['preco_custo'] || 0);
+          const preco = parseBRL(norm['preco_venda'] || norm['preco'] || norm['venda'] || norm['valor'] || 0);
+          const est = tipo === 'produto' ? Math.max(0, Number(norm['estoque'] || norm['quantidade'] || norm['qtd'] || 0)) : 0;
+
+          const id = db.ref().push().key;
+          updates[id] = {
+            tipo,
+            barcode,
+            nome,
+            custo,
+            preco,
+            estIni: est,
+            estAtual: est
+          };
+          importedCount++;
+        });
+
+        event.target.value = '';
+
+        if (importedCount === 0) {
+          return sysAlert('Nenhum produto válido encontrado. Use o botão "Baixar Modelo Excel" para conferir as colunas.', 'O Sistema informa');
+        }
+
+        await db.ref(`lojas/${currentUser.uid}/produtos`).update(updates);
+        await sysAlert(`${importedCount} produto(s)/serviço(s) importado(s) com sucesso para o seu catálogo!`, 'O Sistema informa');
+      } catch (err) {
+        event.target.value = '';
+        await sysAlert('Não foi possível ler este arquivo Excel. Verifique se está no formato .xlsx, .xls ou .csv.', 'O Sistema informa');
+      }
     }
 
     // ==================== PRODUTOS, CÓDIGO DE BARRAS & ETIQUETAS ====================
@@ -2509,7 +2737,8 @@
     }
 
     async function deleteProduct(id) {
-      if (!confirm('Excluir este item?')) return;
+      const ok = await sysConfirm('Excluir este item permanentemente do catálogo?', 'O Sistema informa');
+      if (!ok) return;
       await db.ref(`lojas/${currentUser.uid}/produtos/${id}`).remove();
       showToast('Item removido.');
     }
@@ -2671,9 +2900,7 @@
       if (!raw) return;
 
       const entries = Object.entries(storeData.produtos);
-      // 1. Busca exata pelo código de barras
       let found = entries.find(([, p]) => String(p.barcode || '').trim().toLowerCase() === raw);
-      // 2. Fallback: busca parcial no código ou nome
       if (!found) {
         found = entries.find(([, p]) =>
           String(p.barcode || '').toLowerCase().includes(raw) ||
@@ -2742,7 +2969,8 @@
     }
 
     async function deleteSupplier(id) {
-      if (!confirm('Excluir este fornecedor?')) return;
+      const ok = await sysConfirm('Excluir este fornecedor do cadastro?', 'O Sistema informa');
+      if (!ok) return;
       await db.ref(`lojas/${currentUser.uid}/fornecedores/${id}`).remove();
     }
 
@@ -2788,7 +3016,7 @@
 
     function addNotaItem() {
       const prodId = document.getElementById('nota-prod-select').value;
-      if (!prodId) return alert('Selecione um produto.');
+      if (!prodId) return sysAlert('Selecione um produto recebido na nota.', 'O Sistema informa');
       const prod = storeData.produtos[prodId];
       const qtd = Math.max(1, Number(document.getElementById('nota-qtd').value || 1));
       const custo = parseBRL(document.getElementById('nota-custo').value);
@@ -2816,7 +3044,7 @@
     }
 
     async function finalizeNotaEntrada() {
-      if (!notaItemsList.length) return alert('Adicione pelo menos um produto recebido na nota.');
+      if (!notaItemsList.length) return sysAlert('Adicione pelo menos um produto recebido na nota.', 'O Sistema informa');
       const fornId = document.getElementById('nota-forn-select').value;
       const forn = storeData.fornecedores[fornId] || null;
       const numero = document.getElementById('nota-numero').value.trim() || ('S/N-' + Math.floor(100 + Math.random() * 900));
@@ -2918,7 +3146,7 @@
 
     function addListaCompraItem() {
       const prodId = document.getElementById('lista-prod-select').value;
-      if (!prodId) return alert('Selecione uma mercadoria.');
+      if (!prodId) return sysAlert('Selecione uma mercadoria para adicionar à lista.', 'O Sistema informa');
       const p = storeData.produtos[prodId];
       const qtd = Math.max(1, Number(document.getElementById('lista-qtd').value || 1));
       const custo = parseBRL(document.getElementById('lista-custo').value);
@@ -2945,7 +3173,7 @@
     }
 
     async function saveShoppingList() {
-      if (!listaCompraItems.length) return alert('Adicione itens à lista de compras.');
+      if (!listaCompraItems.length) return sysAlert('Adicione itens à lista de compras primeiro.', 'O Sistema informa');
       const fornId = document.getElementById('lista-forn-select').value;
       const forn = storeData.fornecedores[fornId] || null;
       const obs = document.getElementById('lista-obs').value.trim();
@@ -2966,7 +3194,7 @@
     }
 
     function sendShoppingListWhatsAppText() {
-      if (!listaCompraItems.length) return alert('Adicione itens à lista primeiro.');
+      if (!listaCompraItems.length) return sysAlert('Adicione itens à lista de compras primeiro.', 'O Sistema informa');
       const fornId = document.getElementById('lista-forn-select').value;
       const forn = storeData.fornecedores[fornId] || null;
       const phone = forn && forn.whats ? forn.whats.replace(/\D/g, '') : '';
@@ -3087,7 +3315,8 @@
     }
 
     async function deleteClient(id) {
-      if (!confirm('Excluir este cliente?')) return;
+      const ok = await sysConfirm('Excluir este cliente do cadastro?', 'O Sistema informa');
+      if (!ok) return;
       await db.ref(`lojas/${currentUser.uid}/clientes/${id}`).remove();
     }
 
@@ -3160,7 +3389,7 @@
 
     function addCartItem(prefix) {
       const prodId = document.getElementById(prefix + '-prod-select').value;
-      if (!prodId) return alert('Selecione um produto ou serviço.');
+      if (!prodId) return sysAlert('Selecione um produto ou serviço da lista.', 'O Sistema informa');
       const prod = storeData.produtos[prodId];
       const qtd = Math.max(1, Number(document.getElementById(prefix + '-qtd').value || 1));
       const preco = parseBRL(document.getElementById(prefix + '-preco').value);
@@ -3202,7 +3431,7 @@
 
     // ==================== VENDAS ====================
     async function finalizeSale() {
-      if (!cartVenda.length) return alert('Adicione pelo menos um item à venda.');
+      if (!cartVenda.length) return sysAlert('Adicione pelo menos um item ao carrinho antes de finalizar.', 'O Sistema informa');
       const cliId = document.getElementById('venda-cliente-select').value;
       const cli = storeData.clientes[cliId] || null;
       const pgto = document.getElementById('venda-pgto').value;
@@ -3262,7 +3491,7 @@
 
     function addTrocaItem(side) {
       const prodId = document.getElementById(`troca-${side}-select`).value;
-      if (!prodId) return alert('Selecione um produto.');
+      if (!prodId) return sysAlert('Selecione um produto primeiro.', 'O Sistema informa');
       const prod = storeData.produtos[prodId];
       const qtd = Math.max(1, Number(document.getElementById(`troca-${side}-qtd`).value || 1));
       const preco = parseBRL(document.getElementById(`troca-${side}-preco`).value);
@@ -3315,7 +3544,7 @@
     }
 
     async function finalizeTroca() {
-      if (!trocaDevList.length && !trocaNovList.length) return alert('Adicione os itens devolvidos e/ou os novos itens.');
+      if (!trocaDevList.length && !trocaNovList.length) return sysAlert('Adicione os itens devolvidos e/ou os novos itens.', 'O Sistema informa');
       const cliId = document.getElementById('troca-cliente-select').value;
       const cli = storeData.clientes[cliId] || null;
       const pgto = document.getElementById('troca-pgto').value;
@@ -3437,7 +3666,7 @@
     // ==================== ORDEM DE SERVIÇO (OS) ====================
     async function saveOS(concluirEFaturar) {
       const equip = document.getElementById('os-equipamento').value.trim();
-      if (!equip) return alert('Informe o equipamento, veículo ou objeto da Ordem de Serviço.');
+      if (!equip) return sysAlert('Informe o equipamento, veículo ou objeto da Ordem de Serviço.', 'O Sistema informa');
 
       const cliId = document.getElementById('os-cliente-select').value;
       const cli = storeData.clientes[cliId] || null;
@@ -3582,7 +3811,7 @@
 
     // ==================== ORÇAMENTOS ====================
     async function finalizeQuote() {
-      if (!cartOrc.length) return alert('Adicione pelo menos um item ao orçamento.');
+      if (!cartOrc.length) return sysAlert('Adicione pelo menos um item ao orçamento.', 'O Sistema informa');
       const cliId = document.getElementById('orc-cliente-select').value;
       const cli = storeData.clientes[cliId] || null;
       const validade = document.getElementById('orc-validade').value || todayISO();
@@ -3613,7 +3842,10 @@
 
     async function convertQuoteToSale(qId) {
       const q = storeData.orcamentos[qId];
-      if (!q || !confirm('Converter este orçamento em Venda e dar baixa no estoque?')) return;
+      if (!q) return;
+      const ok = await sysConfirm('Converter este orçamento em Venda e dar baixa no estoque?', 'O Sistema informa');
+      if (!ok) return;
+
       const saleObj = {
         data: new Date().toISOString(),
         clienteId: q.clienteId || '',
