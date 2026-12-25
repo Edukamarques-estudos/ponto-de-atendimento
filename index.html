@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#CC092F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Ponto Atendimento" />
-  <title>Ponto de Atendimento - PDV, OS, Compras & Gestão</title>
+  <meta name="apple-mobile-web-app-title" content="Ponto de Atendimento" />
+  <title>Ponto de Atendimento — PDV, OS, Trocas & Gestão</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fontes, Ícones e Gerador de Imagem JPG -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-  <!-- Firebase SDK Compat -->
+  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -23,271 +23,225 @@
   <style>
     :root {
       --brand: #CC092F;
-      --brand-dark: #990020;
-      --brand-light: #E1173F;
-      --brand-soft: rgba(204, 9, 47, 0.10);
-      --brand-gradient: linear-gradient(135deg, #CC092F 0%, #8E001C 100%);
-      --bg: #F4F5F7;
+      --brand-dark: #9B0522;
+      --brand-soft: rgba(204, 9, 47, 0.12);
+      --brand-grad: linear-gradient(135deg, #CC092F 0%, #8E001C 100%);
+      --bg: #F3F4F6;
       --surface: #FFFFFF;
       --surface-2: #F9FAFB;
-      --text: #1A1D24;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
       --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
       --warning: #D97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
       --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
       --info: #2563EB;
-      --info-soft: rgba(37, 99, 235, 0.12);
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
       --radius: 14px;
     }
 
     body.dark {
-      --bg: #0F1117;
-      --surface: #181B23;
-      --surface-2: #212530;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --border: #2D3342;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-2: #21262D;
+      --text: #F0F6FC;
+      --text-muted: #8B949E;
+      --border: #30363D;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; transition: background 0.2s, color 0.2s; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.25s, color 0.25s; }
 
-    /* ================= TELA DE AUTENTICAÇÃO ================= */
+    /* ==================== TELA DE LOGIN / CADASTRO ==================== */
     #auth-screen {
       min-height: 100vh;
-      background: var(--brand-gradient);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background: var(--brand-grad);
     }
     .auth-card {
       background: var(--surface);
+      color: var(--text);
       width: 100%;
-      max-width: 420px;
-      border-radius: 24px;
-      padding: 32px 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-      text-align: center;
+      max-width: 430px;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      position: relative;
     }
     .auth-logo {
-      width: 64px; height: 64px;
-      background: var(--brand-gradient);
-      border-radius: 18px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      color: #fff;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(204, 9, 47, 0.35);
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .auth-title { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
-    .auth-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 22px; }
-
-    .auth-tabs, .sub-tabs {
+    .auth-logo-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: var(--brand-grad);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--bg);
-      padding: 5px;
-      border-radius: 12px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
       margin-bottom: 18px;
-      gap: 4px;
+      border: 1px solid var(--border);
     }
-    .auth-tab, .sub-tab {
+    .auth-tab {
       border: none;
       background: transparent;
-      padding: 10px 8px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.84rem;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .auth-tab.active, .sub-tab.active {
-      background: var(--surface);
-      color: var(--brand);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    .auth-tab.active {
+      background: var(--brand);
+      color: #fff;
     }
-
-    .form-group { text-align: left; margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.71rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); margin-bottom: 5px; }
-    .input, textarea.input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .input:focus { border-color: var(--brand); background: var(--surface); }
-
-    .btn {
-      display: inline-flex;
+    .trial-banner {
+      background: rgba(5, 150, 105, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      color: var(--success);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 16px;
-      border-radius: 11px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.87rem;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+      gap: 8px;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--brand-gradient); color: #fff; width: 100%; box-shadow: 0 6px 18px rgba(204, 9, 47, 0.28); }
-    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-warning { background: var(--warning); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 8px; }
 
-    .btn-link-reset {
-      margin-top: 14px;
-      background: transparent;
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      width: 100%;
-      padding: 10px;
-      border-radius: 11px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-link-reset:hover { border-color: var(--brand); color: var(--brand); }
-
-    /* ================= TELA DE BLOQUEIO ================= */
+    /* ==================== TELA DE BLOQUEIO SAAS ==================== */
     #blocked-screen {
-      display: none;
       min-height: 100vh;
-      background: var(--brand-gradient);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background: var(--bg);
+    }
+    .blocked-card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--brand);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
     }
 
-    /* ================= LAYOUT PRINCIPAL ================= */
+    /* ==================== LAYOUT PRINCIPAL ==================== */
     #app-shell { display: none; min-height: 100vh; }
-
     .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0;
-      width: 258px;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 265px;
       background: var(--surface);
       border-right: 1px solid var(--border);
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
       z-index: 40;
-      transition: transform 0.25s;
+      transition: transform 0.25s ease;
     }
-    .sidebar-header {
-      background: var(--brand-gradient);
+    .sidebar-brand {
+      background: var(--brand-grad);
       color: #fff;
       padding: 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
-    .sidebar-brand { font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
-    .sidebar-store { font-size: 0.78rem; opacity: 0.92; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .nav-list { padding: 8px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-section-lbl {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 10px 12px 4px;
+    }
     .nav-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
       border-radius: 10px;
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--text);
+      font-size: 0.87rem;
       font-weight: 600;
-      font-size: 0.84rem;
       cursor: pointer;
       text-align: left;
-      width: 100%;
+      transition: 0.15s;
     }
-    .nav-item:hover { background: var(--surface-2); color: var(--text); }
-    .nav-item.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
-    .nav-item.saas-only { border: 1px dashed var(--brand); color: var(--brand); margin-top: 6px; }
-
-    .sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
-
-    .main-area { margin-left: 258px; padding: 20px 24px 95px; max-width: 1380px; }
+    .nav-item:hover { background: var(--brand-soft); color: var(--brand); }
+    .nav-item.active { background: var(--brand); color: #fff; }
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
     .topbar-mobile {
       display: none;
-      background: var(--brand-gradient);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--brand-grad);
       color: #fff;
       padding: 12px 14px;
       align-items: center;
       justify-content: space-between;
-      position: sticky; top: 0; z-index: 35;
       gap: 8px;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+    .main-content {
+      margin-left: 265px;
+      padding: 22px 24px 90px;
+      max-width: 1420px;
     }
 
-    .topbar-icon-btn {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      padding: 7px 9px;
-      border-radius: 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .bottom-nav {
-      display: none;
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      z-index: 40;
-      padding: 6px 2px;
-      justify-content: space-around;
-    }
-    .bnav-btn {
-      background: transparent; border: none; color: var(--text-muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.65rem; font-weight: 700; padding: 4px 5px; cursor: pointer;
-    }
-    .bnav-btn.active { color: var(--brand); }
-
-    @media (max-width: 860px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.45); }
-      .main-area { margin-left: 0; padding: 15px 13px 92px; }
-      .topbar-mobile { display: flex; }
-      .bottom-nav { display: flex; }
-    }
-
-    /* ================= CARDS, TABELAS E COMPONENTES ================= */
-    .page-section { display: none; animation: fadeIn 0.2s ease; }
-    .page-section.active { display: block; }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .page-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.4px; }
-    .page-sub { font-size: 0.81rem; color: var(--text-muted); }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .page-title { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; }
+    .page-sub { font-size: 0.84rem; color: var(--text-muted); }
 
+    /* ==================== COMPONENTES UI ==================== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -296,83 +250,191 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-    .card-title { font-size: 0.96rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
+      padding: 16px;
       box-shadow: var(--shadow);
       border-left: 4px solid var(--brand);
     }
-    .kpi-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-val { font-size: 1.4rem; font-weight: 800; margin-top: 5px; }
+    .kpi-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
 
     .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; }
-    @media (max-width: 860px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .form-group label { font-size: 0.77rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display:flex; justify-content:space-between; align-items:center; }
+    .doc-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      letter-spacing: 0.03em;
+    }
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.91rem;
+      outline: none;
+      transition: border 0.15s;
+    }
+    .input:focus { border-color: var(--brand); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--brand-grad); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 8px; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th { text-align: left; padding: 9px 11px; background: var(--surface-2); color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border); }
-    td { padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); background: var(--surface-2); }
 
-    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 0.71rem; font-weight: 700; }
-    .badge-success { background: var(--success-soft); color: var(--success); }
-    .badge-warning { background: var(--warning-soft); color: var(--warning); }
-    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-success { background: rgba(5,150,105,0.14); color: var(--success); }
+    .badge-danger { background: rgba(220,38,38,0.14); color: var(--danger); }
+    .badge-warning { background: rgba(217,119,6,0.14); color: var(--warning); }
+    .badge-info { background: rgba(37,99,235,0.14); color: var(--info); }
     .badge-brand { background: var(--brand-soft); color: var(--brand); }
-    .badge-info { background: var(--info-soft); color: var(--info); }
 
-    /* ================= CUPOM TÉRMICO AMARELO (ESTILO MERCADO) ================= */
+    /* Sub-abas internas */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      flex: 1;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Gráfico de Barras Simples */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 170px;
+      padding-top: 20px;
+    }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; max-width: 42px; background: var(--brand-grad); border-radius: 8px 8px 0 0; min-height: 4px; transition: height 0.3s; }
+    .bar-lbl { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+    /* ==================== CUPOM AMARELO TÉRMICO ==================== */
     #receipt-render-box {
+      width: 320px;
+      margin: 0 auto;
       background: #FEF6C9;
-      color: #111111;
-      width: 340px;
-      padding: 20px 18px;
-      font-family: 'Courier New', Courier, monospace;
+      color: #1A1A1A;
+      padding: 20px 16px;
+      border: 1px dashed #B5A665;
+      font-family: 'Courier Prime', monospace;
       font-size: 13px;
       line-height: 1.4;
-      border: 1px solid #E6DC9C;
-      margin: 0 auto;
     }
-    #receipt-render-box * { font-family: 'Courier New', Courier, monospace !important; color: #111111 !important; }
-    .rcp-header-bold { font-weight: 700; text-align: center; }
-    .rcp-plain { font-weight: 400; }
-    .rcp-line { border-top: 1px dashed #333; margin: 8px 0; }
+    #receipt-render-box * { font-family: 'Courier Prime', monospace !important; color: #1A1A1A !important; }
+    .rcp-header-bold { font-weight: 700 !important; text-align: center; font-size: 14px; }
+    .rcp-plain { font-weight: 400 !important; }
+    .rcp-line { border-top: 1px dashed #6B6238; margin: 8px 0; }
     .rcp-row { display: flex; justify-content: space-between; gap: 8px; }
 
-    /* ================= MODAIS ================= */
+    /* ==================== MODAIS & TOAST ==================== */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      z-index: 60; align-items: center; justify-content: center;
-      padding: 16px; overflow-y: auto;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
       border-radius: 18px;
-      width: 100%; max-width: 440px;
       padding: 22px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-      max-height: 92vh; overflow-y: auto;
     }
 
     .install-step {
       display: flex;
+      gap: 10px;
       align-items: flex-start;
-      gap: 11px;
-      padding: 11px;
-      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 11px;
       margin-bottom: 9px;
       font-size: 0.84rem;
-      line-height: 1.45;
     }
     .install-step-num {
       width: 24px; height: 24px;
@@ -381,186 +443,275 @@
       color: #fff;
       font-weight: 800;
       font-size: 0.78rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
     }
 
-    .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 18px; }
-    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar-fill { width: 100%; max-width: 38px; background: var(--brand-gradient); border-radius: 8px 8px 2px 2px; min-height: 4px; transition: height 0.3s; }
-    .bar-lbl { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .tut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .tut-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .tut-item-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--brand);
+    }
+    .tut-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .sys-version-discreet {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+      letter-spacing: 0.04em;
+      text-align: center;
+      user-select: none;
+    }
 
     .toast {
-      position: fixed; bottom: 80px; right: 18px;
-      background: #1E293B; color: #fff;
-      padding: 12px 18px; border-radius: 12px;
-      font-size: 0.85rem; font-weight: 600;
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 120;
+      display: none;
       box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      z-index: 99; display: none;
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 40;
+      justify-content: space-around;
+      padding: 6px 4px;
+    }
+    .bnav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--brand); }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .topbar-mobile { display: flex; }
+      .main-content { margin-left: 0; padding: 14px 14px 86px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .bottom-nav { display: flex; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. TELA DE LOGIN / CADASTRO (3 DIAS GRÁTIS) ==================== -->
-  <div id="auth-screen">
+  <!-- ==================== 1. TELA DE ACESSO / CADASTRO ==================== -->
+  <section id="auth-screen">
     <div class="auth-card">
-      <div class="auth-logo"><i data-lucide="store" size="32"></i></div>
-      <div class="auth-title">Ponto de Atendimento</div>
-      <div class="auth-sub">PDV, Ordem de Serviço, Estoque & Gestão</div>
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i data-lucide="store" size="24"></i></div>
+        <div>
+          <h2 style="font-size:1.25rem; font-weight:800;">Ponto de Atendimento</h2>
+          <p style="font-size:0.8rem; color:var(--text-muted);">PDV, OS, Trocas, Estoque & Compras</p>
+        </div>
+      </div>
 
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Entrar na Loja</button>
-        <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Testar 3 Dias Grátis</button>
+        <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Entrar</button>
+        <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Criar Loja Grátis</button>
+      </div>
+
+      <div class="trial-banner">
+        <i data-lucide="gift" size="18"></i>
+        <span>Novos cadastros ganham <strong>3 dias grátis</strong> para testar completo!</span>
       </div>
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)">
         <div class="form-group" id="group-store-name" style="display:none;">
-          <label>Nome da Loja / Empresa</label>
-          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Mercado Silva ou Auto Peças" />
+          <label>Nome da Sua Loja / Empresa</label>
+          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Oficina & Peças Silva" />
         </div>
         <div class="form-group">
-          <label>E-mail de Acesso</label>
-          <input type="email" id="auth-email" class="input" placeholder="loja@exemplo.com.br" required />
+          <label>E-mail</label>
+          <input type="email" id="auth-email" class="input" placeholder="seuemail@exemplo.com" required />
         </div>
         <div class="form-group">
           <label>Senha</label>
           <input type="password" id="auth-password" class="input" placeholder="Mínimo 6 caracteres" minlength="6" required />
         </div>
 
-        <button type="submit" class="btn btn-primary" id="auth-submit-btn">
-          <i data-lucide="log-in" size="18"></i> <span>Acessar Sistema</span>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;" id="auth-submit-btn">
+          <span>Acessar Sistema</span>
         </button>
       </form>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:12px;">
-        <button type="button" class="btn-link-reset" style="margin-top:0;" onclick="openPasswordModal(false)">
-          <i data-lucide="key-round" size="15"></i> Alterar Senha
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:8px; flex-wrap:wrap;">
+        <button type="button" onclick="openPasswordModal(false)" style="background:none; border:none; color:var(--brand); font-size:0.82rem; font-weight:700; cursor:pointer;">
+          Esqueci ou quero alterar minha senha
         </button>
-        <button type="button" class="btn-link-reset" style="margin-top:0;" onclick="triggerInstallApp()">
-          <i data-lucide="smartphone" size="15"></i> Instalar App
+        <button type="button" class="btn btn-outline btn-sm" onclick="triggerInstallApp()">
+          <i data-lucide="smartphone" size="14"></i> Instalar App
         </button>
       </div>
-    </div>
-  </div>
 
-  <!-- ==================== 2. TELA DE BLOQUEIO APÓS 3 DIAS OU VENCIMENTO ==================== -->
-  <div id="blocked-screen">
-    <div class="auth-card">
-      <div class="auth-logo"><i data-lucide="lock" size="32"></i></div>
-      <div class="auth-title">Período de Teste ou Plano Vencido</div>
-      <div class="auth-sub">
-        Seus 3 dias gratuitos ou sua mensalidade expiraram. Solicite a liberação de mais dias ao administrador para continuar usando o sistema.
-      </div>
-      <div style="background:var(--surface-2); padding:12px; border-radius:12px; font-size:0.82rem; margin-bottom:16px; border:1px solid var(--border);">
-        <strong>E-mail da conta:</strong> <span id="blocked-user-email">-</span><br>
-        <strong>Vencimento:</strong> <span id="blocked-user-exp">-</span>
-      </div>
-      <button class="btn btn-primary" onclick="checkSubscriptionAndLoad()" style="margin-bottom:10px;">
-        <i data-lucide="refresh-cw" size="16"></i> Já renovei, liberar agora
-      </button>
-      <button class="btn btn-outline" onclick="logoutUser()" style="width:100%;">
-        <i data-lucide="log-out" size="16"></i> Sair da Conta
-      </button>
+      <div class="sys-version-discreet" style="margin-top:14px;">v.<span class="app-ver-label">2412202601</span></div>
     </div>
-  </div>
+  </section>
+
+  <!-- ==================== 2. TELA DE ASSINATURA VENCIDA ==================== -->
+  <section id="blocked-screen">
+    <div class="blocked-card">
+      <div style="width:56px; height:56px; border-radius:50%; background:var(--brand-soft); color:var(--brand); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+        <i data-lucide="lock" size="28"></i>
+      </div>
+      <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:8px;">Período de Acesso Expirado</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:18px;">
+        Seu período de teste gratuito de 3 dias ou sua mensalidade venceu. Para renovar por mais <strong>30 dias</strong> e liberar imediatamente seu painel, entre em contato com o administrador.
+      </p>
+      <div style="background:var(--surface-2); padding:12px; border-radius:10px; font-size:0.82rem; margin-bottom:18px; border:1px solid var(--border);">
+        <div><strong>Conta:</strong> <span id="blocked-user-email">-</span></div>
+        <div><strong>Vencimento:</strong> <span id="blocked-user-exp">-</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-primary" onclick="checkSubscriptionAndLoad()">
+          <i data-lucide="refresh-cw" size="16"></i> Já Paguei — Verificar Liberação
+        </button>
+        <button class="btn btn-outline" onclick="logoutUser()">Sair da Conta</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 3. APLICATIVO PRINCIPAL ==================== -->
   <div id="app-shell">
     <!-- Topbar Mobile -->
-    <div class="topbar-mobile">
+    <header class="topbar-mobile">
       <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-        <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; cursor:pointer; flex-shrink:0;"><i data-lucide="menu" size="24"></i></button>
+        <button onclick="toggleSidebar()" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:7px; border-radius:8px; cursor:pointer; flex-shrink:0;">
+          <i data-lucide="menu" size="20"></i>
+        </button>
         <div style="min-width:0;">
-          <div style="font-weight:800; font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="mob-store-name">Ponto de Atendimento</div>
-          <div style="font-size:0.69rem; opacity:0.88;" id="mob-sub-status">Ativo</div>
+          <div id="mob-store-name" style="font-weight:800; font-size:0.93rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ponto de Atendimento</div>
+          <div id="mob-sub-status" style="font-size:0.68rem; opacity:0.9;">Ativo</div>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button onclick="triggerInstallApp()" class="topbar-icon-btn" title="Instalar App no Android ou iPhone">
-          <i data-lucide="download" size="16"></i>
-          <span>Instalar App</span>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <button onclick="triggerInstallApp()" title="Instalar no Android ou iPhone" style="background:rgba(255,255,255,0.22); border:none; color:#fff; padding:7px 10px; border-radius:8px; cursor:pointer; font-size:0.74rem; font-weight:700; display:flex; align-items:center; gap:4px;">
+          <i data-lucide="download" size="15"></i> Instalar
         </button>
-        <button onclick="toggleTheme()" class="topbar-icon-btn" title="Alternar Tema Claro/Escuro">
-          <i data-lucide="moon" size="17"></i>
+        <button onclick="toggleTheme()" title="Alternar Tema Claro/Escuro" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:7px; border-radius:8px; cursor:pointer;">
+          <i data-lucide="sun-moon" size="18"></i>
         </button>
       </div>
-    </div>
+    </header>
 
-    <!-- Sidebar PC / Menu Mobile -->
+    <!-- Sidebar Desktop / Gaveta Mobile -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div class="sidebar-brand"><i data-lucide="store" size="21"></i> Ponto Atendimento</div>
-        <div class="sidebar-store" id="side-store-name">Minha Loja</div>
-        <div style="font-size:0.7rem; margin-top:6px; background:rgba(0,0,0,0.22); padding:4px 8px; border-radius:6px; display:inline-block;" id="side-validade">
-          Licença: Ativa
+      <div class="sidebar-brand">
+        <i data-lucide="store" size="24"></i>
+        <div style="overflow:hidden;">
+          <div id="side-store-name" style="font-weight:800; font-size:0.96rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ponto de Atendimento</div>
+          <div id="side-validade" style="font-size:0.71rem; opacity:0.9;">Carregando...</div>
         </div>
       </div>
 
-      <nav class="nav-list">
-        <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="17"></i> Início & Gráficos</button>
+      <nav class="sidebar-nav">
+        <div class="nav-section-lbl">Atendimento & Caixa</div>
+        <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="17"></i> Início (Painel)</button>
         <button class="nav-item" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="17"></i> Vendas (PDV)</button>
         <button class="nav-item" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="17"></i> Trocas & Devoluções</button>
         <button class="nav-item" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="17"></i> Ordem de Serviço (OS)</button>
         <button class="nav-item" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="17"></i> Orçamentos</button>
+
+        <div class="nav-section-lbl">Estoque & Suprimentos</div>
         <button class="nav-item" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="17"></i> Produtos & Serviços</button>
         <button class="nav-item" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="17"></i> Compras & Notas Entrada</button>
         <button class="nav-item" data-page="fornecedores" onclick="goPage('fornecedores')"><i data-lucide="building-2" size="17"></i> Fornecedores</button>
+
+        <div class="nav-section-lbl">Gestão & Sistema</div>
         <button class="nav-item" data-page="clientes" onclick="goPage('clientes')"><i data-lucide="users" size="17"></i> Clientes</button>
         <button class="nav-item" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="17"></i> Financeiro & Caixa</button>
         <button class="nav-item" data-page="adm" onclick="goPage('adm')"><i data-lucide="settings" size="17"></i> ADM (Dados da Loja)</button>
-        <button class="nav-item saas-only" id="nav-saas" data-page="saas" onclick="goPage('saas')" style="display:none;"><i data-lucide="shield-check" size="17"></i> Gestão SaaS (Master)</button>
+        <button class="nav-item" data-page="tutorial" onclick="goPage('tutorial')"><i data-lucide="book-open" size="17"></i> Tutorial & Novidades</button>
+        <button class="nav-item" id="nav-saas" data-page="saas" onclick="goPage('saas')" style="display:none; color:var(--brand);"><i data-lucide="shield-check" size="17"></i> Lojas Alugadas (Master)</button>
       </nav>
 
       <div class="sidebar-footer">
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
-          <button class="btn btn-outline btn-sm" onclick="toggleTheme()"><i data-lucide="sun-moon" size="15"></i> Tema</button>
-          <button class="btn btn-primary btn-sm" onclick="triggerInstallApp()"><i data-lucide="smartphone" size="15"></i> Instalar App</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="toggleTheme()"><i data-lucide="sun-moon" size="14"></i> Tema</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="triggerInstallApp()"><i data-lucide="download" size="14"></i> Instalar App</button>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="openPasswordModal(true)"><i data-lucide="key-round" size="15"></i> Alterar Senha</button>
-        <button class="btn btn-danger btn-sm" onclick="logoutUser()"><i data-lucide="log-out" size="15"></i> Sair</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openPasswordModal(true)"><i data-lucide="key-round" size="14"></i> Senha</button>
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="logoutUser()"><i data-lucide="log-out" size="14"></i> Sair</button>
+        </div>
+        <div class="sys-version-discreet">v.<span class="app-ver-label">2412202601</span></div>
       </div>
     </aside>
 
-    <!-- Conteúdo Principal -->
-    <main class="main-area">
+    <!-- Conteúdo das Páginas -->
+    <main class="main-content">
 
-      <!-- ===== PÁGINA 1: INÍCIO & GRÁFICOS ===== -->
+      <!-- ===== PÁGINA 1: INÍCIO ===== -->
       <section class="page-section active" id="page-inicio">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Resumo da Loja</h1>
-            <div class="page-sub">Acompanhe faturamento, lucro, ordens de serviço e reposição de estoque</div>
+            <h1 class="page-title">Visão Geral da Loja</h1>
+            <div class="page-sub">Acompanhe vendas, lucros, OS abertas e alertas de reposição</div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <select id="dash-period" class="input" style="width:auto; padding:8px 12px; font-size:0.84rem;" onchange="renderDashboard()">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="dash-period" class="input" style="width:auto;" onchange="renderDashboard()">
               <option value="hoje">Hoje</option>
               <option value="semana">Últimos 7 dias</option>
               <option value="mes" selected>Este Mês</option>
               <option value="data">Data Específica</option>
             </select>
-            <input type="date" id="dash-date" class="input" style="width:auto; padding:7px 10px; font-size:0.84rem; display:none;" onchange="renderDashboard()" />
+            <input type="date" id="dash-date" class="input" style="width:auto; display:none;" onchange="renderDashboard()" />
           </div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Faturamento Líquido (Vendas + OS + Trocas)</div>
+            <div class="kpi-label">Faturamento (Vendas + OS)</div>
             <div class="kpi-val" id="kpi-fat">R$ 0,00</div>
           </div>
-          <div class="kpi-card" style="border-left-color: var(--success);">
-            <div class="kpi-label">Lucro Estimado (Venda - Custo)</div>
+          <div class="kpi-card" style="border-left-color:var(--success);">
+            <div class="kpi-label">Lucro Estimado</div>
             <div class="kpi-val" style="color:var(--success);" id="kpi-lucro">R$ 0,00</div>
           </div>
-          <div class="kpi-card" style="border-left-color: var(--info);">
-            <div class="kpi-label">OS em Aberto / Andamento</div>
+          <div class="kpi-card" style="border-left-color:var(--info);">
+            <div class="kpi-label">Ordens de Serviço Abertas</div>
             <div class="kpi-val" style="color:var(--info);" id="kpi-os-abertas">0</div>
           </div>
-          <div class="kpi-card" style="border-left-color: var(--danger);">
-            <div class="kpi-label">Contas a Pagar Pendentes</div>
+          <div class="kpi-card" style="border-left-color:var(--danger);">
+            <div class="kpi-label">Contas a Pagar (Pendente)</div>
             <div class="kpi-val" style="color:var(--danger);" id="kpi-pagar">R$ 0,00</div>
           </div>
         </div>
@@ -572,10 +723,10 @@
           </div>
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <div class="card-title" style="margin:0;"><i data-lucide="alert-triangle" size="18"></i> Alerta de Estoque Baixo (≤ 5 un.)</div>
-              <button class="btn btn-outline btn-sm" onclick="goPage('compras'); pullLowStockToShoppingList();">Repor Agora</button>
+              <div class="card-title" style="margin:0;"><i data-lucide="alert-triangle" size="18"></i> Alerta de Estoque Baixo</div>
+              <button class="btn btn-outline btn-sm" onclick="goPage('compras'); pullLowStockToShoppingList();">Gerar Lista Compra</button>
             </div>
-            <div id="dash-low-stock" style="font-size:0.85rem; color:var(--text-muted);">Nenhum produto com estoque crítico.</div>
+            <div id="dash-low-stock" style="font-size:0.85rem; color:var(--text-muted);">Nenhum produto abaixo do mínimo.</div>
           </div>
         </div>
       </section>
@@ -584,44 +735,44 @@
       <section class="page-section" id="page-vendas">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Nova Venda (PDV)</h1>
-            <div class="page-sub">Selecione produtos/serviços e envie o cupom JPG no WhatsApp</div>
+            <h1 class="page-title">Frente de Caixa (PDV)</h1>
+            <div class="page-sub">Registre vendas, dê baixa automática no estoque e gere cupom JPG</div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-title"><i data-lucide="plus-circle" size="18"></i> Adicionar Item à Venda</div>
+            <div class="card-title"><i data-lucide="plus-circle" size="18"></i> Adicionar Produto ou Serviço</div>
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
-                <label>Produto ou Serviço</label>
+                <label>Produto / Serviço</label>
                 <select id="venda-prod-select" class="input" onchange="fillItemPrice('venda')"></select>
               </div>
               <div class="form-group">
-                <label>Quantidade</label>
+                <label>Qtd.</label>
                 <input type="number" id="venda-qtd" class="input" value="1" min="1" />
               </div>
               <div class="form-group">
-                <label>Preço Unitário (R$)</label>
+                <label>Valor Unit. (R$)</label>
                 <input type="text" id="venda-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
               </div>
             </div>
-            <button class="btn btn-primary" onclick="addCartItem('venda')" style="margin-top:6px;">
-              <i data-lucide="plus" size="17"></i> Incluir na Venda
+            <button class="btn btn-primary" style="width:100%;" onclick="addCartItem('venda')">
+              <i data-lucide="plus" size="17"></i> Adicionar ao Carrinho
             </button>
 
-            <div class="table-wrap" style="margin-top:16px;">
+            <div class="table-wrap" style="margin-top:14px;">
               <table>
-                <thead><tr><th>Item</th><th>Qtd</th><th>Unit.</th><th>Subtotal</th><th></th></tr></thead>
+                <thead><tr><th>Item</th><th>Qtd</th><th>Unit.</th><th>Total</th><th></th></tr></thead>
                 <tbody id="venda-cart-body"></tbody>
               </table>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><i data-lucide="check-circle" size="18"></i> Fechamento da Venda</div>
+            <div class="card-title"><i data-lucide="check-circle-2" size="18"></i> Fechamento da Venda</div>
             <div class="form-group">
-              <label>Cliente (Opcional)</label>
+              <label>Cliente (Opcional — para WhatsApp)</label>
               <select id="venda-cliente-select" class="input"></select>
             </div>
             <div class="grid-form">
@@ -630,9 +781,9 @@
                 <select id="venda-pgto" class="input">
                   <option value="Pix">Pix</option>
                   <option value="Dinheiro">Dinheiro</option>
-                  <option value="Cartão de Débito">Cartão de Débito</option>
                   <option value="Cartão de Crédito">Cartão de Crédito</option>
-                  <option value="Fiado / A Prazo">Fiado / A Prazo</option>
+                  <option value="Cartão de Débito">Cartão de Débito</option>
+                  <option value="Fiado / Crediário">Fiado / Crediário</option>
                 </select>
               </div>
               <div class="form-group">
@@ -640,13 +791,17 @@
                 <input type="text" id="venda-desconto" class="input" value="0,00" onkeyup="maskCurrency(this); updateCartTotals('venda')" />
               </div>
             </div>
+
             <div style="background:var(--surface-2); padding:14px; border-radius:12px; margin:12px 0; border:1px solid var(--border);">
-              <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Subtotal:</span><strong id="venda-subtotal">R$ 0,00</strong></div>
-              <div style="display:flex; justify-content:space-between; font-size:1.25rem; font-weight:800; color:var(--brand); margin-top:6px;">
-                <span>TOTAL:</span><span id="venda-total">R$ 0,00</span>
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:4px;">
+                <span>Subtotal:</span><strong id="venda-subtotal">R$ 0,00</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:1.25rem; font-weight:800; color:var(--brand);">
+                <span>TOTAL A PAGAR:</span><span id="venda-total">R$ 0,00</span>
               </div>
             </div>
-            <button class="btn btn-success" style="width:100%;" onclick="finalizeSale()">
+
+            <button class="btn btn-success" style="width:100%; padding:13px;" onclick="finalizeSale()">
               <i data-lucide="receipt" size="18"></i> Finalizar Venda & Gerar Cupom JPG
             </button>
           </div>
@@ -668,13 +823,14 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Trocas & Devoluções</h1>
-            <div class="page-sub">Ajusta estoque automaticamente (devolvido entra, novo sai) e atualiza o caixa</div>
+            <div class="page-sub">Devolva o item ao estoque, retire o novo produto e acerte a diferença ou estorno</div>
           </div>
         </div>
 
-        <div class="grid-equal">
+        <div class="grid-2">
+          <!-- Lado 1: Produto Devolvido -->
           <div class="card" style="border-top: 4px solid var(--warning);">
-            <div class="card-title"><i data-lucide="corner-down-left" size="18"></i> 1. Itens Devolvidos pelo Cliente (+ Estoque)</div>
+            <div class="card-title"><i data-lucide="corner-down-left" size="18"></i> 1. Item Devolvido pelo Cliente (+ Estoque)</div>
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
                 <label>Produto Devolvido</label>
@@ -685,26 +841,27 @@
                 <input type="number" id="troca-dev-qtd" class="input" value="1" min="1" />
               </div>
               <div class="form-group">
-                <label>Valor Unit. (R$)</label>
+                <label>Crédito Unit. (R$)</label>
                 <input type="text" id="troca-dev-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
               </div>
             </div>
             <button class="btn btn-warning" style="width:100%;" onclick="addTrocaItem('dev')">
-              <i data-lucide="plus" size="16"></i> Adicionar Item Devolvido
+              <i data-lucide="plus" size="16"></i> Incluir Item Devolvido
             </button>
-            <div class="table-wrap" style="margin-top:12px;">
+            <div class="table-wrap" style="margin-top:10px;">
               <table>
-                <thead><tr><th>Produto</th><th>Qtd</th><th>Crédito</th><th></th></tr></thead>
+                <thead><tr><th>Devolvido</th><th>Qtd</th><th>Crédito</th><th></th></tr></thead>
                 <tbody id="troca-dev-body"></tbody>
               </table>
             </div>
           </div>
 
-          <div class="card" style="border-top: 4px solid var(--success);">
-            <div class="card-title"><i data-lucide="corner-up-right" size="18"></i> 2. Novos Itens Levados pelo Cliente (- Estoque)</div>
+          <!-- Lado 2: Novo Produto Levado -->
+          <div class="card" style="border-top: 4px solid var(--info);">
+            <div class="card-title"><i data-lucide="shopping-bag" size="18"></i> 2. Novo Item Retirado (- Estoque)</div>
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
-                <label>Novo Produto</label>
+                <label>Novo Produto (Opcional se for só devolução)</label>
                 <select id="troca-nov-select" class="input" onchange="fillTrocaPrice('nov')"></select>
               </div>
               <div class="form-group">
@@ -716,12 +873,12 @@
                 <input type="text" id="troca-nov-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
               </div>
             </div>
-            <button class="btn btn-success" style="width:100%;" onclick="addTrocaItem('nov')">
-              <i data-lucide="plus" size="16"></i> Adicionar Novo Item
+            <button class="btn btn-info" style="width:100%;" onclick="addTrocaItem('nov')">
+              <i data-lucide="plus" size="16"></i> Incluir Novo Item
             </button>
-            <div class="table-wrap" style="margin-top:12px;">
+            <div class="table-wrap" style="margin-top:10px;">
               <table>
-                <thead><tr><th>Produto</th><th>Qtd</th><th>Valor</th><th></th></tr></thead>
+                <thead><tr><th>Novo Item</th><th>Qtd</th><th>Valor</th><th></th></tr></thead>
                 <tbody id="troca-nov-body"></tbody>
               </table>
             </div>
@@ -729,52 +886,45 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><i data-lucide="scale" size="18"></i> 3. Acerto Financeiro & Atualização de Caixa</div>
+          <div class="card-title"><i data-lucide="scale" size="18"></i> 3. Acerto Financeiro & Comprovante de Troca</div>
           <div class="grid-form">
             <div class="form-group">
               <label>Cliente</label>
               <select id="troca-cliente-select" class="input"></select>
             </div>
             <div class="form-group">
-              <label>Forma de Pgto / Devolução no Caixa</label>
+              <label>Meio de Pagamento / Estorno</label>
               <select id="troca-pgto" class="input">
-                <option value="Dinheiro">Dinheiro (Gaveta)</option>
+                <option value="Dinheiro">Dinheiro</option>
                 <option value="Pix">Pix</option>
-                <option value="Cartão de Débito">Cartão de Débito</option>
                 <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
               </select>
             </div>
-            <div class="form-group">
-              <label>Motivo / Observação</label>
-              <input type="text" id="troca-obs" class="input" placeholder="Ex: Troca de tamanho ou defeito" />
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Motivo da Troca / Observação</label>
+              <input type="text" id="troca-obs" class="input" placeholder="Ex: Troca de numeração / Produto com defeito" />
             </div>
           </div>
 
-          <div style="background:var(--surface-2); padding:15px; border-radius:12px; margin:12px 0; border:1px solid var(--border); display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+          <div style="background:var(--surface-2); padding:14px; border-radius:12px; margin:10px 0 14px; border:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center;">
             <div>
-              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">CRÉDITO DEVOLVIDO:</div>
-              <div style="font-size:1.15rem; font-weight:800; color:var(--warning);" id="troca-tot-dev">R$ 0,00</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">Crédito Devolvido: <strong id="troca-tot-dev">R$ 0,00</strong> | Novos Itens: <strong id="troca-tot-nov">R$ 0,00</strong></div>
+              <div id="troca-saldo-label" style="font-size:1.15rem; font-weight:800; color:var(--brand); margin-top:4px;">SALDO: R$ 0,00 (Troca sem diferença)</div>
             </div>
-            <div>
-              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">NOVOS ITENS:</div>
-              <div style="font-size:1.15rem; font-weight:800;" id="troca-tot-nov">R$ 0,00</div>
-            </div>
-            <div>
-              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;" id="troca-saldo-label">SALDO DA TROCA:</div>
-              <div style="font-size:1.25rem; font-weight:800; color:var(--brand);" id="troca-saldo-val">R$ 0,00 (Sem diferença)</div>
-            </div>
+            <div style="font-size:1.35rem; font-weight:800;" id="troca-saldo-val">R$ 0,00</div>
           </div>
 
-          <button class="btn btn-primary" onclick="finalizeTroca()">
-            <i data-lucide="check-circle-2" size="18"></i> Concluir Troca, Atualizar Estoque/Caixa & Gerar Cupom JPG
+          <button class="btn btn-primary" style="width:100%; padding:13px;" onclick="finalizeTroca()">
+            <i data-lucide="check-circle" size="18"></i> Concluir Troca, Atualizar Estoque & Gerar Cupom JPG
           </button>
         </div>
 
         <div class="card">
-          <div class="card-title"><i data-lucide="history" size="18"></i> Histórico de Trocas</div>
+          <div class="card-title"><i data-lucide="history" size="18"></i> Histórico de Trocas & Devoluções</div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Data</th><th>Cliente</th><th>Devolvido</th><th>Levado</th><th>Acerto Caixa</th><th>Cupom</th></tr></thead>
+              <thead><tr><th>Data</th><th>Cliente</th><th>Devolvido</th><th>Novo</th><th>Acerto</th><th>Cupom</th></tr></thead>
               <tbody id="trocas-history-body"></tbody>
             </table>
           </div>
@@ -786,13 +936,13 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Ordem de Serviço (OS)</h1>
-            <div class="page-sub">Registre solicitações, equipamentos, defeitos, peças e mão de obra</div>
+            <div class="page-sub">Controle atendimentos técnicos, peças aplicadas, status e faturamento</div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-title"><i data-lucide="clipboard-list" size="18"></i> Dados da Solicitação de Serviço</div>
+            <div class="card-title"><i data-lucide="clipboard-pen" size="18"></i> Dados da Ordem de Serviço</div>
             <input type="hidden" id="os-edit-id" />
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
@@ -805,7 +955,7 @@
                   <option value="Aberta">Aberta / Em Análise</option>
                   <option value="Em Andamento">Em Andamento</option>
                   <option value="Aguardando Peça">Aguardando Peça</option>
-                  <option value="Concluída">Concluída (Pronta)</option>
+                  <option value="Concluída">Concluída / Pronta</option>
                 </select>
               </div>
               <div class="form-group">
@@ -814,21 +964,20 @@
               </div>
               <div class="form-group" style="grid-column: span 2;">
                 <label>Equipamento / Veículo / Objeto</label>
-                <input type="text" id="os-equipamento" class="input" placeholder="Ex: iPhone 13, HB20 1.0, Máquina de Café..." required />
+                <input type="text" id="os-equipamento" class="input" placeholder="Ex: iPhone 13 Pro / HB20 1.0 / Notebook Dell" required />
               </div>
-              <div class="form-group">
-                <label>Nº Série / Placa / Modelo</label>
-                <input type="text" id="os-serial" class="input" placeholder="Ex: ABC-1234 ou SN-9988" />
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Nº Série / Placa / Senha / Acessórios</label>
+                <input type="text" id="os-serial" class="input" placeholder="Ex: Placa ABC-1234 / Com carregador" />
               </div>
-            </div>
-
-            <div class="form-group">
-              <label>Defeito Relatado / Solicitação do Cliente</label>
-              <textarea id="os-defeito" class="input" rows="2" placeholder="Descreva o problema informado pelo cliente..."></textarea>
-            </div>
-            <div class="form-group">
-              <label>Laudo Técnico / Serviço Executado</label>
-              <textarea id="os-laudo" class="input" rows="2" placeholder="O que foi diagnosticado ou realizado..."></textarea>
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Defeito Relatado pelo Cliente</label>
+                <textarea id="os-defeito" class="input" rows="2" placeholder="Descreva o problema informado..."></textarea>
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Laudo Técnico / Serviço Executado</label>
+                <textarea id="os-laudo" class="input" rows="2" placeholder="Procedimentos realizados, garantia, observações..."></textarea>
+              </div>
             </div>
           </div>
 
@@ -836,7 +985,7 @@
             <div class="card-title"><i data-lucide="wrench" size="18"></i> Peças & Mão de Obra da OS</div>
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
-                <label>Selecionar Serviço ou Peça</label>
+                <label>Adicionar Peça ou Serviço</label>
                 <select id="os-prod-select" class="input" onchange="fillItemPrice('os')"></select>
               </div>
               <div class="form-group">
@@ -849,12 +998,12 @@
               </div>
             </div>
             <button class="btn btn-outline" style="width:100%;" onclick="addCartItem('os')">
-              <i data-lucide="plus" size="16"></i> Adicionar Peça/Serviço na OS
+              <i data-lucide="plus" size="16"></i> Incluir na OS
             </button>
 
             <div class="table-wrap" style="margin-top:12px;">
               <table>
-                <thead><tr><th>Item</th><th>Qtd</th><th>Subtotal</th><th></th></tr></thead>
+                <thead><tr><th>Item</th><th>Qtd</th><th>Total</th><th></th></tr></thead>
                 <tbody id="os-cart-body"></tbody>
               </table>
             </div>
@@ -865,17 +1014,17 @@
                 <input type="text" id="os-desconto" class="input" value="0,00" onkeyup="maskCurrency(this); updateCartTotals('os')" />
               </div>
               <div class="form-group">
-                <label>Forma Pgto (se faturar)</label>
+                <label>Pgto (se concluir)</label>
                 <select id="os-pgto" class="input">
                   <option value="Pix">Pix</option>
                   <option value="Dinheiro">Dinheiro</option>
-                  <option value="Cartão de Débito">Cartão de Débito</option>
                   <option value="Cartão de Crédito">Cartão de Crédito</option>
+                  <option value="Cartão de Débito">Cartão de Débito</option>
                 </select>
               </div>
             </div>
 
-            <div style="background:var(--surface-2); padding:13px; border-radius:12px; margin:10px 0; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+            <div style="background:var(--surface-2); padding:13px; border-radius:12px; margin:8px 0 12px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700;">TOTAL DA OS:</span>
               <strong style="font-size:1.25rem; color:var(--brand);" id="os-total">R$ 0,00</strong>
             </div>
@@ -885,9 +1034,9 @@
                 <i data-lucide="save" size="17"></i> Salvar OS & Gerar Comprovante JPG
               </button>
               <button class="btn btn-success" onclick="saveOS(true)">
-                <i data-lucide="check-circle" size="17"></i> Concluir OS, Baixar Peças & Lançar no Caixa
+                <i data-lucide="check-circle-2" size="17"></i> Concluir OS, Baixar Peças & Lançar Caixa
               </button>
-              <button class="btn btn-outline btn-sm" onclick="resetOSForm()">Limpar Formulário</button>
+              <button class="btn btn-outline btn-sm" onclick="resetOSForm()">Limpar Formulário OS</button>
             </div>
           </div>
         </div>
@@ -908,48 +1057,48 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Orçamentos</h1>
-            <div class="page-sub">Não altera estoque nem caixa até ser aprovado</div>
+            <div class="page-sub">Crie propostas sem baixar estoque e envie em JPG pelo WhatsApp</div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-title"><i data-lucide="plus-circle" size="18"></i> Itens do Orçamento</div>
+            <div class="card-title"><i data-lucide="file-plus-2" size="18"></i> Itens do Orçamento</div>
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
-                <label>Produto ou Serviço</label>
+                <label>Produto / Serviço</label>
                 <select id="orc-prod-select" class="input" onchange="fillItemPrice('orc')"></select>
               </div>
               <div class="form-group">
-                <label>Quantidade</label>
+                <label>Qtd.</label>
                 <input type="number" id="orc-qtd" class="input" value="1" min="1" />
               </div>
               <div class="form-group">
-                <label>Preço Unitário (R$)</label>
+                <label>Valor Unit. (R$)</label>
                 <input type="text" id="orc-preco" class="input" onkeyup="maskCurrency(this)" placeholder="0,00" />
               </div>
             </div>
-            <button class="btn btn-primary" onclick="addCartItem('orc')" style="margin-top:6px;">
+            <button class="btn btn-primary" style="width:100%;" onclick="addCartItem('orc')">
               <i data-lucide="plus" size="17"></i> Incluir no Orçamento
             </button>
 
-            <div class="table-wrap" style="margin-top:16px;">
+            <div class="table-wrap" style="margin-top:14px;">
               <table>
-                <thead><tr><th>Item</th><th>Qtd</th><th>Unit.</th><th>Subtotal</th><th></th></tr></thead>
+                <thead><tr><th>Item</th><th>Qtd</th><th>Unit.</th><th>Total</th><th></th></tr></thead>
                 <tbody id="orc-cart-body"></tbody>
               </table>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><i data-lucide="calendar-clock" size="18"></i> Dados do Orçamento</div>
+            <div class="card-title"><i data-lucide="send" size="18"></i> Condições do Orçamento</div>
             <div class="form-group">
               <label>Cliente</label>
               <select id="orc-cliente-select" class="input"></select>
             </div>
             <div class="grid-form">
               <div class="form-group">
-                <label>Data Limite (Validade)</label>
+                <label>Validade do Orçamento</label>
                 <input type="date" id="orc-validade" class="input" />
               </div>
               <div class="form-group">
@@ -1106,7 +1255,7 @@
               </div>
 
               <div style="background:var(--surface-2); padding:12px; border-radius:11px; border:1px solid var(--border); margin:10px 0;">
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; cursor:pointer; text-transform:none;">
                   <input type="checkbox" id="nota-gerar-fin" checked style="width:16px; height:16px;" />
                   Lançar valor no Contas a Pagar (Financeiro)
                 </label>
@@ -1213,12 +1362,12 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 8: CADASTRO DE FORNECEDORES ===== -->
+      <!-- ===== PÁGINA 8: CADASTRO DE FORNECEDORES (CPF OU CNPJ AUTOMÁTICO) ===== -->
       <section class="page-section" id="page-fornecedores">
         <div class="page-header">
           <div>
             <h1 class="page-title">Cadastro de Fornecedores</h1>
-            <div class="page-sub">Gerencie distribuidores, representantes, contatos e condições</div>
+            <div class="page-sub">Aceita CPF (11 dígitos) ou CNPJ (14 dígitos) com detecção automática</div>
           </div>
         </div>
 
@@ -1228,11 +1377,11 @@
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
                 <label>Nome / Razão Social do Fornecedor</label>
-                <input type="text" id="forn-nome" class="input" placeholder="Ex: Distribuidora Brasil Ltda" required />
+                <input type="text" id="forn-nome" class="input" placeholder="Ex: Distribuidora Brasil Ltda ou João Silva" required />
               </div>
               <div class="form-group">
-                <label>CNPJ / CPF</label>
-                <input type="text" id="forn-cnpj" class="input" placeholder="00.000.000/0001-00" />
+                <label><span>CPF ou CNPJ</span> <span class="doc-tag" id="forn-doc-tag">CPF / CNPJ</span></label>
+                <input type="text" id="forn-cnpj" class="input" maxlength="18" inputmode="numeric" onkeyup="maskCpfCnpj(this, 'forn-doc-tag')" placeholder="Digite CPF ou CNPJ" />
               </div>
               <div class="form-group">
                 <label>WhatsApp / Telefone</label>
@@ -1261,19 +1410,19 @@
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Fornecedor</th><th>CNPJ</th><th>Contato / WhatsApp</th><th>Observações</th><th>Ações</th></tr></thead>
+              <thead><tr><th>Fornecedor</th><th>CPF / CNPJ</th><th>Contato / WhatsApp</th><th>Observações</th><th>Ações</th></tr></thead>
               <tbody id="fornecedores-body"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ===== PÁGINA 9: CLIENTES (COM BUSCA DE CEP) ===== -->
+      <!-- ===== PÁGINA 9: CLIENTES (CPF OU CNPJ AUTOMÁTICO + VIACEP) ===== -->
       <section class="page-section" id="page-clientes">
         <div class="page-header">
           <div>
             <h1 class="page-title">Cadastro de Clientes</h1>
-            <div class="page-sub">Preencha o CEP para buscar a rua automaticamente</div>
+            <div class="page-sub">Aceita CPF ou CNPJ automaticamente e preenche endereço pelo CEP</div>
           </div>
         </div>
 
@@ -1282,7 +1431,7 @@
             <input type="hidden" id="cli-id" />
             <div class="grid-form">
               <div class="form-group" style="grid-column: span 2;">
-                <label>Nome Completo</label>
+                <label>Nome Completo / Razão Social</label>
                 <input type="text" id="cli-nome" class="input" required />
               </div>
               <div class="form-group">
@@ -1290,8 +1439,8 @@
                 <input type="text" id="cli-whats" class="input" placeholder="11999999999" required />
               </div>
               <div class="form-group">
-                <label>CPF / CNPJ</label>
-                <input type="text" id="cli-cpf" class="input" placeholder="000.000.000-00" />
+                <label><span>CPF ou CNPJ</span> <span class="doc-tag" id="cli-doc-tag">CPF / CNPJ</span></label>
+                <input type="text" id="cli-cpf" class="input" maxlength="18" inputmode="numeric" onkeyup="maskCpfCnpj(this, 'cli-doc-tag')" placeholder="Digite CPF ou CNPJ" />
               </div>
               <div class="form-group">
                 <label>E-mail</label>
@@ -1328,7 +1477,7 @@
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nome</th><th>WhatsApp</th><th>CPF</th><th>Endereço</th><th>Ações</th></tr></thead>
+              <thead><tr><th>Nome / Empresa</th><th>WhatsApp</th><th>CPF / CNPJ</th><th>Endereço</th><th>Ações</th></tr></thead>
               <tbody id="clientes-body"></tbody>
             </table>
           </div>
@@ -1417,8 +1566,8 @@
                 <input type="text" id="adm-tel" class="input" placeholder="(11) 99999-9999" required />
               </div>
               <div class="form-group">
-                <label>CNPJ / CPF (Opcional)</label>
-                <input type="text" id="adm-doc" class="input" placeholder="00.000.000/0001-00" />
+                <label><span>CNPJ ou CPF (Opcional)</span> <span class="doc-tag" id="adm-doc-tag">CPF / CNPJ</span></label>
+                <input type="text" id="adm-doc" class="input" maxlength="18" inputmode="numeric" onkeyup="maskCpfCnpj(this, 'adm-doc-tag')" placeholder="00.000.000/0001-00" />
               </div>
             </div>
             <div class="form-group">
@@ -1430,7 +1579,58 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 12: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
+      <!-- ===== PÁGINA 12: TUTORIAL & NOVIDADES ===== -->
+      <section class="page-section" id="page-tutorial">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Tutorial & Novidades</h1>
+            <div class="page-sub">Guia rápido de operação do dia a dia e histórico de atualizações</div>
+          </div>
+          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2412202601</span></span>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--success);">
+          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2412202601</span></div>
+          <ul style="padding-left:18px; font-size:0.84rem; line-height:1.65; color:var(--text);">
+            <li><strong>Detecção Automática de CPF e CNPJ:</strong> Nas telas de Clientes, Fornecedores e ADM, o campo identifica sozinho se você digitou 11 números (CPF) ou 14 números (CNPJ) e aplica a pontuação correta.</li>
+            <li><strong>Compras & Notas de Entrada:</strong> Puxe itens com estoque baixo em 1 clique, envie pedidos pelo WhatsApp do fornecedor e dê entrada de notas somando estoque e lançando boleto no Contas a Pagar.</li>
+            <li><strong>Instalação Rápida Android & iPhone (Apple):</strong> Botão <em>Instalar App</em> ao lado do seletor de tema para usar o sistema em tela cheia sem barra de navegador.</li>
+            <li><strong>Ordem de Serviço (OS) & Trocas:</strong> Controle completo de atendimento técnico, devoluções, ajuste automático de estoque/caixa e cupom amarelo JPG.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i data-lucide="book-open-check" size="18"></i> Passo a Passo para Usar o Sistema</div>
+          <div class="tut-grid">
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="settings" size="16"></i> 1. Configure a Loja (ADM)</div>
+              <p>Acesse <strong>ADM (Dados da Loja)</strong> e preencha Nome, Endereço e Telefone. Essas informações saem em negrito no topo de todos os cupons JPG.</p>
+            </div>
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="package" size="16"></i> 2. Cadastre Produtos & Serviços</div>
+              <p>Em <strong>Produtos & Serviços</strong>, escolha se é Produto (com controle de estoque inicial e saldo do dia) ou Serviço/Mão de Obra, informando custo e preço de venda.</p>
+            </div>
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="shopping-cart" size="16"></i> 3. Vendas (PDV) e Cupom JPG</div>
+              <p>Selecione os itens, escolha a forma de pagamento e clique em <strong>Finalizar Venda</strong>. O sistema baixa o estoque e gera o cupom amarelo pronto para enviar no WhatsApp.</p>
+            </div>
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="wrench" size="16"></i> 4. Ordem de Serviço (OS)</div>
+              <p>Registre equipamento/veículo, defeito relatado, peças e serviços. Ao clicar em <strong>Concluir OS</strong>, as peças saem do estoque e o valor entra no caixa.</p>
+            </div>
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="arrow-left-right" size="16"></i> 5. Trocas & Devoluções</div>
+              <p>Informe o item devolvido (volta para o estoque) e o novo item levado (sai do estoque). O sistema calcula automaticamente se o cliente paga diferença ou recebe troco.</p>
+            </div>
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="truck" size="16"></i> 6. Fornecedores & Notas Entrada</div>
+              <p>Cadastre seus fornecedores, monte a <strong>Lista de Compras</strong> e, quando a mercadoria chegar, lance a <strong>Nota de Entrada</strong> para somar o estoque e atualizar custos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 13: GESTÃO SAAS MASTER (EXCLUSIVA PARA estudo.esm@gmail.com) ===== -->
       <section class="page-section" id="page-saas">
         <div class="page-header">
           <div>
@@ -1466,7 +1666,7 @@
       <button class="bnav-btn" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i>Vendas</button>
       <button class="bnav-btn" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i>OS</button>
       <button class="bnav-btn" data-page="compras" onclick="goPage('compras')"><i data-lucide="truck" size="18"></i>Compras</button>
-      <button class="bnav-btn" data-page="financeiro" onclick="goPage('financeiro')"><i data-lucide="wallet" size="18"></i>Caixa</button>
+      <button class="bnav-btn" data-page="tutorial" onclick="goPage('tutorial')"><i data-lucide="book-open" size="18"></i>Ajuda</button>
     </nav>
   </div>
 
@@ -1506,7 +1706,6 @@
         <button class="sub-tab" id="inst-tab-ios" onclick="switchInstallOS('ios')">iPhone / iPad (Apple)</button>
       </div>
 
-      <!-- Guia Android / Windows -->
       <div id="inst-guide-android">
         <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">
           Instale o <strong>Ponto de Atendimento</strong> na tela inicial para abrir em tela cheia como aplicativo nativo:
@@ -1530,7 +1729,6 @@
         </div>
       </div>
 
-      <!-- Guia Apple iOS (Safari) -->
       <div id="inst-guide-ios" style="display:none;">
         <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">
           No iPhone ou iPad, a instalação é feita diretamente pelo navegador <strong>Safari</strong>:
@@ -1588,18 +1786,20 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // ==================== VERSÃO DO SISTEMA (DATA + SEQUÊNCIA DO DIA) ====================
+    const APP_VERSION = "2412202601";
+    document.querySelectorAll('.app-ver-label').forEach(el => el.textContent = APP_VERSION);
+
     // ==================== PWA MANIFEST & SERVICE WORKER INLINE ====================
     (function setupPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#CC092F"/><stop offset="100%" stop-color="#8E001C"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#g)"/><path d="M128 210h256v162a24 24 0 0 1-24 24H152a24 24 0 0 1-24-24V210zm-18-48l28-54h236l28 54v28H110v-28z" fill="#ffffff"/></svg>`;
       const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
 
-      // Apple Touch Icon
       const appleLink = document.createElement('link');
       appleLink.rel = 'apple-touch-icon';
       appleLink.href = iconUrl;
       document.head.appendChild(appleLink);
 
-      // Manifest dinâmico
       const manifest = {
         name: "Ponto de Atendimento - PDV & Gestão",
         short_name: "Atendimento",
@@ -1619,7 +1819,6 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // Service Worker mínimo para habilitar instalação PWA
       if ('serviceWorker' in navigator) {
         const swCode = `self.addEventListener('fetch', function(e) {});`;
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
@@ -1710,13 +1909,38 @@
     let lastReceiptWhats = '';
     let lastReceiptTitle = 'comprovante';
 
-    // ==================== UTILITÁRIOS ====================
+    // ==================== UTILITÁRIOS & MÁSCARA AUTOMÁTICA CPF / CNPJ ====================
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.style.display = 'none', 3400);
+    }
+
+    function maskCpfCnpj(input, tagId) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 14);
+      const tagEl = tagId ? document.getElementById(tagId) : null;
+
+      if (digits.length === 0) {
+        input.value = '';
+        if (tagEl) tagEl.textContent = 'CPF / CNPJ';
+        return;
+      }
+
+      if (digits.length <= 11) {
+        if (tagEl) tagEl.textContent = 'CPF';
+        digits = digits.replace(/(\d{3})(\d)/, '$1.$2');
+        digits = digits.replace(/(\d{3})(\d)/, '$1.$2');
+        digits = digits.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      } else {
+        if (tagEl) tagEl.textContent = 'CNPJ';
+        digits = digits.replace(/^(\d{2})(\d)/, '$1.$2');
+        digits = digits.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
+        digits = digits.replace(/\.(\d{3})(\d)/, '.$1/$2');
+        digits = digits.replace(/(\d{4})(\d)/, '$1-$2');
+      }
+      input.value = digits;
     }
 
     function maskCurrency(input) {
@@ -1987,7 +2211,9 @@
       document.getElementById('adm-nome').value = c.nome || '';
       document.getElementById('adm-end').value = c.endereco || '';
       document.getElementById('adm-tel').value = c.telefone || '';
-      document.getElementById('adm-doc').value = c.doc || '';
+      const docInp = document.getElementById('adm-doc');
+      docInp.value = c.doc || '';
+      maskCpfCnpj(docInp, 'adm-doc-tag');
       document.getElementById('adm-rodape').value = c.rodape || '';
     }
 
@@ -2098,7 +2324,9 @@
       if (!f) return;
       document.getElementById('forn-id').value = id;
       document.getElementById('forn-nome').value = f.nome || '';
-      document.getElementById('forn-cnpj').value = f.cnpj || '';
+      const docInp = document.getElementById('forn-cnpj');
+      docInp.value = f.cnpj || '';
+      maskCpfCnpj(docInp, 'forn-doc-tag');
       document.getElementById('forn-whats').value = f.whats || '';
       document.getElementById('forn-contato').value = f.contato || '';
       document.getElementById('forn-email').value = f.email || '';
@@ -2113,6 +2341,7 @@
 
     function resetSupplierForm() {
       ['forn-id','forn-nome','forn-cnpj','forn-whats','forn-contato','forn-email','forn-obs'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('forn-doc-tag').textContent = 'CPF / CNPJ';
     }
 
     function renderSuppliers() {
@@ -2438,7 +2667,9 @@
       document.getElementById('cli-id').value = id;
       document.getElementById('cli-nome').value = c.nome || '';
       document.getElementById('cli-whats').value = c.whats || '';
-      document.getElementById('cli-cpf').value = c.cpf || '';
+      const docInp = document.getElementById('cli-cpf');
+      docInp.value = c.cpf || '';
+      maskCpfCnpj(docInp, 'cli-doc-tag');
       document.getElementById('cli-email').value = c.email || '';
       document.getElementById('cli-cep').value = c.cep || '';
       document.getElementById('cli-rua').value = c.rua || '';
@@ -2455,6 +2686,7 @@
 
     function resetCliForm() {
       ['cli-id','cli-nome','cli-whats','cli-cpf','cli-email','cli-cep','cli-rua','cli-num','cli-bairro','cli-cidade'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('cli-doc-tag').textContent = 'CPF / CNPJ';
     }
 
     function renderClients() {
@@ -3030,7 +3262,7 @@
         <div class="rcp-header-bold">${(cfg.nome || 'MINHA LOJA').toUpperCase()}</div>
         <div class="rcp-header-bold">${cfg.endereco || ''}</div>
         <div class="rcp-header-bold">TEL: ${cfg.telefone || ''}</div>
-        ${cfg.doc ? `<div class="rcp-plain" style="text-align:center;">CNPJ/CPF: ${cfg.doc}</div>` : ''}
+        ${cfg.doc ? `<div class="rcp-plain" style="text-align:center;">DOC: ${cfg.doc}</div>` : ''}
         <div class="rcp-line"></div>
         <div class="rcp-plain" style="text-align:center;">*** ${titulo} ***</div>
         <div class="rcp-plain">DATA: ${new Date(docObj.data).toLocaleString('pt-BR')}</div>
