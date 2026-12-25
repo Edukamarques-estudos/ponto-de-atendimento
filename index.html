@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#CC092F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ponto Atendimento" />
   <title>Ponto de Atendimento - PDV, OS, Compras & Gestão</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,10 +227,32 @@
       display: none;
       background: var(--brand-gradient);
       color: #fff;
-      padding: 13px 16px;
+      padding: 12px 14px;
       align-items: center;
       justify-content: space-between;
       position: sticky; top: 0; z-index: 35;
+      gap: 8px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .topbar-icon-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 7px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
     .bottom-nav {
@@ -339,6 +362,32 @@
       max-height: 92vh; overflow-y: auto;
     }
 
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .install-step-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
     .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 18px; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 38px; background: var(--brand-gradient); border-radius: 8px 8px 2px 2px; min-height: 4px; transition: height 0.3s; }
@@ -387,9 +436,14 @@
         </button>
       </form>
 
-      <button type="button" class="btn-link-reset" onclick="openPasswordModal(false)">
-        <i data-lucide="key-round" size="16"></i> Alterar / Recuperar Senha
-      </button>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:12px;">
+        <button type="button" class="btn-link-reset" style="margin-top:0;" onclick="openPasswordModal(false)">
+          <i data-lucide="key-round" size="15"></i> Alterar Senha
+        </button>
+        <button type="button" class="btn-link-reset" style="margin-top:0;" onclick="triggerInstallApp()">
+          <i data-lucide="smartphone" size="15"></i> Instalar App
+        </button>
+      </div>
     </div>
   </div>
 
@@ -418,16 +472,22 @@
   <div id="app-shell">
     <!-- Topbar Mobile -->
     <div class="topbar-mobile">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; cursor:pointer;"><i data-lucide="menu" size="24"></i></button>
-        <div>
-          <div style="font-weight:800; font-size:0.96rem;" id="mob-store-name">Ponto de Atendimento</div>
-          <div style="font-size:0.7rem; opacity:0.88;" id="mob-sub-status">Ativo</div>
+      <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+        <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; cursor:pointer; flex-shrink:0;"><i data-lucide="menu" size="24"></i></button>
+        <div style="min-width:0;">
+          <div style="font-weight:800; font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="mob-store-name">Ponto de Atendimento</div>
+          <div style="font-size:0.69rem; opacity:0.88;" id="mob-sub-status">Ativo</div>
         </div>
       </div>
-      <button onclick="toggleTheme()" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:7px; border-radius:9px; cursor:pointer;">
-        <i data-lucide="moon" size="18"></i>
-      </button>
+      <div class="topbar-actions">
+        <button onclick="triggerInstallApp()" class="topbar-icon-btn" title="Instalar App no Android ou iPhone">
+          <i data-lucide="download" size="16"></i>
+          <span>Instalar App</span>
+        </button>
+        <button onclick="toggleTheme()" class="topbar-icon-btn" title="Alternar Tema Claro/Escuro">
+          <i data-lucide="moon" size="17"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Sidebar PC / Menu Mobile -->
@@ -456,7 +516,10 @@
       </nav>
 
       <div class="sidebar-footer">
-        <button class="btn btn-outline btn-sm" onclick="toggleTheme()"><i data-lucide="sun-moon" size="15"></i> Alternar Tema</button>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="toggleTheme()"><i data-lucide="sun-moon" size="15"></i> Tema</button>
+          <button class="btn btn-primary btn-sm" onclick="triggerInstallApp()"><i data-lucide="smartphone" size="15"></i> Instalar App</button>
+        </div>
         <button class="btn btn-outline btn-sm" onclick="openPasswordModal(true)"><i data-lucide="key-round" size="15"></i> Alterar Senha</button>
         <button class="btn btn-danger btn-sm" onclick="logoutUser()"><i data-lucide="log-out" size="15"></i> Sair</button>
       </div>
@@ -1430,6 +1493,66 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL DE INSTALAÇÃO (ANDROID & APPLE iOS) ==================== -->
+  <div class="modal-backdrop" id="install-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:1.05rem;">Instalar Aplicativo no Celular</strong>
+        <button onclick="closeModal('install-modal')" style="background:none; border:none; cursor:pointer; color:var(--text);"><i data-lucide="x" size="22"></i></button>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="inst-tab-android" onclick="switchInstallOS('android')">Android / PC</button>
+        <button class="sub-tab" id="inst-tab-ios" onclick="switchInstallOS('ios')">iPhone / iPad (Apple)</button>
+      </div>
+
+      <!-- Guia Android / Windows -->
+      <div id="inst-guide-android">
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">
+          Instale o <strong>Ponto de Atendimento</strong> na tela inicial para abrir em tela cheia como aplicativo nativo:
+        </p>
+        <div id="android-direct-btn-box" style="display:none; margin-bottom:12px;">
+          <button class="btn btn-success" style="width:100%;" onclick="runNativeInstallPrompt()">
+            <i data-lucide="download" size="18"></i> Instalar Agora (1 Clique)
+          </button>
+        </div>
+        <div class="install-step">
+          <div class="install-step-num">1</div>
+          <div>Abra este sistema no navegador <strong>Google Chrome</strong> (ou Microsoft Edge no PC).</div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-num">2</div>
+          <div>Toque no ícone de <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador.</div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-num">3</div>
+          <div>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong> e confirme.</div>
+        </div>
+      </div>
+
+      <!-- Guia Apple iOS (Safari) -->
+      <div id="inst-guide-ios" style="display:none;">
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">
+          No iPhone ou iPad, a instalação é feita diretamente pelo navegador <strong>Safari</strong>:
+        </p>
+        <div class="install-step">
+          <div class="install-step-num">1</div>
+          <div>Abra este link no navegador <strong>Safari</strong> da Apple.</div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-num">2</div>
+          <div>Toque no botão <strong>Compartilhar</strong> (ícone quadrado com uma seta apontando para cima, na barra inferior).</div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-num">3</div>
+          <div>Role as opções para baixo, toque em <strong>"Adicionar à Tela de Início"</strong> e depois em <strong>"Adicionar"</strong> no canto superior direito.</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:8px;" onclick="closeModal('install-modal')">Entendi</button>
+    </div>
+  </div>
+
   <!-- ==================== MODAL ALTERAR / RECUPERAR SENHA ==================== -->
   <div class="modal-backdrop" id="password-modal">
     <div class="modal-box">
@@ -1465,6 +1588,86 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // ==================== PWA MANIFEST & SERVICE WORKER INLINE ====================
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#CC092F"/><stop offset="100%" stop-color="#8E001C"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#g)"/><path d="M128 210h256v162a24 24 0 0 1-24 24H152a24 24 0 0 1-24-24V210zm-18-48l28-54h236l28 54v28H110v-28z" fill="#ffffff"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+
+      // Apple Touch Icon
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = iconUrl;
+      document.head.appendChild(appleLink);
+
+      // Manifest dinâmico
+      const manifest = {
+        name: "Ponto de Atendimento - PDV & Gestão",
+        short_name: "Atendimento",
+        start_url: location.href,
+        display: "standalone",
+        background_color: "#CC092F",
+        theme_color: "#CC092F",
+        orientation: "any",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // Service Worker mínimo para habilitar instalação PWA
+      if ('serviceWorker' in navigator) {
+        const swCode = `self.addEventListener('fetch', function(e) {});`;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const box = document.getElementById('android-direct-btn-box');
+      if (box) box.style.display = 'block';
+    });
+
+    function isAppleDevice() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function switchInstallOS(os) {
+      document.getElementById('inst-tab-android').classList.toggle('active', os === 'android');
+      document.getElementById('inst-tab-ios').classList.toggle('active', os === 'ios');
+      document.getElementById('inst-guide-android').style.display = os === 'android' ? 'block' : 'none';
+      document.getElementById('inst-guide-ios').style.display = os === 'ios' ? 'block' : 'none';
+    }
+
+    async function runNativeInstallPrompt() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('Aplicativo instalado com sucesso!');
+        closeModal('install-modal');
+      }
+      deferredPrompt = null;
+    }
+
+    async function triggerInstallApp() {
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        return showToast('O aplicativo já está instalado neste aparelho!');
+      }
+      if (deferredPrompt && !isAppleDevice()) {
+        return runNativeInstallPrompt();
+      }
+      switchInstallOS(isAppleDevice() ? 'ios' : 'android');
+      document.getElementById('install-modal').classList.add('open');
+    }
+
     // ==================== CONFIGURAÇÃO FIREBASE ====================
     const MASTER_EMAIL = "estudo.esm@gmail.com";
     const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
@@ -1984,7 +2187,6 @@
       const dataEnt = document.getElementById('nota-data').value || todayISO();
       const total = notaItemsList.reduce((s, i) => s + i.subtotal, 0);
 
-      // 1. Atualiza estoque e custo unitário dos produtos
       for (const it of notaItemsList) {
         const p = storeData.produtos[it.prodId];
         if (p) {
@@ -1994,7 +2196,6 @@
         }
       }
 
-      // 2. Salva histórico da Nota de Entrada
       const notaObj = {
         data: dataEnt,
         numero,
@@ -2005,7 +2206,6 @@
       };
       await db.ref(`lojas/${currentUser.uid}/notas_entrada/${db.ref().push().key}`).set(notaObj);
 
-      // 3. Lança no Contas a Pagar se marcado
       if (document.getElementById('nota-gerar-fin').checked && total > 0) {
         await db.ref(`lojas/${currentUser.uid}/despesas/${db.ref().push().key}`).set({
           desc: `Nota Entrada #${numero} - ${notaObj.fornecedorNome}`,
@@ -2060,7 +2260,6 @@
       document.getElementById('receipt-modal').classList.add('open');
     }
 
-    // Lista de Compras de Mercadorias
     function fillListaCost() {
       const id = document.getElementById('lista-prod-select').value;
       const p = storeData.produtos[id];
