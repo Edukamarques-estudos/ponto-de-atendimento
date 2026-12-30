@@ -142,7 +142,7 @@
     }
 
     .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 252px;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 256px;
       background: var(--surface); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; z-index: 50;
       transform: translateX(-100%); transition: transform 0.25s ease;
@@ -168,7 +168,7 @@
 
     .sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
 
-    .main-content { padding: 16px; padding-bottom: 84px; max-width: 1320px; margin: 0 auto; }
+    .main-content { padding: 16px; padding-bottom: 84px; max-width: 1340px; margin: 0 auto; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -185,7 +185,7 @@
     @media (min-width: 960px) {
       .topbar-mobile, .bottom-nav { display: none; }
       .sidebar { transform: translateX(0); }
-      .main-content { margin-left: 252px; padding: 24px 28px; }
+      .main-content { margin-left: 256px; padding: 24px 28px; }
     }
 
     /* ==================== CARDS, GRIDS & TABELAS ==================== */
@@ -234,6 +234,7 @@
     .sub-tab {
       padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-size: 0.83rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .sub-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
@@ -242,6 +243,51 @@
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 36px; background: var(--brand); border-radius: 6px 6px 0 0; min-height: 4px; transition: height 0.3s; }
     .bar-lbl { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; }
+
+    /* ==================== GRADE DE HORÁRIOS LIVRES (AGENDAMENTOS EXTERNOS) ==================== */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .slot-chip {
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: 0.15s;
+    }
+    .slot-chip.free {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+      cursor: pointer;
+    }
+    .slot-chip.free:hover {
+      background: #D1FAE5;
+      transform: translateY(-1px);
+    }
+    body.dark .slot-chip.free {
+      background: rgba(5, 150, 105, 0.16);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+    }
+    .slot-chip.busy {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: #991B1B;
+    }
+    body.dark .slot-chip.busy {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #FCA5A5;
+    }
+    .slot-time { font-weight: 800; font-size: 0.92rem; }
+    .slot-status { font-size: 0.72rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* ==================== CUPOM TÉRMICO AMARELO (#FEF6C9) ==================== */
     #receipt-render-box {
@@ -414,7 +460,7 @@
       <div class="auth-brand">
         <div class="auth-logo-badge"><i data-lucide="store" size="28"></i></div>
         <h2 style="font-weight:800; font-size:1.3rem;">Ponto de Atendimento</h2>
-        <p style="font-size:0.82rem; color:var(--text-muted);">PDV, Código de Barras, OS, Compras & Gestão</p>
+        <p style="font-size:0.82rem; color:var(--text-muted);">PDV, Agendamentos Externos, OS, Estoque & Gestão</p>
       </div>
 
       <div class="trial-pill">
@@ -429,7 +475,7 @@
       <form id="auth-form" onsubmit="handleAuthSubmit(event)">
         <div class="form-group" id="group-store-name" style="display:none;">
           <label>Nome da Loja / Oficina</label>
-          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Auto Center & Loja" />
+          <input type="text" id="auth-store-name" class="input" placeholder="Ex: Auto Center & Assistência" />
         </div>
         <div class="form-group">
           <label>E-mail de Acesso</label>
@@ -454,7 +500,7 @@
       </div>
 
       <div style="text-align:center; margin-top:14px; font-size:0.72rem; color:var(--text-muted);">
-        Versão <strong class="app-ver-label">2512202606</strong>
+        Versão <strong class="app-ver-label">2512202607</strong>
       </div>
     </div>
   </div>
@@ -512,9 +558,10 @@
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-group-label">Frente de Caixa & Operação</div>
+        <div class="nav-group-label">Frente de Caixa & Serviços</div>
         <button class="nav-item active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i> Início & Indicadores</button>
         <button class="nav-item" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i> Vendas (PDV)</button>
+        <button class="nav-item" data-page="agendamentos" onclick="goPage('agendamentos')"><i data-lucide="calendar-clock" size="18"></i> Agendamentos Externos</button>
         <button class="nav-item" data-page="trocas" onclick="goPage('trocas')"><i data-lucide="arrow-left-right" size="18"></i> Trocas & Devoluções</button>
         <button class="nav-item" data-page="os" onclick="goPage('os')"><i data-lucide="wrench" size="18"></i> Ordem de Serviço (OS)</button>
         <button class="nav-item" data-page="orcamentos" onclick="goPage('orcamentos')"><i data-lucide="file-text" size="18"></i> Orçamentos</button>
@@ -541,7 +588,7 @@
         </div>
         <button class="btn btn-outline btn-sm btn-block" style="color:var(--danger);" onclick="logoutUser()"><i data-lucide="log-out" size="15"></i> Sair da Conta</button>
         <div style="text-align:center; font-size:0.7rem; color:var(--text-muted); padding-top:2px;">
-          Versão <strong class="app-ver-label">2512202606</strong>
+          Versão <strong class="app-ver-label">2512202607</strong>
         </div>
       </div>
     </aside>
@@ -554,7 +601,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Início & Indicadores</h1>
-            <div class="page-sub">Resumo de faturamento, ordens de serviço e alertas</div>
+            <div class="page-sub">Resumo de faturamento, agendamentos externos, OS e alertas</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <select id="dash-period" class="input" style="width:auto;" onchange="renderDashboard()">
@@ -569,7 +616,7 @@
 
         <div class="grid-4" style="margin-bottom:16px;">
           <div class="kpi-card">
-            <div class="kpi-label">Faturamento (Vendas + OS)</div>
+            <div class="kpi-label">Faturamento (Vendas + OS + Externos)</div>
             <div class="kpi-val" id="kpi-fat">R$ 0,00</div>
           </div>
           <div class="kpi-card" style="border-left-color:var(--success);">
@@ -577,7 +624,7 @@
             <div class="kpi-val" id="kpi-lucro" style="color:var(--success);">R$ 0,00</div>
           </div>
           <div class="kpi-card" style="border-left-color:var(--info);">
-            <div class="kpi-label">OS em Aberto</div>
+            <div class="kpi-label">OS + Agendamentos Abertos</div>
             <div class="kpi-val" id="kpi-os-abertas" style="color:var(--info);">0</div>
           </div>
           <div class="kpi-card" style="border-left-color:var(--warning);">
@@ -614,7 +661,6 @@
           <div class="card">
             <div class="card-title"><i data-lucide="shopping-bag" size="18"></i> Adicionar Produtos ou Serviços</div>
 
-            <!-- Leitor de Código de Barras / Busca Rápida -->
             <div class="scanner-bar">
               <i data-lucide="scan-barcode" size="22" color="#CC092F"></i>
               <input type="text" id="venda-barcode-input" class="input" style="background:var(--surface);" placeholder="Bipe o código de barras ou digite e aperte Enter..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); scanBarcodeToVenda(); }" />
@@ -654,7 +700,6 @@
               <select id="venda-cliente-select" onchange="onVendaClientChange()"></select>
             </div>
 
-            <!-- Campo Direto de WhatsApp na Venda -->
             <div class="whats-quick-box">
               <label for="venda-whats-rapido">
                 <span style="display:flex; align-items:center; gap:5px;"><i data-lucide="message-circle" size="14"></i> WhatsApp Rápido do Cliente (para enviar o cupom)</span>
@@ -706,7 +751,281 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 3: TROCAS & DEVOLUÇÕES ===== -->
+      <!-- ===== PÁGINA 3: AGENDAMENTOS EXTERNOS & TÉCNICOS ===== -->
+      <section class="page-section" id="page-agendamentos">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Agendamentos Externos & Técnicos</h1>
+            <div class="page-sub">Agende visitas técnicas, registre serviço executado, produtos utilizados e consulte horários livres</div>
+          </div>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" id="subtab-ag-agenda" onclick="switchAgendamentoTab('agenda')">
+            <i data-lucide="calendar-plus" size="16"></i> Agenda & Horários Livres
+          </button>
+          <button type="button" class="sub-tab" id="subtab-ag-tecnicos" onclick="switchAgendamentoTab('tecnicos')">
+            <i data-lucide="hard-hat" size="16"></i> Cadastro de Técnicos
+          </button>
+        </div>
+
+        <!-- SUB-ABA 1: AGENDA EXTERNA + PAINEL DE HORÁRIOS LIVRES -->
+        <div id="box-ag-agenda">
+          <div class="grid-2">
+            <!-- Coluna Esquerda: Formulário de Agendamento Externo -->
+            <div class="card">
+              <div class="card-title"><i data-lucide="calendar-check-2" size="18"></i> Agendar / Registrar Serviço Externo</div>
+              <input type="hidden" id="ag-edit-id" />
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label>Técnico Responsável *</label>
+                  <select id="ag-tecnico-select" onchange="syncFreeSlotsFromForm()"></select>
+                </div>
+                <div class="form-group">
+                  <label>Data do Atendimento *</label>
+                  <input type="date" id="ag-data" class="input" onchange="syncFreeSlotsFromForm()" />
+                </div>
+                <div class="form-group">
+                  <label>Horário *</label>
+                  <select id="ag-hora">
+                    <option value="07:00">07:00</option>
+                    <option value="08:00" selected>08:00</option>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="12:00">12:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                    <option value="18:00">18:00</option>
+                    <option value="19:00">19:00</option>
+                    <option value="20:00">20:00</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Cliente Cadastrado</label>
+                  <select id="ag-cliente-select" onchange="onAgClientChange()"></select>
+                </div>
+                <div class="form-group">
+                  <label>WhatsApp do Cliente</label>
+                  <input type="tel" id="ag-whats" class="input" inputmode="tel" maxlength="15" onkeyup="maskPhone(this)" placeholder="(11) 99999-9999" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Endereço Completo do Local Externo *</label>
+                <input type="text" id="ag-endereco" class="input" placeholder="Rua, número, bairro, ponto de referência..." />
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Status do Atendimento</label>
+                  <select id="ag-status">
+                    <option value="Agendado">Agendado</option>
+                    <option value="Em Atendimento">Em Atendimento / Em Rota</option>
+                    <option value="Concluído">Concluído</option>
+                    <option value="Cancelado">Cancelado</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Valor da Mão de Obra / Visita (R$)</label>
+                  <input type="text" id="ag-valor-mao" class="input" value="0,00" onkeyup="maskCurrency(this); renderAgProdutosCart();" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Serviço a Executar / Serviço Executado *</label>
+                <textarea id="ag-servico" class="input" rows="2" placeholder="Descreva o serviço solicitado e o que foi executado no local..."></textarea>
+              </div>
+
+              <!-- Produtos / Peças Utilizados no Atendimento Externo -->
+              <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:8px;">
+                <strong style="font-size:0.84rem; display:block; margin-bottom:8px;">Produtos / Peças Utilizados</strong>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label>Produto / Peça</label>
+                    <select id="ag-prod-select" onchange="fillAgProdPrice()"></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Qtd</label>
+                    <input type="number" id="ag-prod-qtd" class="input" value="1" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label>Valor Unit. (R$)</label>
+                    <div style="display:flex; gap:6px;">
+                      <input type="text" id="ag-prod-preco" class="input" value="0,00" onkeyup="maskCurrency(this)" />
+                      <button type="button" class="btn btn-primary" onclick="addAgProdutoItem()"><i data-lucide="plus" size="16"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Produto / Peça</th><th>Qtd</th><th>Subtotal</th><th></th></tr></thead>
+                    <tbody id="ag-prod-body"></tbody>
+                  </table>
+                </div>
+
+                <div style="background:var(--surface-2); padding:10px 14px; border-radius:10px; border:1px solid var(--border); margin:10px 0; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">TOTAL SERVIÇO + PRODUTOS:</span>
+                  <strong style="font-size:1.1rem; color:var(--brand);" id="ag-total-geral">R$ 0,00</strong>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:8px;">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label>Pagamento (ao Concluir)</label>
+                    <select id="ag-pgto">
+                      <option value="Pix">Pix</option>
+                      <option value="Dinheiro">Dinheiro</option>
+                      <option value="Cartão de Crédito">Cartão de Crédito</option>
+                      <option value="Cartão de Débito">Cartão de Débito</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-bottom:10px;">
+                      <input type="checkbox" id="ag-lancar-caixa" checked style="width:16px; height:16px;" />
+                      <span>Lançar no Caixa ao Concluir</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                  <button type="button" class="btn btn-primary" onclick="saveAgendamento(false)">
+                    <i data-lucide="calendar-check" size="17"></i> Salvar Agendamento
+                  </button>
+                  <button type="button" class="btn btn-success" onclick="saveAgendamento(true)">
+                    <i data-lucide="check-circle" size="17"></i> Concluir, Baixar Estoque & Cupom
+                  </button>
+                  <button type="button" class="btn btn-outline" onclick="resetAgForm()">Limpar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Painel de Horários Livres -->
+            <div class="card">
+              <div class="card-title" style="justify-content:space-between; flex-wrap:wrap;">
+                <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="clock" size="18" color="#059669"></i> Horários Livres por Técnico</span>
+                <span class="badge badge-success">Clique no livre p/ agendar</span>
+              </div>
+
+              <div class="grid-2" style="margin-bottom:8px;">
+                <div class="form-group" style="margin-bottom:4px;">
+                  <label>Consultar Data</label>
+                  <input type="date" id="free-filter-date" class="input" onchange="renderFreeSlotsPanel()" />
+                </div>
+                <div class="form-group" style="margin-bottom:4px;">
+                  <label>Filtrar Técnico</label>
+                  <select id="free-filter-tec" onchange="renderFreeSlotsPanel()"></select>
+                </div>
+              </div>
+
+              <div id="free-slots-container" style="max-height:540px; overflow-y:auto; padding-right:2px;"></div>
+            </div>
+          </div>
+
+          <!-- Lista de Agendamentos Externos -->
+          <div class="card">
+            <div class="card-title" style="justify-content:space-between; flex-wrap:wrap;">
+              <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="list-ordered" size="18"></i> Agenda de Serviços Externos</span>
+              <select id="ag-list-filter" class="input" style="width:auto;" onchange="renderAgendamentosHistory()">
+                <option value="todos">Todos os Status</option>
+                <option value="abertos" selected>Agendados & Em Atendimento</option>
+                <option value="Concluído">Concluídos</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data / Hora</th>
+                    <th>Técnico</th>
+                    <th>Cliente / Endereço</th>
+                    <th>Serviço & Produtos</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="ag-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 2: CADASTRO DE TÉCNICOS -->
+        <div id="box-ag-tecnicos" style="display:none;">
+          <div class="card">
+            <div class="card-title"><i data-lucide="user-cog" size="18"></i> Cadastrar / Editar Técnico Externo</div>
+            <form onsubmit="saveTecnico(event)">
+              <input type="hidden" id="tec-id" />
+              <div class="grid-3">
+                <div class="form-group">
+                  <label>Nome do Técnico *</label>
+                  <input type="text" id="tec-nome" class="input" required placeholder="Ex: João Silva" />
+                </div>
+                <div class="form-group">
+                  <label>Especialidade / Função</label>
+                  <input type="text" id="tec-esp" class="input" placeholder="Ex: Refrigeração / Elétrica / Instalação" />
+                </div>
+                <div class="form-group">
+                  <label>WhatsApp do Técnico</label>
+                  <input type="tel" id="tec-whats" class="input" inputmode="tel" maxlength="15" onkeyup="maskPhone(this)" placeholder="(11) 99999-9999" />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label>Início do Expediente</label>
+                  <select id="tec-hora-ini">
+                    <option value="7">07:00</option>
+                    <option value="8" selected>08:00</option>
+                    <option value="9">09:00</option>
+                    <option value="10">10:00</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Fim do Expediente</label>
+                  <select id="tec-hora-fim">
+                    <option value="16">16:00</option>
+                    <option value="17">17:00</option>
+                    <option value="18" selected>18:00</option>
+                    <option value="19">19:00</option>
+                    <option value="20">20:00</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Situação</label>
+                  <select id="tec-ativo">
+                    <option value="true">Ativo (Disponível na Agenda)</option>
+                    <option value="false">Inativo / Férias</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary"><i data-lucide="save" size="17"></i> Salvar Técnico</button>
+                <button type="button" class="btn btn-outline" onclick="resetTecForm()">Limpar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i data-lucide="users" size="18"></i> Equipe de Técnicos Cadastrados</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nome</th><th>Especialidade</th><th>WhatsApp</th><th>Expediente</th><th>Status</th><th>Ações</th></tr></thead>
+                <tbody id="tecnicos-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PÁGINA 4: TROCAS & DEVOLUÇÕES ===== -->
       <section class="page-section" id="page-trocas">
         <div class="page-header">
           <div>
@@ -822,12 +1141,12 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 4: ORDEM DE SERVIÇO (OS) ===== -->
+      <!-- ===== PÁGINA 5: ORDEM DE SERVIÇO (OS) ===== -->
       <section class="page-section" id="page-os">
         <div class="page-header">
           <div>
             <h1 class="page-title">Ordem de Serviço (OS)</h1>
-            <div class="page-sub">Controle de reparos, assistência técnica, oficina e serviços</div>
+            <div class="page-sub">Controle de reparos internos, assistência técnica, oficina e serviços</div>
           </div>
         </div>
 
@@ -946,7 +1265,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 5: ORÇAMENTOS ===== -->
+      <!-- ===== PÁGINA 6: ORÇAMENTOS ===== -->
       <section class="page-section" id="page-orcamentos">
         <div class="page-header">
           <div>
@@ -1023,7 +1342,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 6: PRODUTOS & SERVIÇOS ===== -->
+      <!-- ===== PÁGINA 7: PRODUTOS & SERVIÇOS ===== -->
       <section class="page-section" id="page-produtos">
         <div class="page-header">
           <div>
@@ -1061,7 +1380,7 @@
               </div>
               <div class="form-group">
                 <label>Nome do Produto ou Serviço *</label>
-                <input type="text" id="prod-nome" class="input" required placeholder="Ex: Óleo 5W30 / Troca de Tela" />
+                <input type="text" id="prod-nome" class="input" required placeholder="Ex: Óleo 5W30 / Gás R410A / Instalação" />
               </div>
               <div class="form-group">
                 <label>Código de Barras (EAN / SKU)</label>
@@ -1107,7 +1426,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 7: ETIQUETAS & CÓDIGO DE BARRAS ===== -->
+      <!-- ===== PÁGINA 8: ETIQUETAS & CÓDIGO DE BARRAS ===== -->
       <section class="page-section" id="page-etiquetas">
         <div class="page-header">
           <div>
@@ -1172,7 +1491,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 8: FORNECEDORES ===== -->
+      <!-- ===== PÁGINA 9: FORNECEDORES ===== -->
       <section class="page-section" id="page-fornecedores">
         <div class="page-header">
           <div>
@@ -1234,7 +1553,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 9: NOTAS DE ENTRADA & LISTA DE COMPRAS ===== -->
+      <!-- ===== PÁGINA 10: NOTAS DE ENTRADA & LISTA DE COMPRAS ===== -->
       <section class="page-section" id="page-compras">
         <div class="page-header">
           <div>
@@ -1245,10 +1564,10 @@
 
         <div class="sub-tabs">
           <button type="button" class="sub-tab active" id="subtab-nota" onclick="switchComprasTab('nota')">
-            <i data-lucide="package-check" size="15" style="vertical-align:middle;"></i> Entrada de Mercadorias (Nota)
+            <i data-lucide="package-check" size="15"></i> Entrada de Mercadorias (Nota)
           </button>
           <button type="button" class="sub-tab" id="subtab-lista" onclick="switchComprasTab('lista')">
-            <i data-lucide="list-checks" size="15" style="vertical-align:middle;"></i> Lista de Compras / Reposição
+            <i data-lucide="list-checks" size="15"></i> Lista de Compras / Reposição
           </button>
         </div>
 
@@ -1400,7 +1719,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 10: CLIENTES ===== -->
+      <!-- ===== PÁGINA 11: CLIENTES ===== -->
       <section class="page-section" id="page-clientes">
         <div class="page-header">
           <div>
@@ -1476,7 +1795,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 11: FINANCEIRO & CAIXA ===== -->
+      <!-- ===== PÁGINA 12: FINANCEIRO & CAIXA ===== -->
       <section class="page-section" id="page-financeiro">
         <div class="page-header">
           <div>
@@ -1533,7 +1852,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 12: ADM (DADOS DA LOJA) ===== -->
+      <!-- ===== PÁGINA 13: ADM (DADOS DA LOJA) ===== -->
       <section class="page-section" id="page-adm">
         <div class="page-header">
           <div>
@@ -1574,23 +1893,23 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 13: TUTORIAL & NOVIDADES ===== -->
+      <!-- ===== PÁGINA 14: TUTORIAL & NOVIDADES ===== -->
       <section class="page-section" id="page-tutorial">
         <div class="page-header">
           <div>
             <h1 class="page-title">Tutorial & Novidades</h1>
             <div class="page-sub">Guia rápido de operação do dia a dia e histórico de atualizações</div>
           </div>
-          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2512202606</span></span>
+          <span class="badge badge-brand">Versão <span class="app-ver-label" style="margin-left:4px;">2512202607</span></span>
         </div>
 
         <div class="card" style="border-left: 4px solid var(--success);">
-          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2512202606</span></div>
+          <div class="card-title"><i data-lucide="sparkles" size="18"></i> Novidades da Versão <span class="app-ver-label">2512202607</span></div>
           <ul style="padding-left:18px; font-size:0.84rem; line-height:1.65; color:var(--text);">
-            <li><strong>Envio Inteligente (Celular = App / PC = WhatsApp Web):</strong> No <strong>celular ou tablet</strong>, o sistema compartilha o cupom JPG diretamente com o aplicativo nativo do WhatsApp (com a imagem já anexada). No <strong>computador (PC)</strong>, ele baixa o cupom JPG e abre direto o <code>web.whatsapp.com</code> sem perguntar sobre o app.</li>
-            <li><strong>WhatsApp Rápido do Cliente na Tela de Venda (PDV):</strong> Digite o WhatsApp do cliente direto no fechamento da venda (sem precisar cadastrar) ou preencha automaticamente ao escolher um cliente.</li>
-            <li><strong>Importação de Planilha Excel + Modelo Pronto:</strong> Em <em>Produtos & Serviços</em>, baixe o modelo <code>.xlsx</code>, preencha seus produtos no Excel e importe tudo em segundos (com geração automática de código de barras).</li>
-            <li><strong>Código de Barras & Leitor no PDV:</strong> Bipe com leitor USB/Bluetooth na tela de Vendas ou imprima etiquetas em 6 formatos diferentes (térmica, gôndola, mini e folha A4).</li>
+            <li><strong>Novo Setor de Agendamentos Externos & Técnicos:</strong> Cadastre sua equipe de técnicos externos, agende atendimentos com data, hora, endereço, serviço executado e produtos utilizados (com baixa automática no estoque ao concluir).</li>
+            <li><strong>Painel Visual de Horários Livres:</strong> Veja em tempo real todos os horários livres e ocupados de cada técnico na data escolhida — basta clicar em um horário livre verde para preencher o agendamento na hora.</li>
+            <li><strong>Envio Inteligente (Celular = App / PC = WhatsApp Web):</strong> No <strong>celular ou tablet</strong>, o sistema compartilha o cupom JPG diretamente com o aplicativo nativo do WhatsApp. No <strong>computador (PC)</strong>, baixa o cupom JPG e abre direto o <code>web.whatsapp.com</code> sem perguntar sobre o app.</li>
+            <li><strong>WhatsApp Rápido no PDV, Excel & Etiquetas:</strong> Importe produtos via planilha <code>.xlsx</code>, leia código de barras no PDV e imprima etiquetas em 6 modelos.</li>
           </ul>
         </div>
 
@@ -1598,20 +1917,20 @@
           <div class="card-title"><i data-lucide="book-open-check" size="18"></i> Passo a Passo para Usar o Sistema</div>
           <div class="tut-grid">
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="message-circle" size="16"></i> 1. Cupom no WhatsApp (Celular & PC)</div>
-              <p>Na tela <strong>Vendas (PDV)</strong>, informe o número no campo <em>WhatsApp Rápido do Cliente</em>. Ao finalizar, toque em <strong>Enviar Cupom JPG no WhatsApp</strong>: no celular abre o app do WhatsApp com a imagem; no PC abre o WhatsApp Web e baixa o JPG.</p>
+              <div class="tut-item-head"><i data-lucide="calendar-clock" size="16"></i> 1. Agendamentos Externos & Horários Livres</div>
+              <p>Acesse <strong>Agendamentos Externos</strong>, cadastre seus técnicos na aba <em>Cadastro de Técnicos</em>, escolha a data no painel <em>Horários Livres por Técnico</em> e clique em qualquer horário verde para agendar.</p>
             </div>
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="file-spreadsheet" size="16"></i> 2. Importar Produtos via Excel</div>
+              <div class="tut-item-head"><i data-lucide="message-circle" size="16"></i> 2. Cupom no WhatsApp (Celular & PC)</div>
+              <p>Na tela <strong>Vendas (PDV)</strong>, informe o número no campo <em>WhatsApp Rápido do Cliente</em>. Ao finalizar, toque em <strong>Enviar Cupom JPG no WhatsApp</strong>: no celular abre o app do WhatsApp; no PC abre o WhatsApp Web.</p>
+            </div>
+            <div class="tut-item">
+              <div class="tut-item-head"><i data-lucide="file-spreadsheet" size="16"></i> 3. Importar Produtos via Excel</div>
               <p>Vá em <strong>Produtos & Serviços</strong>, clique em <em>Baixar Modelo Excel (.xlsx)</em>, preencha sua lista no computador e clique em <em>Importar Planilha Excel</em>.</p>
             </div>
             <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="barcode" size="16"></i> 3. Etiquetas & Código de Barras</div>
+              <div class="tut-item-head"><i data-lucide="barcode" size="16"></i> 4. Etiquetas & Código de Barras</div>
               <p>Em <strong>Etiquetas & Cód. Barras</strong>, escolha o modelo (térmica 50x30mm, gôndola 80x30mm ou A4), defina as quantidades e clique em <em>Imprimir</em>.</p>
-            </div>
-            <div class="tut-item">
-              <div class="tut-item-head"><i data-lucide="shopping-cart" size="16"></i> 4. Vendas Rápidas com Leitor</div>
-              <p>Na tela <strong>Vendas (PDV)</strong>, deixe o cursor no campo do leitor e bipe os produtos. Cada bipagem adiciona o item ou soma +1 na quantidade.</p>
             </div>
             <div class="tut-item">
               <div class="tut-item-head"><i data-lucide="wrench" size="16"></i> 5. Ordem de Serviço (OS)</div>
@@ -1625,7 +1944,7 @@
         </div>
       </section>
 
-      <!-- ===== PÁGINA 14: GESTÃO SAAS MASTER ===== -->
+      <!-- ===== PÁGINA 15: GESTÃO SAAS MASTER ===== -->
       <section class="page-section" id="page-saas">
         <div class="page-header">
           <div>
@@ -1659,8 +1978,8 @@
     <nav class="bottom-nav">
       <button class="bnav-btn active" data-page="inicio" onclick="goPage('inicio')"><i data-lucide="layout-dashboard" size="18"></i>Início</button>
       <button class="bnav-btn" data-page="vendas" onclick="goPage('vendas')"><i data-lucide="shopping-cart" size="18"></i>Vendas</button>
+      <button class="bnav-btn" data-page="agendamentos" onclick="goPage('agendamentos')"><i data-lucide="calendar-clock" size="18"></i>Agenda</button>
       <button class="bnav-btn" data-page="produtos" onclick="goPage('produtos')"><i data-lucide="package" size="18"></i>Itens</button>
-      <button class="bnav-btn" data-page="etiquetas" onclick="goPage('etiquetas')"><i data-lucide="barcode" size="18"></i>Etiquetas</button>
       <button class="bnav-btn" data-page="tutorial" onclick="goPage('tutorial')"><i data-lucide="book-open" size="18"></i>Ajuda</button>
     </nav>
   </div>
@@ -1808,7 +2127,7 @@
 
   <script>
     // ==================== VERSÃO DO SISTEMA ====================
-    const APP_VERSION = "2512202606";
+    const APP_VERSION = "2512202607";
     document.querySelectorAll('.app-ver-label').forEach(el => el.textContent = APP_VERSION);
 
     // ==================== DETECÇÃO DE DISPOSITIVO E HELPER WHATSAPP ====================
@@ -1985,6 +2304,8 @@
       produtos: {},
       fornecedores: {},
       clientes: {},
+      tecnicos: {},
+      agendamentos: {},
       vendas: {},
       trocas: {},
       ordens_servico: {},
@@ -1997,6 +2318,7 @@
     let cartVenda = [];
     let cartOrc = [];
     let cartOS = [];
+    let cartAgProdutos = [];
     let trocaDevList = [];
     let trocaNovList = [];
     let notaItemsList = [];
@@ -2238,6 +2560,8 @@
         storeData.produtos = val.produtos || {};
         storeData.fornecedores = val.fornecedores || {};
         storeData.clientes = val.clientes || {};
+        storeData.tecnicos = val.tecnicos || {};
+        storeData.agendamentos = val.agendamentos || {};
         storeData.vendas = val.vendas || {};
         storeData.trocas = val.trocas || {};
         storeData.ordens_servico = val.ordens_servico || {};
@@ -2255,7 +2579,10 @@
         renderLabelsSheet();
         renderSuppliers();
         renderClients();
+        renderTecnicos();
         renderSelects();
+        renderFreeSlotsPanel();
+        renderAgendamentosHistory();
         renderSalesHistory();
         renderTrocasHistory();
         renderOSHistory();
@@ -2276,6 +2603,7 @@
       if (page === 'saas') loadSaasUsers();
       if (page === 'vendas') setTimeout(() => document.getElementById('venda-barcode-input')?.focus(), 100);
       if (page === 'etiquetas') { renderLabelsTable(); renderLabelsSheet(); }
+      if (page === 'agendamentos') { renderFreeSlotsPanel(); renderAgendamentosHistory(); }
     }
 
     function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
@@ -2357,6 +2685,414 @@
       showToast('Dados da loja salvos!');
     }
 
+    // ==================== AGENDAMENTOS EXTERNOS, TÉCNICOS & HORÁRIOS LIVRES ====================
+    function switchAgendamentoTab(tab) {
+      document.getElementById('subtab-ag-agenda').classList.toggle('active', tab === 'agenda');
+      document.getElementById('subtab-ag-tecnicos').classList.toggle('active', tab === 'tecnicos');
+      document.getElementById('box-ag-agenda').style.display = tab === 'agenda' ? 'block' : 'none';
+      document.getElementById('box-ag-tecnicos').style.display = tab === 'tecnicos' ? 'block' : 'none';
+      lucide.createIcons();
+    }
+
+    async function saveTecnico(e) {
+      e.preventDefault();
+      const id = document.getElementById('tec-id').value || db.ref().push().key;
+      await db.ref(`lojas/${currentUser.uid}/tecnicos/${id}`).set({
+        nome: document.getElementById('tec-nome').value.trim(),
+        especialidade: document.getElementById('tec-esp').value.trim(),
+        whats: document.getElementById('tec-whats').value.trim(),
+        horaIni: Number(document.getElementById('tec-hora-ini').value || 8),
+        horaFim: Number(document.getElementById('tec-hora-fim').value || 18),
+        ativo: document.getElementById('tec-ativo').value === 'true'
+      });
+      resetTecForm();
+      showToast('Técnico salvo com sucesso!');
+    }
+
+    function editTecnico(id) {
+      const t = storeData.tecnicos[id];
+      if (!t) return;
+      document.getElementById('tec-id').value = id;
+      document.getElementById('tec-nome').value = t.nome || '';
+      document.getElementById('tec-esp').value = t.especialidade || '';
+      document.getElementById('tec-whats').value = t.whats || '';
+      document.getElementById('tec-hora-ini').value = String(t.horaIni || 8);
+      document.getElementById('tec-hora-fim').value = String(t.horaFim || 18);
+      document.getElementById('tec-ativo').value = t.ativo === false ? 'false' : 'true';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteTecnico(id) {
+      const ok = await sysConfirm('Excluir este técnico do cadastro?', 'O Sistema informa');
+      if (!ok) return;
+      await db.ref(`lojas/${currentUser.uid}/tecnicos/${id}`).remove();
+      showToast('Técnico removido.');
+    }
+
+    function resetTecForm() {
+      ['tec-id','tec-nome','tec-esp','tec-whats'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('tec-hora-ini').value = '8';
+      document.getElementById('tec-hora-fim').value = '18';
+      document.getElementById('tec-ativo').value = 'true';
+    }
+
+    function renderTecnicos() {
+      const tbody = document.getElementById('tecnicos-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      Object.entries(storeData.tecnicos).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR')).forEach(([id, t]) => {
+        const phone = (t.whats || '').replace(/\D/g, '');
+        const ativo = t.ativo !== false;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${t.nome}</strong></td>
+          <td>${t.especialidade || '-'}</td>
+          <td>${t.whats || '-'}</td>
+          <td>${String(t.horaIni || 8).padStart(2,'0')}:00 às ${String(t.horaFim || 18).padStart(2,'0')}:00</td>
+          <td><span class="badge ${ativo ? 'badge-success' : 'badge-danger'}">${ativo ? 'Ativo' : 'Inativo'}</span></td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            ${phone ? `<button type="button" onclick="openWhatsAppSmart('${phone}', '')" class="btn btn-success btn-sm">WhatsApp</button>` : ''}
+            <button type="button" class="btn btn-outline btn-sm" onclick="editTecnico('${id}')">Editar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteTecnico('${id}')">X</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function onAgClientChange() {
+      const cliId = document.getElementById('ag-cliente-select').value;
+      const cli = storeData.clientes[cliId] || null;
+      if (cli) {
+        if (cli.whats) document.getElementById('ag-whats').value = formatPhoneStr(cli.whats);
+        const end = [cli.rua, cli.num, cli.bairro, cli.cidade].filter(Boolean).join(', ');
+        if (end) document.getElementById('ag-endereco').value = end;
+      }
+    }
+
+    function fillAgProdPrice() {
+      const id = document.getElementById('ag-prod-select').value;
+      const p = storeData.produtos[id];
+      document.getElementById('ag-prod-preco').value = p ? Number(p.preco).toFixed(2).replace('.', ',') : '0,00';
+    }
+
+    function addAgProdutoItem() {
+      const prodId = document.getElementById('ag-prod-select').value;
+      if (!prodId) return sysAlert('Selecione um produto ou peça utilizada.', 'O Sistema informa');
+      const prod = storeData.produtos[prodId];
+      const qtd = Math.max(1, Number(document.getElementById('ag-prod-qtd').value || 1));
+      const preco = parseBRL(document.getElementById('ag-prod-preco').value);
+      cartAgProdutos.push({ prodId, nome: prod.nome, tipo: prod.tipo, custo: prod.custo || 0, qtd, preco, subtotal: qtd * preco });
+      document.getElementById('ag-prod-qtd').value = 1;
+      renderAgProdutosCart();
+    }
+
+    function removeAgProdutoItem(idx) {
+      cartAgProdutos.splice(idx, 1);
+      renderAgProdutosCart();
+    }
+
+    function renderAgProdutosCart() {
+      const tbody = document.getElementById('ag-prod-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      cartAgProdutos.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.nome}</td><td>${item.qtd}</td><td><strong>${fmtBRL(item.subtotal)}</strong></td><td><button type="button" class="btn btn-danger btn-sm" onclick="removeAgProdutoItem(${idx})">X</button></td>`;
+        tbody.appendChild(tr);
+      });
+      const subProds = cartAgProdutos.reduce((s, i) => s + i.subtotal, 0);
+      const maoObra = parseBRL(document.getElementById('ag-valor-mao').value);
+      document.getElementById('ag-total-geral').textContent = fmtBRL(subProds + maoObra);
+    }
+
+    function syncFreeSlotsFromForm() {
+      const d = document.getElementById('ag-data').value;
+      const t = document.getElementById('ag-tecnico-select').value;
+      if (d) document.getElementById('free-filter-date').value = d;
+      if (t) document.getElementById('free-filter-tec').value = t;
+      renderFreeSlotsPanel();
+    }
+
+    function selectFreeSlot(tecId, dateStr, hourStr) {
+      document.getElementById('ag-tecnico-select').value = tecId;
+      document.getElementById('ag-data').value = dateStr;
+      document.getElementById('ag-hora').value = hourStr;
+      showToast(`Horário livre ${hourStr} selecionado!`);
+      document.getElementById('ag-cliente-select').focus();
+    }
+
+    function renderFreeSlotsPanel() {
+      const container = document.getElementById('free-slots-container');
+      if (!container) return;
+
+      const dateFilter = document.getElementById('free-filter-date').value || todayISO();
+      const tecFilter = document.getElementById('free-filter-tec').value || 'todos';
+      const editId = document.getElementById('ag-edit-id').value;
+
+      const ativos = Object.entries(storeData.tecnicos)
+        .filter(([id, t]) => t.ativo !== false && (tecFilter === 'todos' || tecFilter === id))
+        .sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
+
+      if (!ativos.length) {
+        container.innerHTML = `
+          <div style="padding:18px; text-align:center; background:var(--surface-2); border-radius:12px; border:1px dashed var(--border);">
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Nenhum técnico ativo cadastrado ainda.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchAgendamentoTab('tecnicos')">Cadastrar Técnico Agora</button>
+          </div>
+        `;
+        return;
+      }
+
+      const agDoDia = Object.entries(storeData.agendamentos).filter(([id, a]) =>
+        id !== editId && a.data === dateFilter && a.status !== 'Cancelado'
+      );
+
+      container.innerHTML = ativos.map(([tecId, tec]) => {
+        const hIni = Number(tec.horaIni || 8);
+        const hFim = Number(tec.horaFim || 18);
+        let slotsHtml = '';
+        let livresCount = 0;
+
+        for (let h = hIni; h <= hFim; h++) {
+          const hourStr = String(h).padStart(2, '0') + ':00';
+          const ocupado = agDoDia.find(([, a]) => a.tecnicoId === tecId && a.hora === hourStr);
+
+          if (ocupado) {
+            const agInfo = ocupado[1];
+            slotsHtml += `
+              <div class="slot-chip busy" title="Ocupado: ${agInfo.clienteNome} - ${agInfo.servico}">
+                <span class="slot-time">${hourStr} • Ocupado</span>
+                <span class="slot-status">${agInfo.clienteNome}</span>
+              </div>
+            `;
+          } else {
+            livresCount++;
+            slotsHtml += `
+              <div class="slot-chip free" onclick="selectFreeSlot('${tecId}', '${dateFilter}', '${hourStr}')" title="Clique para agendar às ${hourStr}">
+                <span class="slot-time">${hourStr} • LIVRE</span>
+                <span class="slot-status">+ Agendar aqui</span>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; background:var(--surface-2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:0.9rem;">${tec.nome}</strong>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-left:6px;">${tec.especialidade || 'Técnico Externo'}</span>
+              </div>
+              <span class="badge badge-success">${livresCount} horário(s) livre(s)</span>
+            </div>
+            <div class="slots-grid">${slotsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveAgendamento(concluirAgora) {
+      const tecId = document.getElementById('ag-tecnico-select').value;
+      if (!tecId) return sysAlert('Selecione o técnico responsável pelo atendimento externo.', 'O Sistema informa');
+
+      const dataAg = document.getElementById('ag-data').value;
+      const horaAg = document.getElementById('ag-hora').value;
+      const servico = document.getElementById('ag-servico').value.trim();
+      const endereco = document.getElementById('ag-endereco').value.trim();
+
+      if (!dataAg || !horaAg) return sysAlert('Informe a data e o horário do agendamento.', 'O Sistema informa');
+      if (!servico) return sysAlert('Descreva o serviço a executar ou serviço executado.', 'O Sistema informa');
+
+      const editId = document.getElementById('ag-edit-id').value;
+      const status = concluirAgora ? 'Concluído' : document.getElementById('ag-status').value;
+
+      // Impede conflito duplo no mesmo técnico/data/hora
+      if (status !== 'Cancelado') {
+        const conflito = Object.entries(storeData.agendamentos).find(([id, a]) =>
+          id !== editId && a.tecnicoId === tecId && a.data === dataAg && a.hora === horaAg && a.status !== 'Cancelado'
+        );
+        if (conflito) {
+          return sysAlert(`O técnico já possui um agendamento às ${horaAg} nesta data (${conflito[1].clienteNome}). Escolha um horário livre.`, 'Conflito de Horário');
+        }
+      }
+
+      const tec = storeData.tecnicos[tecId] || { nome: 'Técnico' };
+      const cliId = document.getElementById('ag-cliente-select').value;
+      const cli = storeData.clientes[cliId] || null;
+      const whats = document.getElementById('ag-whats').value.trim() || (cli ? cli.whats : '');
+      const maoObra = parseBRL(document.getElementById('ag-valor-mao').value);
+      const subProds = cartAgProdutos.reduce((s, i) => s + i.subtotal, 0);
+      const total = maoObra + subProds;
+
+      const prevObj = editId ? storeData.agendamentos[editId] : null;
+      const jaBaixou = prevObj && prevObj.estoqueBaixado === true;
+
+      const agObj = {
+        numero: prevObj ? prevObj.numero : Math.floor(1000 + Math.random() * 9000),
+        criadoEm: prevObj ? prevObj.criadoEm : new Date().toISOString(),
+        tecnicoId: tecId,
+        tecnicoNome: tec.nome,
+        data: dataAg,
+        hora: horaAg,
+        clienteId: cliId,
+        clienteNome: cli ? cli.nome : 'Cliente Externo',
+        clienteWhats: whats,
+        endereco: endereco || 'Endereço não informado',
+        status,
+        servico,
+        maoObra,
+        produtos: [...cartAgProdutos],
+        total,
+        estoqueBaixado: concluirAgora ? true : jaBaixou
+      };
+
+      const key = editId || db.ref().push().key;
+      await db.ref(`lojas/${currentUser.uid}/agendamentos/${key}`).set(agObj);
+
+      if (concluirAgora && !jaBaixou) {
+        for (const item of cartAgProdutos) {
+          const p = storeData.produtos[item.prodId];
+          if (p && p.tipo !== 'servico') {
+            await db.ref(`lojas/${currentUser.uid}/produtos/${item.prodId}/estAtual`).set(Math.max(0, Number(p.estAtual || 0) - item.qtd));
+          }
+        }
+
+        if (document.getElementById('ag-lancar-caixa').checked && total > 0) {
+          const pgto = document.getElementById('ag-pgto').value;
+          const custoTotal = cartAgProdutos.reduce((s, i) => s + ((i.custo || 0) * i.qtd), 0);
+          const itensVenda = [...cartAgProdutos];
+          if (maoObra > 0) {
+            itensVenda.unshift({ nome: `Serviço Externo #${agObj.numero} (${tec.nome})`, qtd: 1, preco: maoObra, subtotal: maoObra });
+          }
+          await db.ref(`lojas/${currentUser.uid}/vendas/${db.ref().push().key}`).set({
+            data: new Date().toISOString(),
+            clienteId: cliId,
+            clienteNome: agObj.clienteNome,
+            clienteWhats: whats,
+            pgto,
+            subtotal: total,
+            desconto: 0,
+            total,
+            custoTotal,
+            itens: itensVenda
+          });
+        }
+        showToast('Atendimento externo concluído, estoque baixado e comprovante gerado!');
+      } else {
+        showToast('Agendamento externo salvo!');
+      }
+
+      document.getElementById('free-filter-date').value = dataAg;
+      resetAgForm();
+      openAgendamentoReceipt(agObj);
+    }
+
+    function editAgendamento(id) {
+      const a = storeData.agendamentos[id];
+      if (!a) return;
+      document.getElementById('ag-edit-id').value = id;
+      document.getElementById('ag-tecnico-select').value = a.tecnicoId || '';
+      document.getElementById('ag-data').value = a.data || todayISO();
+      document.getElementById('ag-hora').value = a.hora || '08:00';
+      document.getElementById('ag-cliente-select').value = a.clienteId || '';
+      document.getElementById('ag-whats').value = formatPhoneStr(a.clienteWhats || '');
+      document.getElementById('ag-endereco').value = a.endereco || '';
+      document.getElementById('ag-status').value = a.status || 'Agendado';
+      document.getElementById('ag-valor-mao').value = Number(a.maoObra || 0).toFixed(2).replace('.', ',');
+      document.getElementById('ag-servico').value = a.servico || '';
+      cartAgProdutos = [...(a.produtos || [])];
+      renderAgProdutosCart();
+      syncFreeSlotsFromForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteAgendamento(id) {
+      const ok = await sysConfirm('Excluir este agendamento externo?', 'O Sistema informa');
+      if (!ok) return;
+      await db.ref(`lojas/${currentUser.uid}/agendamentos/${id}`).remove();
+      showToast('Agendamento excluído.');
+    }
+
+    function resetAgForm() {
+      document.getElementById('ag-edit-id').value = '';
+      document.getElementById('ag-cliente-select').value = '';
+      document.getElementById('ag-whats').value = '';
+      document.getElementById('ag-endereco').value = '';
+      document.getElementById('ag-status').value = 'Agendado';
+      document.getElementById('ag-valor-mao').value = '0,00';
+      document.getElementById('ag-servico').value = '';
+      cartAgProdutos = [];
+      renderAgProdutosCart();
+    }
+
+    function openAgendamentoReceipt(a) {
+      const cfg = storeData.config;
+      setReceiptWhatsField(a.clienteWhats || '');
+      lastReceiptTitle = `servico_externo_${a.numero}`;
+
+      const prodsHtml = (a.produtos || []).map(i => `
+        <div class="rcp-plain">${i.qtd}x ${i.nome}</div>
+        <div class="rcp-row rcp-plain"><span>&nbsp;&nbsp;(${fmtBRL(i.preco)} un)</span><span>${fmtBRL(i.subtotal)}</span></div>
+      `).join('');
+
+      document.getElementById('receipt-render-box').innerHTML = `
+        <div class="rcp-header-bold">${(cfg.nome || 'MINHA LOJA').toUpperCase()}</div>
+        <div class="rcp-header-bold">${cfg.endereco || ''}</div>
+        <div class="rcp-header-bold">TEL: ${cfg.telefone || ''}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">*** ATENDIMENTO EXTERNO #${a.numero} ***</div>
+        <div class="rcp-plain">AGENDAMENTO: ${fmtDateBR(a.data)} AS ${a.hora}</div>
+        <div class="rcp-plain">TECNICO: ${a.tecnicoNome}</div>
+        <div class="rcp-plain">STATUS: ${a.status.toUpperCase()}</div>
+        <div class="rcp-plain">CLIENTE: ${a.clienteNome}</div>
+        <div class="rcp-plain">LOCAL: ${a.endereco}</div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain">SERVICO: ${a.servico}</div>
+        ${a.maoObra > 0 ? `<div class="rcp-row rcp-plain" style="margin-top:4px;"><span>MAO DE OBRA / VISITA:</span><span>${fmtBRL(a.maoObra)}</span></div>` : ''}
+        ${prodsHtml ? `<div class="rcp-line"></div><div class="rcp-plain">PRODUTOS UTILIZADOS:</div>${prodsHtml}` : ''}
+        <div class="rcp-line"></div>
+        <div class="rcp-row rcp-plain" style="font-size:15px;"><span>TOTAL GERAL:</span><span>${fmtBRL(a.total)}</span></div>
+        <div class="rcp-line"></div>
+        <div class="rcp-plain" style="text-align:center;">${cfg.rodape || 'Obrigado pela preferencia!'}</div>
+      `;
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function renderAgendamentosHistory() {
+      const tbody = document.getElementById('ag-history-body');
+      if (!tbody) return;
+      const filter = document.getElementById('ag-list-filter').value;
+      tbody.innerHTML = '';
+
+      Object.entries(storeData.agendamentos)
+        .filter(([, a]) => {
+          if (filter === 'abertos') return a.status === 'Agendado' || a.status === 'Em Atendimento';
+          if (filter === 'Concluído') return a.status === 'Concluído';
+          return true;
+        })
+        .sort((a, b) => `${b[1].data} ${b[1].hora}`.localeCompare(`${a[1].data} ${a[1].hora}`))
+        .forEach(([id, a]) => {
+          const badgeCls = a.status === 'Concluído' ? 'badge-success' : (a.status === 'Cancelado' ? 'badge-danger' : 'badge-info');
+          const prodsCount = (a.produtos || []).length;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${fmtDateBR(a.data)}</strong><br><span class="badge badge-brand">${a.hora}</span></td>
+            <td><strong>${a.tecnicoNome}</strong></td>
+            <td><strong>${a.clienteNome}</strong><br><small style="color:var(--text-muted)">${a.endereco || '-'}</small></td>
+            <td><small>${a.servico}</small>${prodsCount ? `<br><span class="badge badge-warning">${prodsCount} produto(s)</span>` : ''}</td>
+            <td><span class="badge ${badgeCls}">${a.status}</span></td>
+            <td><strong>${fmtBRL(a.total)}</strong></td>
+            <td style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="editAgendamento('${id}')">Editar</button>
+              <button type="button" class="btn btn-success btn-sm" onclick='openAgendamentoReceipt(${JSON.stringify(a)})'>Cupom</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAgendamento('${id}')">X</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+    }
+
     // ==================== EXCEL: MODELO PARA DOWNLOAD, IMPORTAÇÃO E EXPORTAÇÃO ====================
     function downloadExcelTemplate() {
       const rows = [
@@ -2369,19 +3105,19 @@
           Estoque: 15
         },
         {
-          Nome: "Óleo Motor 5W30 Sintético",
+          Nome: "Gás Refrigerante R410A 750g",
           Tipo: "produto",
           Codigo_Barras: "",
-          Custo: 31.00,
-          Preco_Venda: 55.00,
-          Estoque: 24
+          Custo: 55.00,
+          Preco_Venda: 110.00,
+          Estoque: 20
         },
         {
-          Nome: "Mão de Obra / Revisão Geral",
+          Nome: "Visita Técnica / Instalação",
           Tipo: "servico",
           Codigo_Barras: "",
           Custo: 0,
-          Preco_Venda: 120.00,
+          Preco_Venda: 150.00,
           Estoque: 0
         }
       ];
@@ -3166,6 +3902,7 @@
       document.getElementById('venda-prod-select').innerHTML = allOpts;
       document.getElementById('orc-prod-select').innerHTML = allOpts;
       document.getElementById('os-prod-select').innerHTML = allOpts;
+      document.getElementById('ag-prod-select').innerHTML = prodOnlyOpts;
       document.getElementById('troca-dev-select').innerHTML = prodOnlyOpts;
       document.getElementById('troca-nov-select').innerHTML = prodOnlyOpts;
       document.getElementById('nota-prod-select').innerHTML = prodCostOpts;
@@ -3177,11 +3914,20 @@
       document.getElementById('orc-cliente-select').innerHTML = cliOpts;
       document.getElementById('os-cliente-select').innerHTML = cliOpts;
       document.getElementById('troca-cliente-select').innerHTML = cliOpts;
+      document.getElementById('ag-cliente-select').innerHTML = '<option value="">-- Cliente Avulso / Digitar --</option>' + clis.map(([id, c]) => `<option value="${id}">${c.nome} (${c.whats || ''})</option>`).join('');
 
       const forns = Object.entries(storeData.fornecedores).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
       const fornOpts = '<option value="">-- Selecione o Fornecedor --</option>' + forns.map(([id, f]) => `<option value="${id}">${f.nome}</option>`).join('');
       document.getElementById('nota-forn-select').innerHTML = fornOpts;
       document.getElementById('lista-forn-select').innerHTML = fornOpts;
+
+      const tecs = Object.entries(storeData.tecnicos).filter(([, t]) => t.ativo !== false).sort((a,b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
+      const prevAgTec = document.getElementById('ag-tecnico-select').value;
+      const prevFilterTec = document.getElementById('free-filter-tec').value;
+      document.getElementById('ag-tecnico-select').innerHTML = '<option value="">-- Selecione o Técnico --</option>' + tecs.map(([id, t]) => `<option value="${id}">${t.nome}${t.especialidade ? ' ('+t.especialidade+')' : ''}</option>`).join('');
+      document.getElementById('free-filter-tec').innerHTML = '<option value="todos">Todos os Técnicos Ativos</option>' + tecs.map(([id, t]) => `<option value="${id}">${t.nome}</option>`).join('');
+      if (prevAgTec) document.getElementById('ag-tecnico-select').value = prevAgTec;
+      if (prevFilterTec) document.getElementById('free-filter-tec').value = prevFilterTec;
     }
 
     // ==================== CARRINHOS (VENDA, ORÇAMENTO, OS) ====================
@@ -3763,52 +4509,51 @@
 
       // No Celular/Tablet: compartilha a imagem JPG diretamente com o aplicativo nativo do WhatsApp
       if (isMobileDevice() && navigator.share && navigator.canShare) {
-        try {
-          const jpgFile = new File([blob], fileName, { type: 'image/jpeg' });
-          if (navigator.canShare({ files: [jpgFile] })) {
+        const file = new File([blob], fileName, { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
             await navigator.share({
-              files: [jpgFile],
-              title: 'Comprovante',
-              text: 'Olá! Segue o comprovante.'
+              files: [file],
+              title: storeData.config.nome || 'Comprovante',
+              text: `Olá! Segue o comprovante de ${storeData.config.nome || 'nossa loja'}.`
             });
             return;
+          } catch (e) {
+            if (e.name === 'AbortError') return;
           }
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
         }
       }
 
-      // No PC: baixa o JPG e abre direto o WhatsApp Web sem perguntar do app
-      // Fallback no Celular: baixa o JPG e abre o app do WhatsApp
-      downloadBlob(blob, fileName);
-      if (isMobileDevice()) {
-        showToast('Cupom JPG baixado! Abrindo app do WhatsApp...');
-      } else {
-        showToast('Cupom JPG baixado! Abrindo WhatsApp Web...');
-      }
-      openWhatsAppSmart(lastReceiptWhats, 'Olá! Segue o comprovante em anexo!');
+      // No Computador (PC) ou navegador sem Share de arquivos: baixa a imagem JPG e abre o WhatsApp Web diretamente
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+
+      const msgText = `Olá! Segue o comprovante de ${storeData.config.nome || 'nossa loja'}. (Imagem ${fileName} baixada para anexar)`;
+      openWhatsAppSmart(lastReceiptWhats, msgText);
+      showToast(isMobileDevice() ? 'Cupom salvo! Abrindo app do WhatsApp...' : 'Cupom JPG baixado! Abrindo WhatsApp Web...');
     }
 
     function sendReceiptWhatsAppChat() {
       const typedDigits = (document.getElementById('receipt-whats-input')?.value || '').replace(/\D/g, '');
       if (typedDigits) lastReceiptWhats = typedDigits;
-      const rawText = document.getElementById('receipt-render-box').innerText.trim();
-      openWhatsAppSmart(lastReceiptWhats, rawText);
+
+      const box = document.getElementById('receipt-render-box');
+      const plainSummary = box ? box.innerText.trim() : `Comprovante - ${storeData.config.nome || 'Loja'}`;
+      openWhatsAppSmart(lastReceiptWhats, plainSummary);
     }
 
     async function downloadReceiptJPG() {
       const blob = await generateReceiptBlob();
-      downloadBlob(blob, `${lastReceiptTitle}.jpg`);
-    }
-
-    function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
-      URL.revokeObjectURL(url);
+      a.href = URL.createObjectURL(blob);
+      a.download = `${lastReceiptTitle}.jpg`;
+      a.click();
     }
 
-    // ==================== FINANCEIRO & DASHBOARD ====================
+    // ==================== FINANCEIRO & CAIXA ====================
     async function saveExpense(e) {
       e.preventDefault();
       await db.ref(`lojas/${currentUser.uid}/despesas/${db.ref().push().key}`).set({
@@ -3819,103 +4564,121 @@
       });
       document.getElementById('exp-desc').value = '';
       document.getElementById('exp-valor').value = '';
-      showToast('Lançamento financeiro salvo!');
+      showToast('Lançamento salvo!');
     }
 
-    async function toggleExpenseStatus(id, curr) {
-      await db.ref(`lojas/${currentUser.uid}/despesas/${id}/status`).set(curr === 'pago' ? 'pendente' : 'pago');
+    async function toggleExpenseStatus(id, cur) {
+      await db.ref(`lojas/${currentUser.uid}/despesas/${id}/status`).set(cur === 'pago' ? 'pendente' : 'pago');
+    }
+
+    async function deleteExpense(id) {
+      const ok = await sysConfirm('Excluir este lançamento financeiro?', 'O Sistema informa');
+      if (!ok) return;
+      await db.ref(`lojas/${currentUser.uid}/despesas/${id}`).remove();
     }
 
     function renderFinanceiro() {
-      const vendas = Object.values(storeData.vendas);
-      const despesas = Object.entries(storeData.despesas);
-      const totalEntradas = vendas.reduce((s, v) => s + Number(v.total || 0), 0);
-      const totalPago = despesas.filter(([,d]) => d.status === 'pago').reduce((s, [,d]) => s + Number(d.valor || 0), 0);
-      const totalPendente = despesas.filter(([,d]) => d.status !== 'pago').reduce((s, [,d]) => s + Number(d.valor || 0), 0);
+      const sales = Object.values(storeData.vendas);
+      const exps = Object.entries(storeData.despesas);
+
+      const totalIn = sales.reduce((s, v) => s + Number(v.total || 0), 0);
+      const totalPaid = exps.filter(([, e]) => e.status === 'pago').reduce((s, [, e]) => s + Number(e.valor || 0), 0);
+      const totalPending = exps.filter(([, e]) => e.status !== 'pago').reduce((s, [, e]) => s + Number(e.valor || 0), 0);
 
       document.getElementById('fin-kpis').innerHTML = `
-        <div class="kpi-card" style="border-left-color:var(--success);"><div class="kpi-label">Total Recebido (Vendas + OS + Trocas)</div><div class="kpi-val" style="color:var(--success);">${fmtBRL(totalEntradas)}</div></div>
-        <div class="kpi-card" style="border-left-color:var(--danger);"><div class="kpi-label">Despesas & Notas Pagas</div><div class="kpi-val" style="color:var(--danger);">${fmtBRL(totalPago)}</div></div>
-        <div class="kpi-card" style="border-left-color:var(--warning);"><div class="kpi-label">Contas a Pagar</div><div class="kpi-val" style="color:var(--warning);">${fmtBRL(totalPendente)}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Saldo Líquido em Caixa</div><div class="kpi-val">${fmtBRL(totalEntradas - totalPago)}</div></div>
+        <div class="kpi-card" style="border-left-color:var(--success);"><div class="kpi-label">Total Recebido</div><div class="kpi-val" style="color:var(--success);">${fmtBRL(totalIn)}</div></div>
+        <div class="kpi-card" style="border-left-color:var(--danger);"><div class="kpi-label">Despesas Pagas</div><div class="kpi-val" style="color:var(--danger);">${fmtBRL(totalPaid)}</div></div>
+        <div class="kpi-card" style="border-left-color:var(--warning);"><div class="kpi-label">Contas a Pagar</div><div class="kpi-val" style="color:var(--warning);">${fmtBRL(totalPending)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Saldo Líquido</div><div class="kpi-val">${fmtBRL(totalIn - totalPaid)}</div></div>
       `;
 
       const byMethod = {};
-      vendas.forEach(v => { byMethod[v.pgto] = (byMethod[v.pgto] || 0) + Number(v.total || 0); });
+      sales.forEach(v => { byMethod[v.pgto] = (byMethod[v.pgto] || 0) + Number(v.total || 0); });
       document.getElementById('caixa-conferencia').innerHTML = Object.keys(byMethod).length
-        ? Object.entries(byMethod).map(([m, val]) => `<div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border);"><span>${m}</span><strong>${fmtBRL(val)}</strong></div>`).join('')
-        : '<div style="color:var(--text-muted); font-size:0.85rem;">Nenhuma movimentação registrada ainda.</div>';
+        ? Object.entries(byMethod).map(([m, val]) => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);"><span>${m}</span><strong>${fmtBRL(val)}</strong></div>`).join('')
+        : '<p style="font-size:0.84rem; color:var(--text-muted);">Nenhuma movimentação registrada.</p>';
 
       const tbody = document.getElementById('expenses-body');
       tbody.innerHTML = '';
-      despesas.sort((a,b) => (a[1].venc || '').localeCompare(b[1].venc || '')).forEach(([id, d]) => {
-        const pago = d.status === 'pago';
+      exps.sort((a,b) => (a[1].venc || '').localeCompare(b[1].venc || '')).forEach(([id, e]) => {
+        const paid = e.status === 'pago';
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${fmtDateBR(d.venc)}</td>
-          <td>${d.desc}</td>
-          <td><strong>${fmtBRL(d.valor)}</strong></td>
-          <td><span class="badge ${pago ? 'badge-success' : 'badge-warning'}">${pago ? 'Pago' : 'Pendente'}</span></td>
-          <td><button class="btn btn-outline btn-sm" onclick="toggleExpenseStatus('${id}', '${d.status}')">${pago ? 'Reabrir' : 'Dar Baixa'}</button></td>
+          <td>${fmtDateBR(e.venc)}</td>
+          <td>${e.desc}</td>
+          <td><strong>${fmtBRL(e.valor)}</strong></td>
+          <td><span class="badge ${paid ? 'badge-success' : 'badge-warning'}">${paid ? 'Pago' : 'A Pagar'}</span></td>
+          <td style="display:flex; gap:5px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleExpenseStatus('${id}', '${e.status}')">${paid ? 'Reabrir' : 'Dar Baixa'}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteExpense('${id}')">X</button>
+          </td>
         `;
         tbody.appendChild(tr);
       });
     }
 
+    // ==================== DASHBOARD / INDICADORES ====================
     function renderDashboard() {
       const period = document.getElementById('dash-period').value;
       const dateInput = document.getElementById('dash-date');
       dateInput.style.display = period === 'data' ? 'inline-block' : 'none';
-      if (period === 'data' && !dateInput.value) dateInput.value = todayISO();
 
       const now = new Date();
       const todayStr = todayISO();
-      const vendas = Object.values(storeData.vendas).filter(v => {
+      const sales = Object.values(storeData.vendas);
+
+      const filtered = sales.filter(v => {
         const dStr = (v.data || '').split('T')[0];
         if (period === 'hoje') return dStr === todayStr;
-        if (period === 'data') return dStr === dateInput.value;
-        if (period === 'semana') return (now - new Date(v.data)) <= 7 * 86400000;
-        if (period === 'mes') return dStr.slice(0, 7) === todayStr.slice(0, 7);
-        return true;
+        if (period === 'data') return dStr === (dateInput.value || todayStr);
+        if (period === 'semana') {
+          const diff = (now - new Date(v.data)) / (1000 * 60 * 60 * 24);
+          return diff <= 7;
+        }
+        return dStr.slice(0, 7) === todayStr.slice(0, 7);
       });
 
-      const fat = vendas.reduce((s, v) => s + Number(v.total || 0), 0);
-      const custo = vendas.reduce((s, v) => s + Number(v.custoTotal || 0), 0);
+      const fat = filtered.reduce((s, v) => s + Number(v.total || 0), 0);
+      const custo = filtered.reduce((s, v) => s + Number(v.custoTotal || 0), 0);
       const osAbertas = Object.values(storeData.ordens_servico).filter(o => o.status !== 'Concluída').length;
-      const pagar = Object.values(storeData.despesas).filter(d => d.status !== 'pago').reduce((s, d) => s + Number(d.valor || 0), 0);
+      const agAbertos = Object.values(storeData.agendamentos).filter(a => a.status === 'Agendado' || a.status === 'Em Atendimento').length;
+      const pagar = Object.values(storeData.despesas).filter(e => e.status !== 'pago').reduce((s, e) => s + Number(e.valor || 0), 0);
 
       document.getElementById('kpi-fat').textContent = fmtBRL(fat);
       document.getElementById('kpi-lucro').textContent = fmtBRL(fat - custo);
-      document.getElementById('kpi-os-abertas').textContent = osAbertas;
+      document.getElementById('kpi-os-abertas').textContent = `${osAbertas} OS / ${agAbertos} Ext.`;
       document.getElementById('kpi-pagar').textContent = fmtBRL(pagar);
 
+      const chartEl = document.getElementById('chart-7dias');
       const days = [];
       for (let i = 6; i >= 0; i--) {
-        const d = new Date(Date.now() - i * 86400000);
+        const d = new Date();
+        d.setDate(d.getDate() - i);
         const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-        const tot = Object.values(storeData.vendas).filter(v => (v.data || '').startsWith(iso)).reduce((s, v) => s + Number(v.total || 0), 0);
-        days.push({ label: `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`, tot });
+        const tot = sales.filter(v => (v.data || '').startsWith(iso)).reduce((s, v) => s + Number(v.total || 0), 0);
+        days.push({ label: `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`, val: tot });
       }
-      const maxVal = Math.max(...days.map(d => d.tot), 1);
-      document.getElementById('chart-7dias').innerHTML = days.map(d => `
-        <div class="bar-col" title="${fmtBRL(d.tot)}">
-          <div style="font-size:0.65rem; font-weight:700;">${d.tot > 0 ? 'R$' + Math.round(d.tot) : ''}</div>
-          <div class="bar-fill" style="height:${Math.max(4, (d.tot / maxVal) * 100)}%;"></div>
-          <div class="bar-lbl">${d.label}</div>
-        </div>
-      `).join('');
+      const maxVal = Math.max(...days.map(d => d.val), 1);
+      chartEl.innerHTML = days.map(d => {
+        const pct = Math.round((d.val / maxVal) * 100);
+        return `<div class="bar-col" title="${fmtBRL(d.val)}"><div class="bar-fill" style="height:${pct}%"></div><span class="bar-lbl">${d.label}</span></div>`;
+      }).join('');
 
-      const low = Object.values(storeData.produtos).filter(p => p.tipo !== 'servico' && Number(p.estAtual || 0) <= 5);
-      document.getElementById('dash-low-stock').innerHTML = low.length
-        ? low.map(p => `<div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);"><span>${p.nome}</span><span class="badge badge-danger">${p.estAtual} un.</span></div>`).join('')
+      const lows = Object.values(storeData.produtos).filter(p => p.tipo !== 'servico' && Number(p.estAtual || 0) <= 5);
+      document.getElementById('dash-low-stock').innerHTML = lows.length
+        ? lows.map(p => `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border);"><span>${p.nome}</span><span class="badge badge-danger">${p.estAtual} un.</span></div>`).join('')
         : 'Nenhum produto com estoque crítico.';
     }
 
+    // Inicializa datas e ícones
     document.getElementById('orc-validade').value = todayISO();
     document.getElementById('exp-venc').value = todayISO();
+    document.getElementById('dash-date').value = todayISO();
     document.getElementById('os-previsao').value = todayISO();
     document.getElementById('nota-data').value = todayISO();
     document.getElementById('nota-venc').value = todayISO();
+    document.getElementById('ag-data').value = todayISO();
+    document.getElementById('free-filter-date').value = todayISO();
     lucide.createIcons();
   </script>
 </body>
